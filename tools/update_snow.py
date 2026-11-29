@@ -66,7 +66,7 @@ PAGES = {
     # 天気と最高・最低気温（Open-Meteo。10か所まとめて1回で読む）は、下の RESORTS の後で足す
 }
 
-USER_AGENT = "Mozilla/5.0 (compatible; SkiZekkeiBot/1.0; +https://gorouzaemon.github.io/wonderfulview/)"
+USER_AGENT = "Mozilla/5.0 (compatible; SkiZekkeiBot/1.0; +https://cho-zekkei-ski.com/)"
 TIMEOUT_SECONDS = 40      # 返事を待つ長さ
 RETRY_WAITS = [15, 60]    # 取得に失敗したとき、次に試すまで待つ秒数（＝あと2回試す）
 LAST_TRY_WAIT_SECONDS = 120  # それでもだめなページは、全部終わってから2分待って最後にもう1回だけ試す
