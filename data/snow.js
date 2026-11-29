@@ -1,24 +1,24 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-11-29T22:35:00+09:00",
-  "updatedLabel": "11月29日 22時35分",
+  "updatedAt": "2026-11-30T08:58:52+09:00",
+  "updatedLabel": "11月30日 8時58分",
   "resorts": [
     {
       "id": "zao",
       "name": "蔵王温泉",
       "page": "zao.html",
       "official": "https://zaomountainresort.com/area-information/",
-      "snow": "5〜35cm",
+      "snow": "5〜40cm",
       "status": "partial",
       "courses": "1/23",
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": 0,
-        "min": -5
+        "date": "2026-11-30",
+        "label": "晴れ時々くもり",
+        "icon": "cloud-sun",
+        "max": 4,
+        "min": -4
       }
     },
     {
@@ -26,17 +26,17 @@ window.SNOW_DATA = {
       "name": "斑尾高原",
       "page": "madarao.html",
       "official": "https://www.madarao.jp/ski/conditions",
-      "snow": "33cm",
+      "snow": "29cm",
       "status": "closed",
       "courses": "0/32",
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": 0,
-        "min": -6
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 7,
+        "min": -5
       }
     },
     {
@@ -45,16 +45,16 @@ window.SNOW_DATA = {
       "page": "shiga.html",
       "official": "https://www.shigakogen.gr.jp/lift_information/",
       "snow": "0〜25cm",
-      "status": "closed",
-      "courses": "0/110",
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "status": "partial",
+      "courses": "2/110",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": -3,
-        "min": -7
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 6,
+        "min": -6
       }
     },
     {
@@ -65,13 +65,13 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": 0,
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 9,
         "min": -4
       }
     },
@@ -83,13 +83,13 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": -1,
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 9,
         "min": -6
       }
     },
@@ -101,14 +101,14 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "雪",
-        "icon": "snow",
-        "max": 1,
-        "min": -3
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 11,
+        "min": -4
       }
     },
     {
@@ -119,14 +119,14 @@ window.SNOW_DATA = {
       "snow": "0〜113cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": 0,
-        "min": -4
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 8,
+        "min": -3
       }
     },
     {
@@ -137,14 +137,14 @@ window.SNOW_DATA = {
       "snow": "0〜110cm",
       "status": "partial",
       "courses": "14/39",
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": 1,
-        "min": -4
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 9,
+        "min": -3
       }
     },
     {
@@ -155,14 +155,14 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": 2,
-        "min": 0
+        "date": "2026-11-30",
+        "label": "くもり",
+        "icon": "cloud",
+        "max": 8,
+        "min": -1
       }
     },
     {
@@ -173,13 +173,13 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-11-29T22:35:00+09:00",
+      "readAt": "2026-11-30T08:58:52+09:00",
       "failures": 0,
       "weather": {
-        "date": "2026-11-29",
-        "label": "大雪",
-        "icon": "snow",
-        "max": 0,
+        "date": "2026-11-30",
+        "label": "快晴",
+        "icon": "sun",
+        "max": 8,
         "min": -2
       }
     }
