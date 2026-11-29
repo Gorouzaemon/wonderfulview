@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-11-29T12:07:56+09:00",
-  "updatedLabel": "11月29日 12時7分",
+  "updatedAt": "2026-11-29T20:43:44+09:00",
+  "updatedLabel": "11月29日 20時43分",
   "resorts": [
     {
       "id": "zao",
@@ -11,19 +11,33 @@ window.SNOW_DATA = {
       "snow": "5〜35cm",
       "status": "partial",
       "courses": "1/23",
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": 0,
+        "min": -5
+      }
     },
     {
       "id": "madarao",
       "name": "斑尾高原",
       "page": "madarao.html",
       "official": "https://www.madarao.jp/ski/conditions",
-      "snow": "32cm",
+      "snow": "34cm",
       "status": "closed",
       "courses": "0/32",
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": 0,
+        "min": -4
+      }
     },
     {
       "id": "shiga",
@@ -31,10 +45,17 @@ window.SNOW_DATA = {
       "page": "shiga.html",
       "official": "https://www.shigakogen.gr.jp/lift_information/",
       "snow": "0〜25cm",
-      "status": "partial",
-      "courses": "2/110",
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "status": "closed",
+      "courses": "0/110",
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": -3,
+        "min": -7
+      }
     },
     {
       "id": "cortina",
@@ -44,8 +65,15 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": 0,
+        "min": -4
+      }
     },
     {
       "id": "tsugaike",
@@ -55,8 +83,15 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": -1,
+        "min": -6
+      }
     },
     {
       "id": "iwatake",
@@ -66,30 +101,51 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "雪",
+        "icon": "❄",
+        "max": 1,
+        "min": -3
+      }
     },
     {
       "id": "happo",
       "name": "白馬八方尾根",
       "page": "happo.html",
       "official": "https://www.happo-one.jp/gelande/condition/",
-      "snow": "113cm",
+      "snow": "0〜113cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": 0,
+        "min": -4
+      }
     },
     {
       "id": "goryu",
       "name": "白馬47＆五竜",
       "page": "goryu.html",
       "official": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-      "snow": "100〜110cm",
+      "snow": "0〜110cm",
       "status": "partial",
-      "courses": "10/39",
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "courses": "14/39",
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": 1,
+        "min": -4
+      }
     },
     {
       "id": "okuibuki",
@@ -99,8 +155,15 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": 2,
+        "min": 0
+      }
     },
     {
       "id": "biwako",
@@ -110,8 +173,15 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-11-29T12:07:56+09:00",
-      "failures": 0
+      "readAt": "2026-11-29T20:43:44+09:00",
+      "failures": 0,
+      "weather": {
+        "date": "2026-11-29",
+        "label": "大雪",
+        "icon": "❄",
+        "max": 0,
+        "min": -2
+      }
     }
   ]
 };
