@@ -391,7 +391,7 @@ function setupSnowTable() {
         var weather = resort.weather;
         if (!isOld && weather && weather.date === todayInJapan()) {
             $weatherCell.append(
-                $('<span class="snow-weather">').text(weather.icon + ' ' + weather.label),
+                $('<span class="snow-weather">').append(weatherIcon(weather.icon), document.createTextNode(weather.label)),
                 $('<span class="snow-temp">').append(
                     $('<span class="snow-temp-max">').append(weather.max, $('<span class="snow-temp-unit">').text('℃')),
                     $('<span class="snow-temp-slash">').text('/'),
@@ -424,6 +424,55 @@ function setupSnowTable() {
             '、CC BY 4.0）。'
         )
     );
+}
+
+// 天気の記号。雪は文字の「❄」、それ以外は線だけのアイコン（中が抜けたデザイン）。
+// 名前は tools/update_snow.py の WEATHER_CODES と同じ。
+// アイコンの形は Lucide（https://lucide.dev/）の sun, cloud-sun, cloud, cloud-rain, cloud-drizzle,
+// cloud-fog, cloud-lightning を使っている。Lucide の利用条件（ISC License）：
+//
+//   ISC License
+//
+//   Copyright (c) 2026 Lucide Icons and Contributors
+//
+//   Permission to use, copy, modify, and/or distribute this software for any
+//   purpose with or without fee is hereby granted, provided that the above
+//   copyright notice and this permission notice appear in all copies.
+//
+//   THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+//   WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+//   MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+//   ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+//   WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+//   ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+//   OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+var WEATHER_ICONS = {
+    'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/>' +
+        '<path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/>' +
+        '<path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    'cloud-sun': '<path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="M20 12h2"/>' +
+        '<path d="m19.07 4.93-1.41 1.41"/><path d="M15.947 12.65a4 4 0 0 0-5.925-4.128"/>' +
+        '<path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>',
+    'cloud': '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    'rain': '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>' +
+        '<path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/>',
+    'drizzle': '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>' +
+        '<path d="M8 19v1"/><path d="M8 14v1"/><path d="M16 19v1"/><path d="M16 14v1"/>' +
+        '<path d="M12 21v1"/><path d="M12 16v1"/>',
+    'fog': '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>' +
+        '<path d="M16 17H7"/><path d="M17 21H9"/>',
+    'thunder': '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/>' +
+        '<path d="m13 12-3 5h4l-3 5"/>'
+};
+
+function weatherIcon(name) {
+    if (WEATHER_ICONS.hasOwnProperty(name)) {
+        return $('<svg class="snow-weather-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"' +
+            ' stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            WEATHER_ICONS[name] + '</svg>');
+    }
+    // 雪は「❄」。名前が分からないとき（前の形のデータで、絵文字が入っているとき）はそのまま文字で出す
+    return $('<span class="snow-weather-icon is-text" aria-hidden="true">').text(name === 'snow' ? '❄' : String(name || ''));
 }
 
 // 「110〜180cm」「105/110」を、細い画面では「〜」「/」の後ろでだけ折り返せるようにする（<wbr> を入れる）
