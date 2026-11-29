@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """
-スキー場の「積雪」「滑走可否」「滑走できるコース数」を公式サイトから読み取って、
+スキー場の「積雪」「滑走可否」「滑走できるコース数」を公式サイトから読み取り、
+「今日の天気と最高・最低気温」を天気予報サービス（Open-Meteo）から読み取って、
 data/snow.js を作り直すプログラム。
+
+・積雪は、公式ページに載っている地点（ふもと〜山頂）の「少ない〜多い」で出す（例：0〜100cm）。
+  1か所しか載っていないスキー場は、その1か所の数字。
 
 ・AI は使っていない。決まったページを1回ずつ読んで、決まった場所の文字を拾うだけ。
 ・GitHub Actions が毎日2回（夜中3時7分と朝7時30分ごろ）、自動で動かす（.github/workflows/update-snow.yml）。
@@ -32,6 +36,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.parse
 import urllib.request
 
 # ---------------------------------------------------------
@@ -53,6 +58,12 @@ PAGES = {
     "goryu": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",  # 五竜と Hakuba47 の両方が載っている
     "cortina": "https://www.hgp.co.jp/cortina/ski/",
     # 栂池は、公式サイトの地図が別のアプリの埋め込みで、ページを読むだけではコース数が取れない（「—」になる）
+    # ここから下は、白馬の各スキー場の積雪（ふもと〜山頂のいくつかの地点）が載っているページ
+    "happo_top": "https://www.happo-one.jp/",               # 黒菱・兎平・ゴンドラ山麓駅
+    "goryu_top": "https://www.hakubagoryu.jp/",             # アルプス平・とおみ・いいもり
+    "iwatake_top": "https://iwatake-mountain-resort.com/winter/",  # 山頂・山麓
+    "tsugaike_top": "https://www.tsugaike.gr.jp/",          # 山頂駅・山麓駅
+    # 天気と最高・最低気温（Open-Meteo。10か所まとめて1回で読む）は、下の RESORTS の後で足す
 }
 
 USER_AGENT = "Mozilla/5.0 (compatible; SkiZekkeiBot/1.0; +https://gorouzaemon.github.io/wonderfulview/)"
@@ -619,6 +630,111 @@ def read_cortina_courses(page, today):
     return (can_ski, 0, total - can_ski), date
 
 
+# ---------------------------------------------------------
+# 白馬の各スキー場の積雪（ふもと〜山頂のいくつかの地点）。戻り値は [(積雪cm, 更新日), ...]
+# 表には「いちばん少ない地点〜いちばん多い地点」（例：0〜100cm）で出す
+# ---------------------------------------------------------
+
+def read_happo_snow(page):
+    """白馬八方尾根：トップページの黒菱（1,680m）・兎平（1,400m）・ゴンドラ山麓駅（770m）。地点ごとに更新日時がある"""
+    points = re.findall(r'condition-data">(.*?)<div class="update">\s*Update at\s*([^<]*)</div>', squeeze(page))
+    if not points:
+        raise Unreadable("積雪の地点が見つからない")
+    return [(to_cm(first(r'<span class="label">積雪</span>\s*<strong>(.*?)</strong>', block, "積雪")), to_date(when))
+            for block, when in points]
+
+
+def read_goryu_snow(top, slope):
+    """白馬五竜：トップページのアルプス平・とおみ・いいもり。
+    トップページには更新日時が無いので、ゲレンデ状況のページの、いちばん新しい更新日時を使う"""
+    points = re.findall(r'<p class="pos">[^<]*</p>.*?<dt>積雪：</dt>\s*<dd>(.*?)</dd>', squeeze(top))
+    if not points:
+        raise Unreadable("積雪の地点が見つからない")
+    dates = [to_date(when) for when in re.findall(r'c-status-table__update">(.*?)</p>', squeeze(slope))]
+    dates = [date for date in dates if date]
+    if not dates:
+        raise Unreadable("更新日時が分からない")
+    return [(to_cm(value), max(dates)) for value in points]
+
+
+def read_iwatake_snow(page):
+    """白馬岩岳：ウインターのページの山頂・山麓"""
+    page = squeeze(page)
+    date = to_date(first(r'snow_update_data">(.*?)</span>', page, "更新日時"))
+    values = re.findall(r'<dd class="snow_cover_state[^"]*">(.*?)</dd>', page)
+    if not values:
+        raise Unreadable("積雪の地点が見つからない")
+    return [(to_cm(value), date) for value in values]
+
+
+def read_tsugaike_snow(page, today):
+    """栂池高原：トップページの山頂駅・山麓駅。日付は「月 / 日」だけ（シーズン前は「- / -」）"""
+    page = squeeze(page)
+    month, day = re.search(r'condition-date">\s*<div>\s*<p class="number">(.*?)</p>.*?<p class="number">(.*?)</p>',
+                           page).groups() if "condition-date" in page else ("", "")
+    date = to_date(f"{plain(month)}/{plain(day)}", today)
+    if date is None:
+        raise Unreadable("日付が書かれていない（シーズン前）")
+    block = first(r'<dl class="snow">(.*?)</dl>', page, "積雪")
+    return [(to_cm(value), date) for value in re.findall(r'<span class="number">(.*?)</span>', block)]
+
+
+# ---------------------------------------------------------
+# 天気と最高・最低気温（Open-Meteo の予報。気象庁などの予報をもとにした、無料の天気予報サービス）
+# 10か所まとめて1回で読む。気温は各スキー場のゲレンデの中ほどの高さの予報
+# ---------------------------------------------------------
+
+WEATHER_API = "https://api.open-meteo.com/v1/forecast"
+
+# 天気の番号（世界気象機関 WMO の決まり）→ (表示する言葉, 絵文字)。その日のいちばん悪い天気
+WEATHER_CODES = {
+    0: ("快晴", "☀"), 1: ("晴れ", "☀"), 2: ("晴れ時々くもり", "⛅"), 3: ("くもり", "☁"),
+    45: ("霧", "🌫"), 48: ("霧", "🌫"),
+    51: ("霧雨", "☂"), 53: ("霧雨", "☂"), 55: ("霧雨", "☂"), 56: ("着氷性の霧雨", "☂"), 57: ("着氷性の霧雨", "☂"),
+    61: ("小雨", "☂"), 63: ("雨", "☂"), 65: ("強い雨", "☂"), 66: ("着氷性の雨", "☂"), 67: ("着氷性の雨", "☂"),
+    71: ("小雪", "❄"), 73: ("雪", "❄"), 75: ("大雪", "❄"), 77: ("霧雪", "❄"),
+    80: ("にわか雨", "☂"), 81: ("にわか雨", "☂"), 82: ("激しいにわか雨", "☂"),
+    85: ("にわか雪", "❄"), 86: ("強いにわか雪", "❄"),
+    95: ("雷雨", "⚡"), 96: ("雷雨・ひょう", "⚡"), 97: ("激しい雷雨", "⚡"), 99: ("雷雨・ひょう", "⚡"),
+}
+
+
+def weather_url():
+    """10か所の予報をまとめて頼むURL（場所の順番は RESORTS と同じ）"""
+    points = [resort["weather"] for resort in RESORTS]
+    query = urllib.parse.urlencode({
+        "latitude": ",".join(str(lat) for lat, _, _ in points),
+        "longitude": ",".join(str(lon) for _, lon, _ in points),
+        "elevation": ",".join(str(height) for _, _, height in points),
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min",
+        "timezone": "Asia/Tokyo",
+        "forecast_days": 1,
+    }, safe=",/")
+    return f"{WEATHER_API}?{query}"
+
+
+def read_weather(page, today):
+    """予報 → {スキー場のid: {"date", "label", "icon", "max", "min"}}。読めないスキー場は入れない"""
+    data = json.loads(page)
+    if isinstance(data, dict):
+        data = [data]
+    if len(data) != len(RESORTS):
+        raise Unreadable(f"予報の数（{len(data)}）がスキー場の数と合わない")
+    result = {}
+    for resort, item in zip(RESORTS, data):
+        daily = item["daily"]
+        if daily["time"][0] != today.isoformat():
+            raise Unreadable(f"今日（{today}）の予報ではない（{daily['time'][0]}）")
+        code, high, low = daily["weather_code"][0], daily["temperature_2m_max"][0], daily["temperature_2m_min"][0]
+        if code not in WEATHER_CODES or high is None or low is None:
+            note(f"{resort['name']}: 天気の予報を読めなかった（天気の番号 {code}）")
+            continue
+        label, icon = WEATHER_CODES[code]
+        result[resort["id"]] = {"date": today.isoformat(), "label": label, "icon": icon,
+                                "max": round(high), "min": round(low)}
+    return result
+
+
 def need(pages, key):
     """ページの中身を取り出す（取得に失敗していたら「読めなかった」にする）"""
     if pages.get(key) is None:
@@ -630,59 +746,84 @@ def hakuba(slug):
     return lambda pages, today: read_hakuba(need(pages, "hakuba"), slug)
 
 
+def hakuba_snow(slug):
+    """白馬バレーのページの積雪（1か所だけ）。各スキー場のページが読めないときの予備"""
+    return lambda pages, today: read_hakuba(need(pages, "hakuba"), slug)["snow"]
+
+
 # 表に並べるスキー場（ここに書いた順番で表示する）。
-# readers：積雪・滑走可否・コース数を読む（白馬の5行は白馬バレーのページで、積雪はここから読む）
+# readers：積雪・滑走可否・コース数を読む（白馬の5行は白馬バレーのページ）
 # own：白馬の各スキー場の公式ページ（コースの一覧）。滑走可否とコース数はこちらを優先する。
 #      読めないとき（サイトのメンテナンス中など）は白馬バレーの滑走可否を使い、コース数は「—」にする
+# snow：白馬の積雪。[(各スキー場のページの地点, 読めないときの予備), ...] を合わせて「少ない〜多い」で出す
+# weather：天気と気温の予報の場所（緯度, 経度, 標高m）。標高はゲレンデの中ほど
 # official：表の「公式」リンクの行き先
 # スキー場を増やすときは、読み取りの関数を作ってここに足す。
 RESORTS = [
     {
         "id": "zao", "name": "蔵王温泉", "page": "zao.html", "official": PAGES["zao"],
-        "readers": [lambda pages, today: read_zao(need(pages, "zao"))],
+        "readers": [lambda pages, today: read_zao(need(pages, "zao"))],  # 積雪は6つのエリア
+        "weather": (38.16, 140.415, 1200),
     },
     {
         "id": "madarao", "name": "斑尾高原", "page": "madarao.html", "official": PAGES["madarao_cond"],
         "readers": [lambda pages, today: read_madarao(need(pages, "madarao"), pages.get("madarao_cond") or "", today)],
+        "weather": (36.848, 138.32, 1100),  # 積雪は公式ページに1か所だけ
     },
     {
         "id": "shiga", "name": "志賀高原", "page": "shiga.html", "official": PAGES["shiga"],
-        "readers": [lambda pages, today: read_shiga(need(pages, "shiga"))],
+        "readers": [lambda pages, today: read_shiga(need(pages, "shiga"))],  # 積雪は18のスキー場
+        "weather": (36.715, 138.5, 1600),
     },
     {
         "id": "cortina", "name": "白馬コルチナ", "page": "cortina.html", "official": PAGES["cortina"],
-        "readers": [hakuba("cortina")],
+        "readers": [hakuba("cortina")],  # 公式サイトがメンテナンス中なので、積雪は白馬バレーの1か所
         "own": lambda pages, today: read_cortina_courses(need(pages, "cortina"), today),
+        "weather": (36.82, 137.88, 1100),
     },
     {
         # 栂池の公式ページのコース状況は、別のアプリの埋め込みで読めないので、白馬バレーの滑走可否を使う
         "id": "tsugaike", "name": "栂池高原", "page": "tsugaike.html", "official": "https://www.tsugaike.gr.jp/",
         "readers": [hakuba("tsugaike")],
+        "snow": [(lambda pages, today: read_tsugaike_snow(need(pages, "tsugaike_top"), today), hakuba_snow("tsugaike"))],
+        "weather": (36.768, 137.857, 1250),
     },
     {
         "id": "iwatake", "name": "白馬岩岳", "page": "iwatake.html", "official": PAGES["iwatake"],
         "readers": [hakuba("iwatake")],
         "own": lambda pages, today: read_iwatake_courses(need(pages, "iwatake")),
+        "snow": [(lambda pages, today: read_iwatake_snow(need(pages, "iwatake_top")), hakuba_snow("iwatake"))],
+        "weather": (36.722, 137.858, 1000),
     },
     {
         "id": "happo", "name": "白馬八方尾根", "page": "happo.html", "official": PAGES["happo"],
         "readers": [hakuba("happo")],
         "own": lambda pages, today: read_happo_courses(need(pages, "happo")),
+        "snow": [(lambda pages, today: read_happo_snow(need(pages, "happo_top")), hakuba_snow("happo"))],
+        "weather": (36.70, 137.833, 1300),
     },
     {
         "id": "goryu", "name": "白馬47＆五竜", "page": "goryu.html", "official": PAGES["goryu"],
         "readers": [hakuba("goryu"), hakuba("hakuba47")],
         "own": lambda pages, today: read_goryu_courses(need(pages, "goryu")),
+        # 五竜の3地点と、Hakuba47（自分のページは読めないので白馬バレーの1か所）を合わせる
+        "snow": [(lambda pages, today: read_goryu_snow(need(pages, "goryu_top"), need(pages, "goryu")), hakuba_snow("goryu")),
+                 (hakuba_snow("hakuba47"), None)],
+        "weather": (36.668, 137.833, 1200),
     },
     {
         "id": "okuibuki", "name": "奥伊吹", "page": "okuibuki.html", "official": PAGES["okuibuki"],
-        "readers": [lambda pages, today: read_okuibuki(need(pages, "okuibuki"))],
+        "readers": [lambda pages, today: read_okuibuki(need(pages, "okuibuki"))],  # 積雪は1か所だけ
+        "weather": (35.49, 136.42, 900),
     },
     {
         "id": "biwako", "name": "琵琶湖バレイ", "page": "biwako.html", "official": PAGES["biwako"],
-        "readers": [lambda pages, today: read_biwako(need(pages, "biwako"))],
+        "readers": [lambda pages, today: read_biwako(need(pages, "biwako"))],  # 積雪は1か所だけ
+        "weather": (35.253, 135.878, 1100),
     },
 ]
+
+PAGES["weather"] = weather_url()
 
 
 # ---------------------------------------------------------
@@ -775,9 +916,32 @@ def build_row(resort, pages, today):
     if "own" in resort:  # 白馬：滑走可否とコース数は、各スキー場の公式ページを優先する
         own = read_own(resort, pages, today)
         status, pair, date = own if own else (status, None, None)
+    if "snow" in resort:  # 白馬：積雪は各スキー場のページのいくつかの地点（読めないときは白馬バレー）
+        row["snow"] = snow_label(read_snow_points(resort, pages, today))
     row["status"] = status
     row["courses"] = course_label(pair, date, status, today)
     return row
+
+
+def fresh_snow(reader, pages, today, name):
+    """積雪の地点を読んで、新しい数字だけを返す。読めなければ []"""
+    try:
+        points = reader(pages, today)
+    except Exception as error:
+        note(f"{name}: 積雪を読めなかった（{error}）")
+        return []
+    return [value for value, date in points if value is not None and is_new(date, today)]
+
+
+def read_snow_points(resort, pages, today):
+    """各スキー場のページの地点を合わせる。ページの数字が無い・古いときは、予備（白馬バレー）を使う"""
+    values = []
+    for main, backup in resort["snow"]:
+        found = fresh_snow(main, pages, today, resort["name"])
+        if not found and backup:
+            found = fresh_snow(backup, pages, today, resort["name"])
+        values += found
+    return values
 
 
 def time_label(moment):
@@ -815,6 +979,11 @@ def carry_over(row, before, now):
 
 def build_data(pages, now, previous=None):
     previous = previous or {}
+    try:  # 天気は読めなくても失敗にはしない（ページには出ないだけ）
+        weather = read_weather(need(pages, "weather"), now.date())
+    except Exception as error:
+        note(f"天気の予報を読めなかった（{error}）")
+        weather = {}
     rows = []
     for resort in RESORTS:
         row = build_row(resort, pages, now.date())
@@ -823,6 +992,7 @@ def build_data(pages, now, previous=None):
         else:
             row["readAt"] = now.isoformat(timespec="seconds")
             row["failures"] = 0
+        row["weather"] = weather.get(row["id"])
         rows.append(row)
     return {"updatedAt": now.isoformat(timespec="seconds"), "updatedLabel": time_label(now), "resorts": rows}
 
@@ -883,7 +1053,9 @@ def main():
         extra = f" ※{failure_label(row)}" if row["failures"] else ""
         if row.get("readLabel"):
             extra += f"、{row['readLabel']}の情報を表示"
-        print(f"{row['name']}: 積雪={row['snow'] or '-'} 滑走可否={row['status']} コース={row['courses'] or '-'}{extra}")
+        weather = row["weather"]
+        weather_text = f" 天気={weather['label']} {weather['max']}℃/{weather['min']}℃" if weather else " 天気=-"
+        print(f"{row['name']}: 積雪={row['snow'] or '-'} 滑走可否={row['status']} コース={row['courses'] or '-'}{weather_text}{extra}")
 
     repeated = [row["name"] for row in data["resorts"] if row["failures"] >= NOTIFY_AFTER_FAILURES]
     if repeated:

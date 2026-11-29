@@ -385,9 +385,25 @@ function setupSnowTable() {
             $statusCell.append($('<span class="snow-old">').text(resort.readLabel + 'の情報'));
         }
 
+        // 積雪の下に、今日の天気と最高・最低気温（予報の日付が今日のときだけ）
+        var $snowCell = $('<td class="snow-depth">').append(
+            $('<span class="snow-cm">').text((!isOld && resort.snow) || '—')
+        );
+        var weather = resort.weather;
+        if (!isOld && weather && weather.date === todayInJapan()) {
+            $snowCell.append(
+                $('<span class="snow-weather">').text(weather.icon + ' ' + weather.label),
+                $('<span class="snow-temp">').append(
+                    $('<span class="snow-temp-max">').text(weather.max + '℃'),
+                    ' / ',
+                    $('<span class="snow-temp-min">').text(weather.min + '℃')
+                )
+            );
+        }
+
         $('<tr>').append(
             $('<th scope="row">').append($name, $official),
-            $('<td class="snow-depth">').text((!isOld && resort.snow) || '—'),
+            $snowCell,
             $statusCell,
             $('<td class="snow-courses">').text((!isOld && resort.courses) || '—')
         ).appendTo($rows);
@@ -399,6 +415,16 @@ function setupSnowTable() {
         $('<span>').text(isOld
             ? '最終更新は ' + data.updatedLabel + ' です。自動更新が止まっているようなので、最新の情報は公式サイトでご確認ください。'
             : data.updatedLabel + ' 時点の情報です。正確な情報は各スキー場の公式サイトでご確認ください。'),
-        $('<span>').text('コースの欄は「滑走できるコース数/全コース数」です。')
+        $('<span>').text('コースの欄は「滑走できるコース数/全コース数」です。'),
+        $('<span>').append(
+            '天気と最高/最低気温は、ゲレンデの中ほどの高さの予報です（天気データ：',
+            $('<a href="https://open-meteo.com/" target="_blank" rel="noopener">').text('Open-Meteo.com'),
+            '、CC BY 4.0）。'
+        )
     );
+}
+
+// 日本時間の今日の日付（「2026-11-29」の形）
+function todayInJapan() {
+    return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }

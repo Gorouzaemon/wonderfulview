@@ -676,6 +676,36 @@ a {
     color: #37424c;
 }
 
+/* 積雪の下の、今日の天気と最高・最低気温 */
+.snow-cm {
+    display: block;
+}
+
+.snow-weather,
+.snow-temp {
+    display: block;
+    color: #4a5e72;
+    font-size: .75rem;
+    line-height: 1.4;
+    white-space: normal;  /* 細い画面では折り返してよい */
+}
+
+.snow-weather {
+    margin-top: 2px;
+}
+
+.snow-temp-max {
+    color: #c0392b;  /* 最高気温は赤 */
+}
+
+.snow-temp-min {
+    color: #1a5fd6;  /* 最低気温は青 */
+}
+
+.snow-note a {
+    color: inherit;
+}
+
 /* 公式サイトが一時的に読めず、前回の情報を出しているときの「◯月◯日◯時◯分の情報」 */
 .snow-old {
     display: block;
