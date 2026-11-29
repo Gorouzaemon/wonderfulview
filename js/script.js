@@ -385,27 +385,29 @@ function setupSnowTable() {
             $statusCell.append($('<span class="snow-old">').text(resort.readLabel + 'の情報'));
         }
 
-        // 積雪の下に、今日の天気と最高・最低気温（予報の日付が今日のときだけ）
-        var $snowCell = $('<td class="snow-depth">').append(
-            $('<span class="snow-cm">').text((!isOld && resort.snow) || '—')
-        );
+        // 積雪の右の列に、今日の天気と最高・最低気温（予報の日付が今日のときだけ）
+        // 最高気温の「℃」は、スマホでは幅を節約するため CSS で隠す（「0/-4℃」になる）
+        var $weatherCell = $('<td class="snow-weather-cell">');
         var weather = resort.weather;
         if (!isOld && weather && weather.date === todayInJapan()) {
-            $snowCell.append(
+            $weatherCell.append(
                 $('<span class="snow-weather">').text(weather.icon + ' ' + weather.label),
                 $('<span class="snow-temp">').append(
-                    $('<span class="snow-temp-max">').text(weather.max + '℃'),
-                    ' / ',
+                    $('<span class="snow-temp-max">').append(weather.max, $('<span class="snow-temp-unit">').text('℃')),
+                    $('<span class="snow-temp-slash">').text('/'),
                     $('<span class="snow-temp-min">').text(weather.min + '℃')
                 )
             );
+        } else {
+            $weatherCell.text('—');
         }
 
         $('<tr>').append(
             $('<th scope="row">').append($name, $official),
-            $snowCell,
+            $('<td class="snow-depth">').append(breakable((!isOld && resort.snow) || '—', '〜')),
+            $weatherCell,
             $statusCell,
-            $('<td class="snow-courses">').text((!isOld && resort.courses) || '—')
+            $('<td class="snow-courses">').append(breakable((!isOld && resort.courses) || '—', '/'))
         ).appendTo($rows);
     });
 
@@ -422,6 +424,18 @@ function setupSnowTable() {
             '、CC BY 4.0）。'
         )
     );
+}
+
+// 「110〜180cm」「105/110」を、細い画面では「〜」「/」の後ろでだけ折り返せるようにする（<wbr> を入れる）
+function breakable(text, mark) {
+    var $span = $('<span>');
+    $.each(String(text).split(mark), function (i, part) {
+        if (i > 0) {
+            $span.append(document.createTextNode(mark), $('<wbr>'));
+        }
+        $span.append(document.createTextNode(part));
+    });
+    return $span;
 }
 
 // 日本時間の今日の日付（「2026-11-29」の形）

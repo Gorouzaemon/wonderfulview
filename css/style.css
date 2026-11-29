@@ -610,14 +610,21 @@ a {
     text-align: left;
 }
 
-/* 積雪・滑走可否・コースの列の幅をそろえる（中身によって列の位置が変わらないように） */
-.snow-table thead th:nth-child(2),
+/* 積雪・天気・滑走可否・コースの列の幅をそろえる（中身によって列の位置が変わらないように） */
+.snow-table thead th:nth-child(2) {
+    width: 16%;  /* 積雪 */
+}
+
 .snow-table thead th:nth-child(3) {
-    width: 22%;
+    width: 17%;  /* 天気 */
 }
 
 .snow-table thead th:nth-child(4) {
-    width: 13%;
+    width: 18%;  /* 滑走可否 */
+}
+
+.snow-table thead th:nth-child(5) {
+    width: 11%;  /* コース */
 }
 
 .snow-name {
@@ -676,30 +683,31 @@ a {
     color: #37424c;
 }
 
-/* 積雪の下の、今日の天気と最高・最低気温 */
-.snow-cm {
-    display: block;
-}
-
+/* 積雪の右の列：今日の天気と最高・最低気温 */
 .snow-weather,
 .snow-temp {
     display: block;
-    color: #4a5e72;
-    font-size: .75rem;
-    line-height: 1.4;
-    white-space: normal;  /* 細い画面では折り返してよい */
+    line-height: 1.5;
+    white-space: nowrap;
 }
 
-.snow-weather {
-    margin-top: 2px;
+.snow-temp {
+    font-variant-numeric: tabular-nums;
+}
+
+.snow-temp-slash {
+    margin: 0 .3em;
+    color: #8a9aa8;
 }
 
 .snow-temp-max {
     color: #c0392b;  /* 最高気温は赤 */
+    font-weight: 700;
 }
 
 .snow-temp-min {
     color: #1a5fd6;  /* 最低気温は青 */
+    font-weight: 700;
 }
 
 .snow-note a {
@@ -1149,12 +1157,36 @@ body.is-locked {
         padding: 9px 2px;
     }
 
-    /* 列の幅は中身に合わせる（4列あるので固定すると足りなくなる） */
+    /* 列の幅は中身に合わせる（5列あるので固定すると足りなくなる） */
     .snow-table thead th:nth-child(n) {
         width: auto;
         font-size: .78rem;
         letter-spacing: 0;
         white-space: nowrap;
+    }
+
+    /* 5列が細い画面に収まるように：積雪（110〜180cm）とコース（105/110）は「〜」「/」の後ろで折り返してよい
+       （折り返してよい場所は script.js が <wbr> で入れている） */
+    .snow-depth,
+    .snow-courses {
+        white-space: normal;
+    }
+
+    /* 天気：長い天気（晴れ時々くもり など）は折り返す。最高気温の「℃」は省いて「0/-4℃」にする */
+    .snow-weather {
+        white-space: normal;
+    }
+
+    .snow-temp {
+        font-size: .8rem;
+    }
+
+    .snow-temp-unit {
+        display: none;
+    }
+
+    .snow-temp-slash {
+        margin: 0 .1em;
     }
 
     /* 「公式」はスキー場名の下の行に置いて、横幅を節約する */
@@ -1167,13 +1199,15 @@ body.is-locked {
 
     .snow-status {
         min-width: 0;
-        padding: 2px 7px;
-        font-size: .78rem;
+        padding: 2px 5px;
+        font-size: .72rem;
+        white-space: nowrap;  /* 「クロ／ーズ」のように途中で折れないように */
     }
 
     .snow-status.is-unknown {
-        padding: 2px 5px;
-        font-size: .68rem;
+        padding: 2px 4px;
+        font-size: .66rem;
+        white-space: normal;  /* 「公式サイトを確認」は長いので折り返す */
     }
 
     /* スマホは写真を上、文章を下に縦に並べて、どちらも大きく見せる */
