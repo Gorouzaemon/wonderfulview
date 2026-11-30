@@ -754,9 +754,14 @@ a {
     text-wrap: balance;
 }
 
-/* 2つの文は、幅が足りないときに文の切れ目で折り返す */
+/* それぞれの文は、幅が足りないときに文の切れ目で折り返す */
 .snow-note span {
     display: inline-block;
+}
+
+/* 天気の出典は、いつも1行に分けて最後に出す */
+.snow-note .snow-credit {
+    display: block;
 }
 
 

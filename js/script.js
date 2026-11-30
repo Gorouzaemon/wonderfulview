@@ -412,16 +412,19 @@ function setupSnowTable() {
     });
 
     $('#js-snow-table').prop('hidden', false);
-    // 2つの文は、幅が足りないときに文の切れ目で折り返す（CSS の .snow-note span）
+    // それぞれの文は、幅が足りないときに文の切れ目で折り返す（CSS の .snow-note span）
     $('#js-snow-note').empty().append(
         $('<span>').text(isOld
             ? '最終更新は ' + data.updatedLabel + ' です。自動更新が止まっているようなので、最新の情報は公式サイトでご確認ください。'
             : data.updatedLabel + ' 時点の情報です。正確な情報は各スキー場の公式サイトでご確認ください。'),
         $('<span>').text('コースの欄は「滑走できるコース数/全コース数」です。'),
-        $('<span>').append(
-            '天気と最高/最低気温は、ゲレンデの中ほどの高さの予報です（天気データ：',
+        // 天気の出典（Open-Meteo のデータは CC BY 4.0。出典とライセンスへのリンクを載せる決まり）
+        $('<span class="snow-credit">').append(
+            '天気データ：',
             $('<a href="https://open-meteo.com/" target="_blank" rel="noopener">').text('Open-Meteo.com'),
-            '、CC BY 4.0）。'
+            '（',
+            $('<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">').text('CC BY 4.0'),
+            '）'
         )
     );
 }
