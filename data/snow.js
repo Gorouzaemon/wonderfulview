@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-12-01T17:29:57+09:00",
-  "updatedLabel": "12月1日 17時29分",
+  "updatedAt": "2026-12-01T20:02:12+09:00",
+  "updatedLabel": "12月1日 20時2分",
   "resorts": [
     {
       "id": "zao",
@@ -11,7 +11,7 @@ window.SNOW_DATA = {
       "snow": "0〜35cm",
       "status": "closed",
       "courses": "0/23",
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -42,10 +42,10 @@ window.SNOW_DATA = {
       "name": "斑尾高原",
       "page": "madarao.html",
       "official": "https://www.madarao.jp/ski/conditions",
-      "snow": "8cm",
+      "snow": "6cm",
       "status": "closed",
       "courses": "0/32",
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -79,7 +79,7 @@ window.SNOW_DATA = {
       "snow": "0〜25cm",
       "status": "partial",
       "courses": "1/110",
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -113,8 +113,9 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
+      "failures": 1,
       "readAt": "2026-12-01T17:29:57+09:00",
-      "failures": 0,
+      "readLabel": "12月1日 17時29分",
       "weather": [
         {
           "date": "2026-12-01",
@@ -145,9 +146,9 @@ window.SNOW_DATA = {
       "page": "tsugaike.html",
       "official": "https://www.tsugaike.gr.jp/",
       "snow": "30〜111cm",
-      "status": "closed",
+      "status": "partial",
       "courses": null,
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -181,7 +182,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -215,7 +216,7 @@ window.SNOW_DATA = {
       "snow": "18〜160cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -249,7 +250,7 @@ window.SNOW_DATA = {
       "snow": "0〜105cm",
       "status": "partial",
       "courses": "14/39",
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -283,7 +284,7 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
@@ -317,7 +318,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-12-01T17:29:57+09:00",
+      "readAt": "2026-12-01T20:02:12+09:00",
       "failures": 0,
       "weather": [
         {
