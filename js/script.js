@@ -385,11 +385,11 @@ function setupSnowTable() {
             $statusCell.append($('<span class="snow-old">').text(resort.readLabel + 'の情報'));
         }
 
-        // 積雪の右の列に、今日の天気と最高・最低気温（予報の日付が今日のときだけ）
+        // 積雪の右の列に、今日の天気と最高・最低気温（保存してある数日分の予報から今日の分を出す）
         // 最高気温の「℃」は、スマホでは幅を節約するため CSS で隠す（「0/-4℃」になる）
         var $weatherCell = $('<td class="snow-weather-cell">');
-        var weather = resort.weather;
-        if (!isOld && weather && weather.date === todayInJapan()) {
+        var weather = todaysWeather(resort.weather);
+        if (!isOld && weather) {
             $weatherCell.append(
                 $('<span class="snow-weather">').append(weatherIcon(weather.icon), document.createTextNode(weather.label)),
                 $('<span class="snow-temp">').append(
@@ -493,4 +493,18 @@ function breakable(text, mark) {
 // 日本時間の今日の日付（「2026-11-29」の形）
 function todayInJapan() {
     return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+// 保存してある数日分の予報から、今日（日本時間）の分を探す（無ければ null）。
+// GitHub の実行が遅れて日付が変わっても、前の日に保存した「今日の予報」を出せる。
+// 1日分だけ保存していたころのデータ（配列でない形）にも対応
+function todaysWeather(weather) {
+    var days = Array.isArray(weather) ? weather : (weather ? [weather] : []);
+    var today = todayInJapan();
+    for (var i = 0; i < days.length; i++) {
+        if (days[i] && days[i].date === today) {
+            return days[i];
+        }
+    }
+    return null;
 }

@@ -6,6 +6,8 @@ data/snow.js を作り直すプログラム。
 
 ・積雪は、公式ページに載っている地点（ふもと〜山頂）の「少ない〜多い」で出す（例：0〜100cm）。
   1か所しか載っていないスキー場は、その1か所の数字。
+・天気は今日から3日分の予報を保存し、ページは「今日」の分を出す。
+  GitHub の実行が遅れて日付が変わっても、前の日に保存した今日の予報が出る。
 
 ・AI は使っていない。決まったページを1回ずつ読んで、決まった場所の文字を拾うだけ。
 ・GitHub Actions が毎日2回（夜中3時7分と朝7時30分ごろ）、自動で動かす（.github/workflows/update-snow.yml）。
@@ -685,6 +687,9 @@ def read_tsugaike_snow(page, today):
 # ---------------------------------------------------------
 
 WEATHER_API = "https://api.open-meteo.com/v1/forecast"
+# 今日から何日分の予報を保存するか。GitHub の実行は何時間も遅れることがあるので、
+# 日付が変わってまだ実行されていなくても、前の日に保存した「今日の予報」をページに出せるようにする
+WEATHER_DAYS = 3
 
 # 天気の番号（世界気象機関 WMO の決まり）→ (表示する言葉, 記号の名前)。その日のいちばん悪い天気。
 # 記号はページ側（script.js）が描く：snow は「❄」、ほかは線だけのアイコン
@@ -710,13 +715,14 @@ def weather_url():
         "elevation": ",".join(str(height) for _, _, height in points),
         "daily": "weather_code,temperature_2m_max,temperature_2m_min",
         "timezone": "Asia/Tokyo",
-        "forecast_days": 1,
+        "forecast_days": WEATHER_DAYS,
     }, safe=",/")
     return f"{WEATHER_API}?{query}"
 
 
 def read_weather(page, today):
-    """予報 → {スキー場のid: {"date", "label", "icon", "max", "min"}}。読めないスキー場は入れない"""
+    """予報 → {スキー場のid: [{"date", "label", "icon", "max", "min"}, ...]}（今日から WEATHER_DAYS 日分）。
+    読めない日は飛ばし、1日も読めないスキー場は入れない"""
     data = json.loads(page)
     if isinstance(data, dict):
         data = [data]
@@ -727,14 +733,40 @@ def read_weather(page, today):
         daily = item["daily"]
         if daily["time"][0] != today.isoformat():
             raise Unreadable(f"今日（{today}）の予報ではない（{daily['time'][0]}）")
-        code, high, low = daily["weather_code"][0], daily["temperature_2m_max"][0], daily["temperature_2m_min"][0]
-        if code not in WEATHER_CODES or high is None or low is None:
-            note(f"{resort['name']}: 天気の予報を読めなかった（天気の番号 {code}）")
-            continue
-        label, icon = WEATHER_CODES[code]
-        result[resort["id"]] = {"date": today.isoformat(), "label": label, "icon": icon,
-                                "max": round(high), "min": round(low)}
+        days = []
+        each_day = zip(daily["time"], daily["weather_code"], daily["temperature_2m_max"], daily["temperature_2m_min"])
+        for date, code, high, low in list(each_day)[:WEATHER_DAYS]:
+            if code not in WEATHER_CODES or high is None or low is None:
+                note(f"{resort['name']}: {date} の天気の予報を読めなかった（天気の番号 {code}）")
+                continue
+            label, icon = WEATHER_CODES[code]
+            days.append({"date": date, "label": label, "icon": icon, "max": round(high), "min": round(low)})
+        if days:
+            result[resort["id"]] = days
     return result
+
+
+def weather_days(value):
+    """保存してある予報を「日ごとのリスト」にそろえる（1日分だけ保存していたころの形にも対応）"""
+    if isinstance(value, dict):
+        value = [value]
+    if not isinstance(value, list):
+        return []
+    return [day for day in value if isinstance(day, dict) and isinstance(day.get("date"), str)]
+
+
+def merge_weather(new_days, before, today):
+    """今回の予報を優先し、足りない日（予報が取れなかった日など）は前回保存した予報で補う。
+    前回の分は今日以降の日だけ使う。1日も無ければ None"""
+    by_date = {day["date"]: day for day in weather_days(before.get("weather")) if day["date"] >= today.isoformat()}
+    by_date.update({day["date"]: day for day in weather_days(new_days)})
+    days = [by_date[date] for date in sorted(by_date)][:WEATHER_DAYS]
+    return days or None
+
+
+def weather_on(days, date):
+    """日ごとの予報から、その日の分を取り出す（無ければ None）"""
+    return next((day for day in weather_days(days) if day["date"] == date.isoformat()), None)
 
 
 def need(pages, key):
@@ -994,7 +1026,7 @@ def build_data(pages, now, previous=None):
         else:
             row["readAt"] = now.isoformat(timespec="seconds")
             row["failures"] = 0
-        row["weather"] = weather.get(row["id"])
+        row["weather"] = merge_weather(weather.get(row["id"]), previous.get(row["id"], {}), now.date())
         rows.append(row)
     return {"updatedAt": now.isoformat(timespec="seconds"), "updatedLabel": time_label(now), "resorts": rows}
 
@@ -1055,7 +1087,7 @@ def main():
         extra = f" ※{failure_label(row)}" if row["failures"] else ""
         if row.get("readLabel"):
             extra += f"、{row['readLabel']}の情報を表示"
-        weather = row["weather"]
+        weather = weather_on(row["weather"], now.date())
         weather_text = f" 天気={weather['label']} {weather['max']}℃/{weather['min']}℃" if weather else " 天気=-"
         print(f"{row['name']}: 積雪={row['snow'] or '-'} 滑走可否={row['status']} コース={row['courses'] or '-'}{weather_text}{extra}")
 
