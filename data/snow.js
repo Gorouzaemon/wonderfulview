@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-12-02T19:17:15+09:00",
-  "updatedLabel": "12月2日 19時17分",
+  "updatedAt": "2026-12-02T19:21:26+09:00",
+  "updatedLabel": "12月2日 19時21分",
   "resorts": [
     {
       "id": "zao",
@@ -11,7 +11,7 @@ window.SNOW_DATA = {
       "snow": "0〜30cm",
       "status": "closed",
       "courses": "0/23",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -45,7 +45,7 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": "0/32",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -79,7 +79,7 @@ window.SNOW_DATA = {
       "snow": "0〜30cm",
       "status": "partial",
       "courses": "4/110",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -111,9 +111,10 @@ window.SNOW_DATA = {
       "page": "cortina.html",
       "official": "https://www.hgp.co.jp/cortina/ski/",
       "snow": "0cm",
-      "status": "unknown",
+      "status": "closed",
       "courses": null,
-      "failures": 2,
+      "readAt": "2026-12-02T19:21:26+09:00",
+      "failures": 0,
       "weather": [
         {
           "date": "2026-12-02",
@@ -146,7 +147,7 @@ window.SNOW_DATA = {
       "snow": "15〜96cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -180,7 +181,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -214,7 +215,7 @@ window.SNOW_DATA = {
       "snow": "18〜70cm",
       "status": "partial",
       "courses": "3/33",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -248,7 +249,7 @@ window.SNOW_DATA = {
       "snow": "0〜105cm",
       "status": "partial",
       "courses": "14/39",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -282,7 +283,7 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
@@ -316,7 +317,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-12-02T19:17:15+09:00",
+      "readAt": "2026-12-02T19:21:26+09:00",
       "failures": 0,
       "weather": [
         {
