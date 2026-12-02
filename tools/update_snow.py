@@ -10,7 +10,7 @@ data/snow.js を作り直すプログラム。
   GitHub の実行が遅れて日付が変わっても、前の日に保存した今日の予報が出る。
 
 ・AI は使っていない。決まったページを1回ずつ読んで、決まった場所の文字を拾うだけ。
-・GitHub Actions が毎日2回（夜中3時7分と朝7時30分ごろ）、自動で動かす（.github/workflows/update-snow.yml）。
+・GitHub Actions が毎朝自動で動かす（いつ・どうやって動くかは .github/workflows/update-snow.yml に書いてある）。
 ・Python の標準機能だけで動くので、何もインストールしなくてよい。
 
 手元で試すとき（サイトのフォルダで実行）:
