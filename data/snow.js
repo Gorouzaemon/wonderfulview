@@ -75,7 +75,7 @@ window.SNOW_DATA = {
       "id": "shiga",
       "name": "志賀高原",
       "page": "shiga.html",
-      "official": "https://www.shigakogen.gr.jp/lift_information/",
+      "official": "https://www.shigakogen-ski.or.jp/lift/index.php",
       "snow": "0〜30cm",
       "status": "partial",
       "courses": "5/110",

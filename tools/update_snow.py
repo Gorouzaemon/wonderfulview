@@ -808,7 +808,10 @@ RESORTS = [
         "weather": (36.848, 138.32, 1100),  # 積雪は公式ページに1か所だけ
     },
     {
-        "id": "shiga", "name": "志賀高原", "page": "shiga.html", "official": PAGES["shiga"],
+        "id": "shiga", "name": "志賀高原", "page": "shiga.html",
+        # 情報は PAGES["shiga"] のページから読むが、表の「公式」リンクはこちらのページを開く
+        # （リフト運行・ゲレンデ状況｜志賀高原 SHIGA KOGEN MOUNTAIN RESORT）
+        "official": "https://www.shigakogen-ski.or.jp/lift/index.php",
         "readers": [lambda pages, today: read_shiga(need(pages, "shiga"))],  # 積雪は18のスキー場
         "weather": (36.715, 138.5, 1600),
     },
