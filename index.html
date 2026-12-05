@@ -155,11 +155,12 @@
         <!-- お問い合わせ：「お問い合わせ」ボタンを押すと、お名前・メールアドレス・ご用件の欄が開く。
              送られた内容は Web3Forms（https://web3forms.com/ の無料サービス）が管理人にメールで届ける。
              届け先のメールアドレスはこのページには書かない。下の access_key（アクセスキー）が届け先の代わりになる。
+             届け先を変えたいときは、このページではなく Web3Forms の管理画面（https://app.web3forms.com/）で変える。
              アクセスキーは公開しても大丈夫なもの（Web3Forms の説明より）。送信のしくみは script.js の「9. お問い合わせ」 -->
         <details class="contact-box">
             <summary class="toggle-button"><span class="toggle-open">お問い合わせ</span><span class="toggle-close">閉じる</span><span class="toggle-arrow" aria-hidden="true">↓</span></summary>
             <form class="contact-form" id="js-contact-form" action="https://api.web3forms.com/submit" method="POST">
-                <input type="hidden" name="access_key" value="">
+                <input type="hidden" name="access_key" value="08e3b944-4d06-4f7b-a2dd-a92cc4e4979d">
                 <input type="hidden" name="subject" value="【スキー場絶景集】お問い合わせ">
                 <input type="hidden" name="from_name" value="スキー場絶景集">
                 <!-- ロボットよけ（人には見えない欄。ここにチェックが入っていたら送らない） -->
