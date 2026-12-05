@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=13">
+    <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body class="page-top">
 
@@ -112,6 +112,29 @@
         </div>
     </section>
 
+    <!-- 営業情報の表の下：今シーズンの積雪グラフ（スキー場ごとの小さなグラフを並べる）
+         中身は data/snow-history.js。GitHub 上のプログラム（tools/update_snow.py）が毎日1行ずつ書き足して、script.js がグラフにする。
+         データが読み込めなかったときは、このかたまりごと隠れたまま（hidden） -->
+    <section class="snow-section chart-section" id="snow-chart" aria-labelledby="js-chart-heading" hidden>
+        <div class="snow-card">
+            <h2 class="snow-heading" id="js-chart-heading">今シーズンの積雪グラフ</h2>
+            <!-- 線と帯の見方（線＝いちばん多い地点、帯＝いちばん少ない地点まで） -->
+            <p class="chart-key">
+                <span class="chart-key-item"><span class="chart-key-line" aria-hidden="true"></span>いちばん積雪が多い地点</span>
+                <span class="chart-key-item"><span class="chart-key-band" aria-hidden="true"></span>いちばん少ない地点までの幅</span>
+            </p>
+            <div class="chart-grid" id="js-chart-grid"></div>
+            <!-- グラフと同じ数字を表でも見られるようにする（ふだんは閉じている） -->
+            <details class="chart-table-box">
+                <summary>毎日の積雪を表で見る</summary>
+                <div class="chart-table-scroll">
+                    <table class="chart-table" id="js-chart-table"></table>
+                </div>
+            </details>
+            <p class="snow-note" id="js-chart-note"></p>
+        </div>
+    </section>
+
     <!-- 右側のタブ（スキー場以外の絶景サイトは準備中。できたら href="#" を新しいページに書きかえる） -->
     <a class="side-tab" id="js-side-tab" href="#">
         スキー場以外の絶景はこちら<span class="side-tab-arrow">→</span>
@@ -133,9 +156,10 @@
     <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <!-- スキー場の営業情報のデータ（毎日自動で書き換わるので ?v= はいらない） -->
+    <!-- スキー場の営業情報のデータと、積雪グラフ用の毎日の記録（どちらも毎日自動で書き換わるので ?v= はいらない） -->
     <script src="data/snow.js"></script>
-    <script src="js/script.js?v=13"></script>
+    <script src="data/snow-history.js"></script>
+    <script src="js/script.js?v=14"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

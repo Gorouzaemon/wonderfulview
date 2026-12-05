@@ -7,6 +7,7 @@
    5. 「日本地図にもどる」ボタン（スキー場ページ）
    6. 訪問数（トップページのプロフィール写真をクリック）
    7. 本日のスキー場営業情報（トップページの日本地図の下の表）
+   8. 今シーズンの積雪グラフ（営業情報の表の下）
 ========================================================= */
 
 if (window.jQuery) {
@@ -19,6 +20,7 @@ if (window.jQuery) {
         setupBackLink();
         setupVisitCounter();
         setupSnowTable();
+        setupSnowChart();
     });
 } else {
     // jQuery が読み込めなかったとき（ネットにつながっていないときなど）は、
@@ -507,4 +509,352 @@ function todaysWeather(weather) {
         }
     }
     return null;
+}
+
+
+/* ---------------------------------------------------------
+   8. 今シーズンの積雪グラフ（トップページの営業情報の表の下）
+   ・data/snow-history.js の中身（window.SNOW_HISTORY）を、スキー場ごとの小さなグラフにして並べる
+     data/snow-history.js は GitHub 上のプログラム（tools/update_snow.py）が毎日1行ずつ書き足す
+     （AI は使っていないので、毎日更新されても料金はかからない）
+   ・濃い線＝いちばん積雪が多い地点、薄い帯＝いちばん少ない地点までの幅
+   ・縦の目盛り（cm）はどのグラフも同じ。横はシーズンの最初の記録の日から最新の日まで
+   ・カーソルを乗せる／指でなぞる／キーボードの ← → で、その日の積雪が右上に出る
+   ・グラフの高さは CSS の .chart-plot で決める。画面の幅が変わったら描き直す
+--------------------------------------------------------- */
+var DAY_MS = 24 * 60 * 60 * 1000;  // 1日の長さ（ミリ秒）
+
+function setupSnowChart() {
+    var $section = $('#snow-chart');
+    var history = window.SNOW_HISTORY;
+    var data = window.SNOW_DATA;
+    // 読み込めなかったときは、グラフのかたまりごと隠れたまま
+    if (!$section.length || !history || !$.isArray(history.days) || !data) return;
+
+    var days = seasonDays(history.days);
+    if (!days.length) return;
+
+    var firstTime = dateToTime(days[0].date);
+    var range = {  // 横軸：シーズンの最初の記録の日（0日目）から、最新の日（span 日目）まで
+        first: days[0].date,
+        last: days[days.length - 1].date,
+        span: Math.max(1, Math.round((dateToTime(days[days.length - 1].date) - firstTime) / DAY_MS))
+    };
+
+    // スキー場ごとの記録（表と同じ順番）。points = [{ day: 何日目, date, low: 少ない地点, high: 多い地点 }, ...]
+    var maxCm = 0;
+    var charts = [];
+    $.each(data.resorts, function (i, resort) {
+        var points = [];
+        $.each(days, function (j, day) {
+            var value = day.snow && day.snow[resort.id];
+            if ($.isArray(value) && value.length === 2) {
+                points.push({
+                    day: Math.round((dateToTime(day.date) - firstTime) / DAY_MS),
+                    date: day.date,
+                    low: Number(value[0]),
+                    high: Number(value[1])
+                });
+                maxCm = Math.max(maxCm, Number(value[1]));
+            }
+        });
+        charts.push({ resort: resort, points: points });
+    });
+    var scale = chartScale(maxCm);
+
+    // スキー場ごとのカード：上にスキー場名と積雪の数字、下にグラフ
+    var $grid = $('#js-chart-grid').empty();
+    $.each(charts, function (i, chart) {
+        chart.$value = $('<span class="chart-value">');
+        chart.$date = $('<span class="chart-date">');
+        var $card = $('<figure class="chart-card">').append(
+            $('<figcaption class="chart-head">').append(
+                $('<span class="chart-name">').text(chart.resort.name),
+                $('<span class="chart-reading">').append(chart.$value, chart.$date)
+            )
+        ).appendTo($grid);
+
+        if (!chart.points.length) {
+            chart.$value.text('—');
+            // 細い画面では「まだ積雪の発表が／ありません」の切れ目で折り返す（CSS の .chart-empty span）
+            $card.append($('<p class="chart-empty">').append(
+                $('<span>').text('まだ積雪の発表が'),
+                $('<span>').text('ありません')
+            ));
+            return;
+        }
+        chart.$plot = $('<div class="chart-plot" tabindex="0">')
+            .attr('aria-label', chart.resort.name + 'の積雪グラフ（← → キーで日付を動かせます）')
+            .appendTo($card);
+        chart.current = chart.points.length - 1;  // 右上に出している記録の番号（ふだんは最新の日）
+        setupChartPointer(chart);
+    });
+
+    function drawAll() {
+        $.each(charts, function (i, chart) {
+            if (chart.$plot) {
+                drawSnowChart(chart, scale, range);
+            }
+        });
+    }
+
+    $section.prop('hidden', false);  // 先に表示してから、幅を測って描く
+    drawAll();
+
+    // 画面の幅が変わったら描き直す（スマホを横向きにしたときなど）
+    var lastWidth = $grid.width();
+    var timer = null;
+    $(window).on('resize', function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            if ($grid.width() !== lastWidth) {
+                lastWidth = $grid.width();
+                drawAll();
+            }
+        }, 150);
+    });
+
+    // スマホ：グラフ以外の場所を触ったら、右上の数字を最新の日に戻す
+    $(document).on('pointerdown', function (e) {
+        if (e.originalEvent.pointerType === 'mouse') return;
+        $.each(charts, function (i, chart) {
+            if (chart.$plot && !$(e.target).closest(chart.$plot).length) {
+                showChartPoint(chart, chart.points.length - 1, false);
+            }
+        });
+    });
+
+    buildChartTable(charts, days);
+
+    $('#js-chart-note').empty().append(
+        $('<span>').text('各スキー場の公式サイトが発表した積雪を、1日1回記録しています（' +
+            shortDate(range.first) + '〜' + shortDate(range.last) + '）。'),
+        $('<span>').text('グラフにカーソルを乗せる（スマホは指でなぞる）と、その日の積雪が出ます。'),
+        $('<span>').text('縦の目盛りはどのグラフも同じです。')
+    );
+}
+
+// グラフ1つを描く（SVG）。入るのは数字と日付だけなので、文字列で組み立てる
+function drawSnowChart(chart, scale, range) {
+    var $plot = chart.$plot;
+    var width = Math.round($plot.width());
+    var height = Math.round($plot.height());
+    var compact = width < 220;  // スマホで2列のとき：目盛りの数字のための余白を狭くする
+    var m = { top: 8, right: compact ? 6 : 10, bottom: compact ? 18 : 22, left: compact ? 24 : 32 };
+    var plotW = Math.max(1, width - m.left - m.right);
+    var plotH = Math.max(1, height - m.top - m.bottom);
+    var x = function (day) {
+        return m.left + day / range.span * plotW;
+    };
+    var y = function (cm) {
+        return m.top + plotH - Math.min(cm, scale.max) / scale.max * plotH;
+    };
+    var bottomY = height - (compact ? 4 : 6);  // 下の日付の文字の位置
+    var svg = [];
+
+    // 横の目盛り線と cm の数字（線は 0.5 ずらすと 1px でくっきり描ける）
+    for (var cm = 0; cm <= scale.max; cm += scale.step) {
+        var gy = Math.round(y(cm)) + 0.5;
+        svg.push('<line class="chart-gridline" x1="' + m.left + '" x2="' + (width - m.right) + '" y1="' + gy + '" y2="' + gy + '"/>');
+        svg.push('<text class="chart-tick" x="' + (m.left - 5) + '" y="' + (gy + 4) + '" text-anchor="end">' + cm + '</text>');
+    }
+
+    // 下の日付：シーズンの最初の日と最新の日。その間の月の始め（1日）は、ほかの日付と重ならなければ「12月」のように出す
+    var leftX = x(0);
+    var rightX = x(range.span);
+    svg.push('<text class="chart-tick" x="' + leftX + '" y="' + bottomY + '">' + shortDate(range.first) + '</text>');
+    svg.push('<text class="chart-tick" x="' + rightX + '" y="' + bottomY + '" text-anchor="end">' + shortDate(range.last) + '</text>');
+    var lastLabelX = leftX + 30;
+    $.each(monthStarts(range.first, range.last), function (i, month) {
+        var mx = x(Math.round((dateToTime(month.date) - dateToTime(range.first)) / DAY_MS));
+        if (mx - 14 > lastLabelX && mx + 14 < rightX - 32) {
+            svg.push('<text class="chart-tick" x="' + mx + '" y="' + bottomY + '" text-anchor="middle">' + month.label + '</text>');
+            lastLabelX = mx + 14;
+        }
+    });
+
+    // 帯（少ない地点〜多い地点）と線（多い地点）。記録がとぎれた日は、線をつながない
+    $.each(splitSegments(chart.points), function (i, segment) {
+        if (segment.length === 1) {  // 前後の日の記録がない1日だけの記録は、点で出す
+            svg.push('<circle class="chart-dot" cx="' + x(segment[0].day) + '" cy="' + y(segment[0].high) + '" r="4"/>');
+            return;
+        }
+        var top = $.map(segment, function (p) {
+            return x(p.day).toFixed(1) + ',' + y(p.high).toFixed(1);
+        });
+        var bottom = $.map(segment.slice().reverse(), function (p) {
+            return x(p.day).toFixed(1) + ',' + y(p.low).toFixed(1);
+        });
+        svg.push('<polygon class="chart-band" points="' + top.concat(bottom).join(' ') + '"/>');
+        svg.push('<polyline class="chart-line" points="' + top.join(' ') + '"/>');
+    });
+
+    // 最新の記録の点
+    var latest = chart.points[chart.points.length - 1];
+    svg.push('<circle class="chart-dot" cx="' + x(latest.day) + '" cy="' + y(latest.high) + '" r="4"/>');
+
+    // カーソルを乗せたときの縦線と点（ふだんは隠しておく）
+    svg.push('<line class="chart-cross" y1="' + m.top + '" y2="' + (m.top + plotH) + '" visibility="hidden"/>');
+    svg.push('<circle class="chart-dot chart-cross-dot" r="4" visibility="hidden"/>');
+
+    $plot.html('<svg width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height +
+        '" aria-hidden="true" focusable="false">' + svg.join('') + '</svg>');
+    chart.geometry = { left: m.left, plotW: plotW, span: range.span, x: x, y: y };
+    showChartPoint(chart, chart.current, chart.crossShown);  // 描き直しても、表示中の日はそのまま
+}
+
+// カーソル・指・キーボードで、その日の積雪を右上に出す
+function setupChartPointer(chart) {
+    var $plot = chart.$plot;
+    var latest = function () {
+        return chart.points.length - 1;
+    };
+
+    // カーソルの横の位置に、いちばん近い記録の番号（記録がない日なら、近くの日の記録に吸い付く）
+    function nearest(clientX) {
+        var g = chart.geometry;
+        var day = (clientX - $plot[0].getBoundingClientRect().left - g.left) / g.plotW * g.span;
+        var best = 0;
+        $.each(chart.points, function (i, p) {
+            if (Math.abs(p.day - day) < Math.abs(chart.points[best].day - day)) {
+                best = i;
+            }
+        });
+        return best;
+    }
+
+    $plot.on('pointermove pointerdown', function (e) {
+        if (chart.geometry) {
+            showChartPoint(chart, nearest(e.originalEvent.clientX), true);
+        }
+    }).on('pointerleave', function (e) {
+        // 指の場合は、離しても数字を残す（グラフ以外を触ったら戻す：setupSnowChart の中）
+        if (e.originalEvent.pointerType === 'mouse') {
+            showChartPoint(chart, latest(), false);
+        }
+    }).on('focus', function () {
+        showChartPoint(chart, chart.current, true);
+    }).on('blur', function () {
+        showChartPoint(chart, latest(), false);
+    }).on('keydown', function (e) {
+        var move = e.key === 'ArrowLeft' ? -1 : (e.key === 'ArrowRight' ? 1 : 0);
+        if (move) {
+            e.preventDefault();
+            showChartPoint(chart, Math.min(latest(), Math.max(0, chart.current + move)), true);
+        }
+    });
+}
+
+// index 番目の記録を右上の数字に出す。withCross が true なら、グラフにも縦線と点を出す
+function showChartPoint(chart, index, withCross) {
+    var point = chart.points[index];
+    chart.current = index;
+    chart.crossShown = !!withCross;
+    chart.$value.text(rangeText(point.low, point.high) + 'cm');
+    chart.$date.text(shortDate(point.date));
+
+    var $svg = chart.$plot.find('svg');
+    var cross = $svg.find('.chart-cross')[0];
+    var dot = $svg.find('.chart-cross-dot')[0];
+    if (!chart.geometry || !cross || !dot) return;
+    var cx = chart.geometry.x(point.day);
+    cross.setAttribute('x1', cx);
+    cross.setAttribute('x2', cx);
+    dot.setAttribute('cx', cx);
+    dot.setAttribute('cy', chart.geometry.y(point.high));
+    cross.setAttribute('visibility', withCross ? 'visible' : 'hidden');
+    dot.setAttribute('visibility', withCross ? 'visible' : 'hidden');
+}
+
+// グラフと同じ数字の表（「毎日の積雪を表で見る」を開くと出る）。新しい日が上
+function buildChartTable(charts, days) {
+    var $head = $('<tr>').append($('<th scope="col">').text('日付'));
+    $.each(charts, function (i, chart) {
+        $head.append($('<th scope="col">').text(chart.resort.name));
+    });
+    var $body = $('<tbody>');
+    for (var d = days.length - 1; d >= 0; d--) {
+        var day = days[d];
+        var $row = $('<tr>').append($('<th scope="row">').text(shortDate(day.date)));
+        $.each(charts, function (i, chart) {
+            var value = day.snow && day.snow[chart.resort.id];
+            $row.append($('<td>').text($.isArray(value) ? rangeText(value[0], value[1]) : '—'));
+        });
+        $body.append($row);
+    }
+    $('#js-chart-table').empty().append(
+        $('<caption>').text('毎日の積雪（cm）。新しい日が上です'),
+        $('<thead>').append($head),
+        $body
+    );
+}
+
+// 今シーズン（10月1日から）の記録だけを、日付の順に並べる。シーズンは、いちばん新しい記録の日で決める
+function seasonDays(days) {
+    var sorted = $.grep(days, function (day) {
+        return day && /^\d{4}-\d{2}-\d{2}$/.test(day.date);
+    }).sort(function (a, b) {
+        return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0);
+    });
+    if (!sorted.length) return [];
+    var last = sorted[sorted.length - 1].date;
+    var year = Number(last.slice(0, 4));
+    var start = (Number(last.slice(5, 7)) >= 10 ? year : year - 1) + '-10-01';
+    return $.grep(sorted, function (day) {
+        return day.date >= start;
+    });
+}
+
+// 縦の目盛り：いちばん多い積雪が入る、きりのいい数字。線は3〜4本（0〜300cm なら 100cm ごと）
+function chartScale(maxCm) {
+    var steps = [10, 20, 50, 100, 200, 500, 1000];
+    for (var i = 0; i < steps.length; i++) {
+        if (maxCm <= steps[i] * 3 || i === steps.length - 1) {
+            return { step: steps[i], max: Math.max(steps[i], Math.ceil(maxCm / steps[i]) * steps[i]) };
+        }
+    }
+}
+
+// 記録が1日以上とぎれたところで分ける（とぎれた日を線でつながないように）
+function splitSegments(points) {
+    var segments = [];
+    $.each(points, function (i, point) {
+        if (i === 0 || point.day - points[i - 1].day > 1) {
+            segments.push([]);
+        }
+        segments[segments.length - 1].push(point);
+    });
+    return segments;
+}
+
+// first の次の日から last までの、月の始め（1日）。[{ date: '2026-12-01', label: '12月' }, ...]
+function monthStarts(first, last) {
+    var list = [];
+    var year = Number(first.slice(0, 4));
+    var month = Number(first.slice(5, 7));
+    for (;;) {
+        month++;
+        if (month > 12) {
+            month = 1;
+            year++;
+        }
+        var date = year + '-' + (month < 10 ? '0' : '') + month + '-01';
+        if (date > last) return list;
+        list.push({ date: date, label: month + '月' });
+    }
+}
+
+// 「2026-12-05」→ 2026年12月5日0時（世界標準時）のミリ秒。日数の引き算に使う
+function dateToTime(date) {
+    return Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10)));
+}
+
+// 「2026-12-05」→「12/5」
+function shortDate(date) {
+    return Number(date.slice(5, 7)) + '/' + Number(date.slice(8, 10));
+}
+
+// 18, 65 →「18〜65」、70, 70 →「70」
+function rangeText(low, high) {
+    return low === high ? String(high) : low + '〜' + high;
 }

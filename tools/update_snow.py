@@ -923,14 +923,21 @@ def load_saved_pages(folder):
     return pages
 
 
-def read_own(resort, pages, today):
+def read_own(resort, pages, today, hakuba_status, hakuba_date):
     """白馬の各スキー場の公式ページから (状態, (滑走できるコース数, 全コース数), 更新日) を読む。
-    読めないときや、滑れるという情報が古いときは None（白馬バレーの滑走可否を使う）"""
+    「滑れる」という情報が古くても、白馬バレーの今の滑走可否（hakuba_status）と同じ状態なら、
+    公式ページのコース数を出す（八方尾根などは、状況が変わらない日はページを更新しないため）。
+    そのときの更新日は、白馬バレーの更新日（hakuba_date）にする。
+    読めないときや、古くて白馬バレーとも食い違うときは None（白馬バレーの滑走可否を使う）"""
     try:
         counts, date = resort["own"](pages, today)
-        status, _ = apply_age_rule(report(judge(*counts), [], date), today)
-        if status == UNKNOWN:
-            raise Unreadable("公式ページの情報が古い")
+        status = judge(*counts)
+        fresh, _ = apply_age_rule(report(status, [], date), today)
+        if fresh == UNKNOWN:
+            if status != hakuba_status:
+                raise Unreadable(f"公式ページの情報が古い（{date} の更新）")
+            note(f"{resort['name']}: 公式ページは {date} の更新だが、白馬バレーの今の滑走可否と同じなので、そのコース数を出す")
+            date = hakuba_date
         return status, course_pair(*counts), date
     except Exception as error:
         note(f"{resort['name']}: 公式ページを読めなかったので、白馬バレーの滑走可否を使う（{error}）")
@@ -954,7 +961,7 @@ def build_row(resort, pages, today):
         row["snow"] = None
         status, pair, date = UNKNOWN, None, None
     if "own" in resort:  # 白馬：滑走可否とコース数は、各スキー場の公式ページを優先する
-        own = read_own(resort, pages, today)
+        own = read_own(resort, pages, today, status, date)
         status, pair, date = own if own else (status, None, None)
     if "snow" in resort:  # 白馬：積雪は各スキー場のページのいくつかの地点（読めないときは白馬バレー）
         row["snow"] = snow_label(read_snow_points(resort, pages, today))
@@ -1067,6 +1074,59 @@ def write_data(data, path):
         file.write(f"window.SNOW_DATA = {body};\n")
 
 
+# ---------------------------------------------------------
+# 積雪の記録（data/snow-history.js）。トップページの積雪グラフ用に、1日1行ずつ書き足していく。
+# 1行 ＝ その日に読めた積雪（スキー場のid: [いちばん少ない地点, いちばん多い地点]）
+# ---------------------------------------------------------
+
+def snow_range(label):
+    """「18〜65cm」→ [18, 65]、「70cm」→ [70, 70]、積雪が無い・読めない → None"""
+    found = re.fullmatch(r"(\d+)(?:〜(\d+))?cm", label or "")
+    if not found:
+        return None
+    low = int(found.group(1))
+    return [low, int(found.group(2) or low)]
+
+
+def load_history(path):
+    """これまでの記録を読む。ファイルが無ければ空の記録。
+    壊れていて読めないときは None（書き足すと、これまでの記録を消してしまうので）"""
+    if not os.path.exists(path):
+        return {"days": []}
+    try:
+        with open(path, encoding="utf-8") as file:
+            text = file.read()
+        history = json.loads(text[text.index("{", text.index("SNOW_HISTORY")):text.rindex("}") + 1])
+        if not isinstance(history.get("days"), list):
+            raise ValueError("days が無い")
+        return history
+    except (OSError, ValueError) as error:
+        note(f"積雪の記録（{os.path.basename(path)}）を読めなかったので、今回は書き足さない（{error}）")
+        return None
+
+
+def add_to_history(history, data):
+    """今回の積雪を、読み取れた日の記録に入れる（同じ日にもう一度動いたら、新しいほうで上書き）。
+    前回の情報を出している行（readAt が前の日）は、その日の記録に入る＝今日の記録は作らない"""
+    days = {day["date"]: day for day in history["days"]}
+    for row in data["resorts"]:
+        value = snow_range(row.get("snow"))
+        if value is None:
+            continue
+        date = (row.get("readAt") or data["updatedAt"])[:10]  # 日本時間の日付（「2026-12-05」）
+        days.setdefault(date, {"date": date, "snow": {}})["snow"][row["id"]] = value
+    return {"days": [days[date] for date in sorted(days)]}
+
+
+def write_history(history, path):
+    """1日を1行にして書き出す（GitHub で見たとき、毎日1行ずつ増えていくのが分かるように）"""
+    lines = [json.dumps(day, ensure_ascii=False) for day in history["days"]]
+    with open(path, "w", encoding="utf-8", newline="\n") as file:
+        file.write("// 積雪グラフ用の記録。tools/update_snow.py が毎日1行ずつ書き足します（手で直さなくてOK）\n")
+        file.write("// 1行 ＝ その日の積雪（スキー場のid: [いちばん少ない地点, いちばん多い地点] cm）\n")
+        file.write('window.SNOW_HISTORY = {"days": [\n' + ",\n".join(lines) + "\n]};\n")
+
+
 def main():
     sys.stdout.reconfigure(errors="replace")  # 表示できない文字があっても止まらないように
 
@@ -1085,6 +1145,14 @@ def main():
     pages = load_saved_pages(args.from_dir) if args.from_dir else download_pages()
     data = build_data(pages, now, previous)
     write_data(data, args.output)
+    # 積雪グラフ用の記録（data/snow.js と同じフォルダの snow-history.js）に、今日の積雪を書き足す
+    history_path = os.path.join(os.path.dirname(args.output), "snow-history.js")
+    try:
+        history = load_history(history_path)
+        if history is not None:
+            write_history(add_to_history(history, data), history_path)
+    except Exception as error:  # 記録がうまくいかなくても、今日の情報（data/snow.js）の更新は止めない
+        note(f"積雪の記録を書き足せなかった（{error}）")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         write_summary(data, os.environ["GITHUB_STEP_SUMMARY"])
 

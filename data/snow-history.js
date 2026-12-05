@@ -1,0 +1,33 @@
+// 積雪グラフ用の記録。tools/update_snow.py が毎日1行ずつ書き足します（手で直さなくてOK）
+// 1行 ＝ その日の積雪（スキー場のid: [いちばん少ない地点, いちばん多い地点] cm）
+window.SNOW_HISTORY = {"days": [
+{"date": "2026-11-07", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [0, 0]}},
+{"date": "2026-11-08", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [0, 0]}},
+{"date": "2026-11-09", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [0, 0]}},
+{"date": "2026-11-10", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [0, 0]}},
+{"date": "2026-11-11", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [0, 0]}},
+{"date": "2026-11-12", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0]}},
+{"date": "2026-11-13", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0]}},
+{"date": "2026-11-14", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0]}},
+{"date": "2026-11-15", "snow": {"shiga": [0, 0]}},
+{"date": "2026-11-16", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0]}},
+{"date": "2026-11-17", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [70, 70]}},
+{"date": "2026-11-18", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [70, 70]}},
+{"date": "2026-11-19", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [0, 0], "okuibuki": [70, 70]}},
+{"date": "2026-11-20", "snow": {"shiga": [0, 0], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [80, 80], "okuibuki": [70, 70], "madarao": [16, 16]}},
+{"date": "2026-11-21", "snow": {"shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [110, 160], "okuibuki": [70, 70], "madarao": [14, 14]}},
+{"date": "2026-11-22", "snow": {"madarao": [8, 8], "shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 0], "goryu": [140, 180], "okuibuki": [70, 70]}},
+{"date": "2026-11-23", "snow": {"madarao": [3, 3], "shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "goryu": [140, 175], "okuibuki": [70, 70], "happo": [261, 261]}},
+{"date": "2026-11-24", "snow": {"madarao": [0, 0], "shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [166, 166], "goryu": [130, 175], "okuibuki": [70, 70]}},
+{"date": "2026-11-25", "snow": {"madarao": [0, 0], "shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [160, 160], "goryu": [110, 175], "okuibuki": [70, 70]}},
+{"date": "2026-11-26", "snow": {"madarao": [0, 0], "shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [130, 130], "goryu": [110, 175], "okuibuki": [70, 70]}},
+{"date": "2026-11-27", "snow": {"madarao": [0, 0], "shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [124, 124], "goryu": [105, 105], "okuibuki": [70, 70]}},
+{"date": "2026-11-28", "snow": {"zao": [10, 40], "madarao": [0, 0], "shiga": [0, 15], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [92, 92], "goryu": [90, 90], "okuibuki": [70, 70]}},
+{"date": "2026-11-29", "snow": {"zao": [5, 35], "madarao": [33, 33], "shiga": [0, 25], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [0, 113], "goryu": [0, 110], "okuibuki": [70, 70]}},
+{"date": "2026-11-30", "snow": {"zao": [5, 40], "madarao": [28, 28], "shiga": [0, 25], "cortina": [0, 0], "tsugaike": [0, 0], "happo": [18, 160], "goryu": [0, 110], "okuibuki": [70, 70]}},
+{"date": "2026-12-01", "snow": {"zao": [0, 35], "madarao": [6, 6], "shiga": [0, 25], "cortina": [0, 0], "tsugaike": [30, 111], "happo": [18, 160], "goryu": [0, 105], "okuibuki": [70, 70]}},
+{"date": "2026-12-02", "snow": {"zao": [0, 30], "madarao": [0, 0], "shiga": [0, 30], "cortina": [0, 0], "tsugaike": [15, 96], "happo": [18, 70], "goryu": [0, 105], "okuibuki": [70, 70]}},
+{"date": "2026-12-03", "snow": {"zao": [0, 30], "madarao": [0, 0], "shiga": [0, 30], "cortina": [0, 0], "tsugaike": [15, 96], "happo": [60, 70], "goryu": [0, 105], "okuibuki": [70, 70]}},
+{"date": "2026-12-04", "snow": {"zao": [0, 30], "madarao": [0, 0], "shiga": [0, 30], "cortina": [0, 0], "tsugaike": [5, 88], "happo": [18, 65], "goryu": [0, 85], "okuibuki": [70, 70]}},
+{"date": "2026-12-05", "snow": {"zao": [0, 25], "madarao": [0, 0], "shiga": [0, 30], "cortina": [0, 0], "tsugaike": [5, 80], "happo": [18, 65], "goryu": [0, 85], "okuibuki": [70, 70]}}
+]};

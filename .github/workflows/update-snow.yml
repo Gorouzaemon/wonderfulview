@@ -1,7 +1,8 @@
 # スキー場の積雪と滑走可否を、毎日自動で更新するしくみ（GitHub Actions）
 #
-# ・tools/update_snow.py を動かして data/snow.js を書き換える。
-#   AI は使っていない。決まった公式ページを読んで書き換えるだけのプログラム。
+# ・tools/update_snow.py を動かして data/snow.js を書き換え、積雪グラフ用の記録
+#   data/snow-history.js に今日の積雪を1行書き足す。
+#   AI は使っていない。決まった公式ページを読んで書き換えるだけのプログラム（毎日動いても料金はかからない）。
 # ・毎朝7時30分に、外部の無料サービス（cron-job.org）から「今すぐ動かして」という合図
 #   （workflow_dispatch）が届いて動く。GitHub 自身の定期実行は何時間も遅れるため（下の schedule）。
 #   合図には、このリポジトリの Actions を動かすことだけができる鍵（fine-grained token）を使う。
@@ -70,7 +71,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/snow.js
+          git add data/snow.js data/snow-history.js  # 今日の情報と、積雪グラフ用の記録（1日1行）
           if git diff --cached --quiet; then
             echo "変更なし"
             exit 0

@@ -8,6 +8,7 @@
       2-3. 右側タブ・お知らせ
       2-4. フッター（製作者のプロフィール）
       2-5. 本日のスキー場営業情報（日本地図の下の表）
+      2-6. 今シーズンの積雪グラフ（営業情報の表の下）
    3. スキー場ページ（見出し・説明文・写真一覧）
    4. ライトボックス（写真の拡大表示）
    5. スマホ・タブレット対応
@@ -765,6 +766,215 @@ a {
 }
 
 
+/* 2-6. 今シーズンの積雪グラフ（営業情報の表の下。スキー場ごとの小さなグラフを並べる）
+   グラフの線の色は var(--blue)。帯はその色を薄くしたもの */
+.chart-key {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 22px;
+    margin-top: 16px;
+    color: #5b7086;
+    font-size: .85rem;
+}
+
+.chart-key-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* 見方の印：線は線の形、帯は四角（グラフの中の形と同じ） */
+.chart-key-line {
+    width: 18px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--blue);
+}
+
+.chart-key-band {
+    width: 18px;
+    height: 10px;
+    border-radius: 2px;
+    background: rgba(26, 95, 214, .14);
+}
+
+/* グラフを並べる：パソコンは3列、スマホは2列（幅に合わせて自動で決まる） */
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.chart-card {
+    min-width: 0;
+    margin: 0;
+    padding: 10px 12px 6px;
+    border: 1px solid rgba(23, 50, 77, .1);
+    border-radius: 14px;
+    background: #fff;
+}
+
+/* グラフの上：左にスキー場名、右にその日の積雪 */
+.chart-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 8px;
+    line-height: 1.5;
+}
+
+.chart-name {
+    font-size: .92rem;
+    font-weight: 700;
+}
+
+.chart-reading {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.chart-value {
+    font-weight: 700;
+}
+
+.chart-date {
+    margin-left: .4em;
+    color: #5b7086;
+    font-size: .75rem;
+    font-variant-numeric: tabular-nums;
+}
+
+/* グラフ本体（中の SVG は script.js が幅に合わせて描く） */
+.chart-plot {
+    height: 120px;
+    margin-top: 4px;
+    cursor: crosshair;
+    touch-action: pan-y;  /* スマホ：縦はページのスクロール、横に指をなぞるとその日の積雪 */
+    -webkit-tap-highlight-color: transparent;
+}
+
+.chart-plot:focus {
+    outline: none;
+}
+
+.chart-plot:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.chart-plot svg {
+    display: block;
+    overflow: visible;
+}
+
+/* 目盛り線は細く薄く、数字は控えめに（目立つのはグラフの線だけ） */
+.chart-gridline {
+    stroke: rgba(23, 50, 77, .1);
+    stroke-width: 1;
+}
+
+.chart-tick {
+    fill: #5b7086;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-band {
+    fill: rgba(26, 95, 214, .12);
+}
+
+.chart-line {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* 点は白いふちどり付き（線と重なっても見えるように） */
+.chart-dot {
+    fill: var(--blue);
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.chart-cross {
+    stroke: rgba(23, 50, 77, .45);
+    stroke-width: 1;
+}
+
+/* まだ積雪の記録がないスキー場（グラフと同じ高さを空けておく） */
+.chart-empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    height: 120px;
+    margin-top: 4px;
+    color: #5b7086;
+    font-size: .8rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* 「毎日の積雪を表で見る」（押すと開く表） */
+.chart-table-box {
+    margin-top: 18px;
+    font-size: .85rem;
+}
+
+.chart-table-box summary {
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    color: #5b7086;
+    cursor: pointer;
+}
+
+.chart-table-scroll {
+    margin-top: 10px;
+    overflow-x: auto;  /* スマホでは表を横にスクロールして見る */
+}
+
+.chart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.chart-table caption {
+    margin-bottom: 6px;
+    color: #5b7086;
+    font-size: .8rem;
+}
+
+.chart-table th,
+.chart-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid rgba(23, 50, 77, .1);
+    text-align: center;
+}
+
+.chart-table thead th {
+    min-width: 4.5em;
+    border-bottom: 2px solid var(--navy);
+    font-size: .75rem;
+    line-height: 1.4;
+    vertical-align: bottom;
+    white-space: normal;  /* 長いスキー場名は折り返す */
+}
+
+.chart-table tbody th {
+    color: #5b7086;
+    font-weight: 400;
+}
+
+
 /* ---------- 3. スキー場ページ ---------- */
 .resort-header {
     position: relative;
@@ -1207,6 +1417,53 @@ body.is-locked {
 
     .snow-temp-slash {
         margin: 0 .1em;
+    }
+
+    /* 積雪グラフ：スマホは2列。スキー場名と数字は2行に分けて、グラフは少し低く */
+    .chart-key {
+        font-size: .78rem;
+    }
+
+    .chart-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 8px;
+    }
+
+    .chart-card {
+        padding: 8px 8px 4px;
+        border-radius: 12px;
+    }
+
+    .chart-head {
+        display: block;
+    }
+
+    .chart-name {
+        display: block;
+        font-size: .8rem;
+    }
+
+    .chart-reading {
+        display: block;
+        font-size: .9rem;
+    }
+
+    .chart-plot,
+    .chart-empty {
+        height: 96px;
+    }
+
+    .chart-tick {
+        font-size: 10px;
+    }
+
+    .chart-table-box {
+        font-size: .8rem;
+    }
+
+    .chart-table th,
+    .chart-table td {
+        padding: 5px 6px;
     }
 
     /* 「公式」はスキー場名の下の行に置いて、横幅を節約する */
