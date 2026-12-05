@@ -628,6 +628,41 @@ a {
     width: 11%;  /* コース */
 }
 
+/* 県の名前（同じ県のスキー場の上に出す見出し）。明朝体で、右へ薄れていく線を引く。
+   この行は script.js が作る（県ごとに tbody を分けて、その1行目に入れる） */
+.snow-table .snow-pref-row th {
+    padding: 22px 10px 6px;
+    border-bottom: none;
+}
+
+.snow-table tbody:first-of-type .snow-pref-row th {
+    padding-top: 14px;  /* 表の見出しのすぐ下は、少しだけ空ける */
+}
+
+/* 次の県の見出しのすぐ上の行は、下の線を消す（県の見出しの線が区切りになる） */
+.snow-table tbody:not(:last-child) tr:last-child > * {
+    border-bottom: none;
+}
+
+.snow-pref {
+    display: flex;
+    align-items: center;
+    gap: .5em;
+    color: var(--navy);
+    font-family: var(--mincho);
+    font-weight: 900;  /* 見出し「本日のスキー場営業情報」と同じ太さ */
+    font-size: 1.05rem;
+    line-height: 1.4;
+    letter-spacing: .2em;
+}
+
+.snow-pref::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(23, 50, 77, .45), transparent 90%);
+}
+
 .snow-name {
     font-weight: 700;
     text-decoration: none;
@@ -1393,6 +1428,19 @@ body.is-locked {
         font-size: .78rem;
         letter-spacing: 0;
         white-space: nowrap;
+    }
+
+    /* 県の名前：スマホでは上の余白を少し減らして、字も少し小さく */
+    .snow-table .snow-pref-row th {
+        padding: 18px 2px 4px;
+    }
+
+    .snow-table tbody:first-of-type .snow-pref-row th {
+        padding-top: 12px;
+    }
+
+    .snow-pref {
+        font-size: .95rem;
     }
 
     /* 5列が細い画面に収まるように：積雪（110〜180cm）とコース（105/110）は「〜」「/」の後ろで折り返してよい

@@ -795,20 +795,21 @@ def hakuba_snow(slug):
 # snow：白馬の積雪。[(各スキー場のページの地点, 読めないときの予備), ...] を合わせて「少ない〜多い」で出す
 # weather：天気と気温の予報の場所（緯度, 経度, 標高m）。標高はゲレンデの中ほど
 # official：表の「公式」リンクの行き先
+# pref：都道府県（トップページの表では、同じ県のスキー場をまとめて、上に県の名前を出す）
 # スキー場を増やすときは、読み取りの関数を作ってここに足す。
 RESORTS = [
     {
-        "id": "zao", "name": "蔵王温泉", "page": "zao.html", "official": PAGES["zao"],
+        "id": "zao", "pref": "山形県", "name": "蔵王温泉", "page": "zao.html", "official": PAGES["zao"],
         "readers": [lambda pages, today: read_zao(need(pages, "zao"))],  # 積雪は6つのエリア
         "weather": (38.16, 140.415, 1200),
     },
     {
-        "id": "madarao", "name": "斑尾高原", "page": "madarao.html", "official": PAGES["madarao_cond"],
+        "id": "madarao", "pref": "長野県", "name": "斑尾高原", "page": "madarao.html", "official": PAGES["madarao_cond"],
         "readers": [lambda pages, today: read_madarao(need(pages, "madarao"), pages.get("madarao_cond") or "", today)],
         "weather": (36.848, 138.32, 1100),  # 積雪は公式ページに1か所だけ
     },
     {
-        "id": "shiga", "name": "志賀高原", "page": "shiga.html",
+        "id": "shiga", "pref": "長野県", "name": "志賀高原", "page": "shiga.html",
         # 情報は PAGES["shiga"] のページから読むが、表の「公式」リンクはこちらのページを開く
         # （リフト運行・ゲレンデ状況｜志賀高原 SHIGA KOGEN MOUNTAIN RESORT）
         "official": "https://www.shigakogen-ski.or.jp/lift/index.php",
@@ -816,34 +817,34 @@ RESORTS = [
         "weather": (36.715, 138.5, 1600),
     },
     {
-        "id": "cortina", "name": "白馬コルチナ", "page": "cortina.html", "official": PAGES["cortina"],
+        "id": "cortina", "pref": "長野県", "name": "白馬コルチナ", "page": "cortina.html", "official": PAGES["cortina"],
         "readers": [hakuba("cortina")],  # 公式サイトがメンテナンス中なので、積雪は白馬バレーの1か所
         "own": lambda pages, today: read_cortina_courses(need(pages, "cortina"), today),
         "weather": (36.82, 137.88, 1100),
     },
     {
         # 栂池の公式ページのコース状況は、別のアプリの埋め込みで読めないので、白馬バレーの滑走可否を使う
-        "id": "tsugaike", "name": "栂池高原", "page": "tsugaike.html", "official": "https://www.tsugaike.gr.jp/",
+        "id": "tsugaike", "pref": "長野県", "name": "栂池高原", "page": "tsugaike.html", "official": "https://www.tsugaike.gr.jp/",
         "readers": [hakuba("tsugaike")],
         "snow": [(lambda pages, today: read_tsugaike_snow(need(pages, "tsugaike_top"), today), hakuba_snow("tsugaike"))],
         "weather": (36.768, 137.857, 1250),
     },
     {
-        "id": "iwatake", "name": "白馬岩岳", "page": "iwatake.html", "official": PAGES["iwatake"],
+        "id": "iwatake", "pref": "長野県", "name": "白馬岩岳", "page": "iwatake.html", "official": PAGES["iwatake"],
         "readers": [hakuba("iwatake")],
         "own": lambda pages, today: read_iwatake_courses(need(pages, "iwatake")),
         "snow": [(lambda pages, today: read_iwatake_snow(need(pages, "iwatake_top")), hakuba_snow("iwatake"))],
         "weather": (36.722, 137.858, 1000),
     },
     {
-        "id": "happo", "name": "白馬八方尾根", "page": "happo.html", "official": PAGES["happo"],
+        "id": "happo", "pref": "長野県", "name": "白馬八方尾根", "page": "happo.html", "official": PAGES["happo"],
         "readers": [hakuba("happo")],
         "own": lambda pages, today: read_happo_courses(need(pages, "happo")),
         "snow": [(lambda pages, today: read_happo_snow(need(pages, "happo_top")), hakuba_snow("happo"))],
         "weather": (36.70, 137.833, 1300),
     },
     {
-        "id": "goryu", "name": "白馬47＆五竜", "page": "goryu.html", "official": PAGES["goryu"],
+        "id": "goryu", "pref": "長野県", "name": "白馬47＆五竜", "page": "goryu.html", "official": PAGES["goryu"],
         "readers": [hakuba("goryu"), hakuba("hakuba47")],
         "own": lambda pages, today: read_goryu_courses(need(pages, "goryu")),
         # 五竜の3地点と、Hakuba47（自分のページは読めないので白馬バレーの1か所）を合わせる
@@ -852,12 +853,12 @@ RESORTS = [
         "weather": (36.668, 137.833, 1200),
     },
     {
-        "id": "okuibuki", "name": "奥伊吹", "page": "okuibuki.html", "official": PAGES["okuibuki"],
+        "id": "okuibuki", "pref": "滋賀県", "name": "奥伊吹", "page": "okuibuki.html", "official": PAGES["okuibuki"],
         "readers": [lambda pages, today: read_okuibuki(need(pages, "okuibuki"))],  # 積雪は1か所だけ
         "weather": (35.49, 136.42, 900),
     },
     {
-        "id": "biwako", "name": "琵琶湖バレイ", "page": "biwako.html", "official": PAGES["biwako"],
+        "id": "biwako", "pref": "滋賀県", "name": "琵琶湖バレイ", "page": "biwako.html", "official": PAGES["biwako"],
         "readers": [lambda pages, today: read_biwako(need(pages, "biwako"))],  # 積雪は1か所だけ
         "weather": (35.253, 135.878, 1100),
     },
@@ -946,7 +947,7 @@ def read_own(resort, pages, today, hakuba_status, hakuba_date):
 
 def build_row(resort, pages, today):
     """スキー場1行ぶんのデータを作る。滑走可否が読めなかったら unknown にする"""
-    row = {key: resort[key] for key in ("id", "name", "page", "official")}
+    row = {key: resort[key] for key in ("id", "pref", "name", "page", "official")}
     try:
         results = [read(pages, today) for read in resort["readers"]]
         checked = [apply_age_rule(result, today) for result in results]

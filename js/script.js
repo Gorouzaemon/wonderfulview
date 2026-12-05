@@ -368,49 +368,35 @@ function setupSnowTable() {
     var ageDays = (Date.now() - new Date(data.updatedAt).getTime()) / (24 * 60 * 60 * 1000);
     var isOld = !(ageDays <= SNOW_MAX_AGE_DAYS);
 
+    // 同じ県のスキー場をまとめる（県の順番は、表に初めて出てくる順）。
+    // 県ごとに <tbody> を分けて、いちばん上の行に県の名前を明朝体で出す（見た目は CSS の .snow-pref）
+    var groups = [];
     $.each(data.resorts, function (i, resort) {
-        var status = SNOW_STATUS[isOld ? 'unknown' : resort.status] || SNOW_STATUS.unknown;
-
-        // 読み取れなかったときの「公式サイトを確認」は、押すと公式サイトが開く
-        var $status = status === SNOW_STATUS.unknown
-            ? $('<a target="_blank" rel="noopener">').attr('href', resort.official)
-            : $('<span>');
-        $status.addClass('snow-status ' + status.className).text(status.label);
-
-        // スキー場名は地図の点と同じく別のタブで開く（rel="opener" で「日本地図にもどる」が使える）
-        var $name = $('<a class="snow-name" target="_blank" rel="opener">').attr('href', resort.page).text(resort.name);
-        var $official = $('<a class="snow-official" target="_blank" rel="noopener">').attr('href', resort.official).text('公式');
-
-        // 公式サイトが一時的に読めず、前回の情報を出しているときは、いつの情報かを小さく書く
-        var $statusCell = $('<td>').append($status);
-        if (!isOld && resort.readLabel && status !== SNOW_STATUS.unknown) {
-            $statusCell.append($('<span class="snow-old">').text(resort.readLabel + 'の情報'));
+        var pref = resort.pref || '';  // 県が書かれていない古いデータなら、見出しなしで並べる
+        var group = $.grep(groups, function (g) {
+            return g.pref === pref;
+        })[0];
+        if (!group) {
+            group = { pref: pref, resorts: [] };
+            groups.push(group);
         }
+        group.resorts.push(resort);
+    });
 
-        // 積雪の右の列に、今日の天気と最高・最低気温（保存してある数日分の予報から今日の分を出す）
-        // 最高気温の「℃」は、スマホでは幅を節約するため CSS で隠す（「0/-4℃」になる）
-        var $weatherCell = $('<td class="snow-weather-cell">');
-        var weather = todaysWeather(resort.weather);
-        if (!isOld && weather) {
-            $weatherCell.append(
-                $('<span class="snow-weather">').append(weatherIcon(weather.icon), document.createTextNode(weather.label)),
-                $('<span class="snow-temp">').append(
-                    $('<span class="snow-temp-max">').append(weather.max, $('<span class="snow-temp-unit">').text('℃')),
-                    $('<span class="snow-temp-slash">').text('/'),
-                    $('<span class="snow-temp-min">').text(weather.min + '℃')
-                )
-            );
-        } else {
-            $weatherCell.text('—');
+    var columns = $('#js-snow-table thead th').length;  // 県の名前の行は、表の横幅いっぱいに広げる
+    var $body = $rows;  // 1つ目の県は HTML にある tbody に入れ、2つ目からは新しい tbody を後ろに足す
+    $.each(groups, function (g, group) {
+        if (g > 0) {
+            $body = $('<tbody>').insertAfter($body);
         }
-
-        $('<tr>').append(
-            $('<th scope="row">').append($name, $official),
-            $('<td class="snow-depth">').append(breakable((!isOld && resort.snow) || '—', '〜')),
-            $weatherCell,
-            $statusCell,
-            $('<td class="snow-courses">').append(breakable((!isOld && resort.courses) || '—', '/'))
-        ).appendTo($rows);
+        if (group.pref) {
+            $('<tr class="snow-pref-row">').append(
+                $('<th scope="rowgroup">').attr('colspan', columns).append($('<span class="snow-pref">').text(group.pref))
+            ).appendTo($body);
+        }
+        $.each(group.resorts, function (i, resort) {
+            snowRow(resort, isOld).appendTo($body);
+        });
     });
 
     $('#js-snow-table').prop('hidden', false);
@@ -428,6 +414,52 @@ function setupSnowTable() {
             $('<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">').text('CC BY 4.0'),
             '）'
         )
+    );
+}
+
+// 表の1行（スキー場1つ）を作る。isOld が true なら、古いデータなので「公式サイトを確認」にする
+function snowRow(resort, isOld) {
+    var status = SNOW_STATUS[isOld ? 'unknown' : resort.status] || SNOW_STATUS.unknown;
+
+    // 読み取れなかったときの「公式サイトを確認」は、押すと公式サイトが開く
+    var $status = status === SNOW_STATUS.unknown
+        ? $('<a target="_blank" rel="noopener">').attr('href', resort.official)
+        : $('<span>');
+    $status.addClass('snow-status ' + status.className).text(status.label);
+
+    // スキー場名は地図の点と同じく別のタブで開く（rel="opener" で「日本地図にもどる」が使える）
+    var $name = $('<a class="snow-name" target="_blank" rel="opener">').attr('href', resort.page).text(resort.name);
+    var $official = $('<a class="snow-official" target="_blank" rel="noopener">').attr('href', resort.official).text('公式');
+
+    // 公式サイトが一時的に読めず、前回の情報を出しているときは、いつの情報かを小さく書く
+    var $statusCell = $('<td>').append($status);
+    if (!isOld && resort.readLabel && status !== SNOW_STATUS.unknown) {
+        $statusCell.append($('<span class="snow-old">').text(resort.readLabel + 'の情報'));
+    }
+
+    // 積雪の右の列に、今日の天気と最高・最低気温（保存してある数日分の予報から今日の分を出す）
+    // 最高気温の「℃」は、スマホでは幅を節約するため CSS で隠す（「0/-4℃」になる）
+    var $weatherCell = $('<td class="snow-weather-cell">');
+    var weather = todaysWeather(resort.weather);
+    if (!isOld && weather) {
+        $weatherCell.append(
+            $('<span class="snow-weather">').append(weatherIcon(weather.icon), document.createTextNode(weather.label)),
+            $('<span class="snow-temp">').append(
+                $('<span class="snow-temp-max">').append(weather.max, $('<span class="snow-temp-unit">').text('℃')),
+                $('<span class="snow-temp-slash">').text('/'),
+                $('<span class="snow-temp-min">').text(weather.min + '℃')
+            )
+        );
+    } else {
+        $weatherCell.text('—');
+    }
+
+    return $('<tr>').append(
+        $('<th scope="row">').append($name, $official),
+        $('<td class="snow-depth">').append(breakable((!isOld && resort.snow) || '—', '〜')),
+        $weatherCell,
+        $statusCell,
+        $('<td class="snow-courses">').append(breakable((!isOld && resort.courses) || '—', '/'))
     );
 }
 
