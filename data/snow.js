@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-12-05T22:09:39+09:00",
-  "updatedLabel": "12月5日 22時9分",
+  "updatedAt": "2026-12-06T08:00:45+09:00",
+  "updatedLabel": "12月6日 8時0分",
   "resorts": [
     {
       "id": "zao",
@@ -9,19 +9,12 @@ window.SNOW_DATA = {
       "name": "蔵王温泉",
       "page": "zao.html",
       "official": "https://zaomountainresort.com/area-information/",
-      "snow": "0〜25cm",
+      "snow": "0〜20cm",
       "status": "closed",
       "courses": "0/23",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 4,
-          "min": 0
-        },
         {
           "date": "2026-12-06",
           "label": "雨",
@@ -35,6 +28,13 @@ window.SNOW_DATA = {
           "icon": "drizzle",
           "max": 3,
           "min": 1
+        },
+        {
+          "date": "2026-12-08",
+          "label": "小雨",
+          "icon": "rain",
+          "max": 4,
+          "min": 2
         }
       ]
     },
@@ -47,28 +47,28 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": "0/32",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "くもり",
-          "icon": "cloud",
-          "max": 9,
-          "min": 0
-        },
         {
           "date": "2026-12-06",
           "label": "雨",
           "icon": "rain",
-          "max": 12,
-          "min": 5
+          "max": 13,
+          "min": 4
         },
         {
           "date": "2026-12-07",
           "label": "雨",
           "icon": "rain",
-          "max": 8,
+          "max": 10,
+          "min": 4
+        },
+        {
+          "date": "2026-12-08",
+          "label": "小雨",
+          "icon": "rain",
+          "max": 9,
           "min": 4
         }
       ]
@@ -82,29 +82,29 @@ window.SNOW_DATA = {
       "snow": "0〜30cm",
       "status": "partial",
       "courses": "10/110",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
         {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 8,
-          "min": 1
-        },
-        {
           "date": "2026-12-06",
-          "label": "雨",
+          "label": "強い雨",
           "icon": "rain",
-          "max": 11,
-          "min": 3
+          "max": 12,
+          "min": 4
         },
         {
           "date": "2026-12-07",
           "label": "雨",
           "icon": "rain",
-          "max": 6,
-          "min": 4
+          "max": 7,
+          "min": 5
+        },
+        {
+          "date": "2026-12-08",
+          "label": "雨",
+          "icon": "rain",
+          "max": 8,
+          "min": 2
         }
       ]
     },
@@ -117,29 +117,29 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 11,
-          "min": 3
-        },
         {
           "date": "2026-12-06",
           "label": "強い雨",
           "icon": "rain",
           "max": 14,
-          "min": 4
+          "min": 5
         },
         {
           "date": "2026-12-07",
+          "label": "雨",
+          "icon": "rain",
+          "max": 9,
+          "min": 6
+        },
+        {
+          "date": "2026-12-08",
           "label": "小雨",
           "icon": "rain",
-          "max": 8,
-          "min": 6
+          "max": 9,
+          "min": 4
         }
       ]
     },
@@ -149,32 +149,32 @@ window.SNOW_DATA = {
       "name": "栂池高原",
       "page": "tsugaike.html",
       "official": "https://www.tsugaike.gr.jp/",
-      "snow": "5〜80cm",
+      "snow": "5〜75cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 11,
-          "min": 1
-        },
         {
           "date": "2026-12-06",
           "label": "強い雨",
           "icon": "rain",
-          "max": 13,
+          "max": 14,
           "min": 3
         },
         {
           "date": "2026-12-07",
-          "label": "小雨",
+          "label": "雨",
           "icon": "rain",
           "max": 7,
           "min": 5
+        },
+        {
+          "date": "2026-12-08",
+          "label": "雨",
+          "icon": "rain",
+          "max": 8,
+          "min": 3
         }
       ]
     },
@@ -187,16 +187,9 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 12,
-          "min": 2
-        },
         {
           "date": "2026-12-06",
           "label": "強い雨",
@@ -206,10 +199,17 @@ window.SNOW_DATA = {
         },
         {
           "date": "2026-12-07",
-          "label": "小雨",
+          "label": "雨",
           "icon": "rain",
-          "max": 8,
-          "min": 6
+          "max": 9,
+          "min": 7
+        },
+        {
+          "date": "2026-12-08",
+          "label": "雨",
+          "icon": "rain",
+          "max": 10,
+          "min": 5
         }
       ]
     },
@@ -222,29 +222,29 @@ window.SNOW_DATA = {
       "snow": "18〜60cm",
       "status": "partial",
       "courses": "3/33",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 9,
-          "min": 3
-        },
         {
           "date": "2026-12-06",
           "label": "強い雨",
           "icon": "rain",
           "max": 13,
-          "min": 3
+          "min": 4
         },
         {
           "date": "2026-12-07",
-          "label": "小雨",
+          "label": "雨",
           "icon": "rain",
-          "max": 7,
+          "max": 8,
           "min": 6
+        },
+        {
+          "date": "2026-12-08",
+          "label": "雨",
+          "icon": "rain",
+          "max": 9,
+          "min": 3
         }
       ]
     },
@@ -257,16 +257,9 @@ window.SNOW_DATA = {
       "snow": "0〜85cm",
       "status": "partial",
       "courses": "15/39",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 11,
-          "min": 3
-        },
         {
           "date": "2026-12-06",
           "label": "強い雨",
@@ -276,10 +269,17 @@ window.SNOW_DATA = {
         },
         {
           "date": "2026-12-07",
-          "label": "小雨",
+          "label": "雨",
           "icon": "rain",
           "max": 8,
-          "min": 6
+          "min": 7
+        },
+        {
+          "date": "2026-12-08",
+          "label": "雨",
+          "icon": "rain",
+          "max": 9,
+          "min": 4
         }
       ]
     },
@@ -292,29 +292,29 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
-        {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 12,
-          "min": 3
-        },
         {
           "date": "2026-12-06",
           "label": "強い雨",
           "icon": "rain",
-          "max": 15,
-          "min": 7
+          "max": 14,
+          "min": 6
         },
         {
           "date": "2026-12-07",
+          "label": "雨",
+          "icon": "rain",
+          "max": 12,
+          "min": 9
+        },
+        {
+          "date": "2026-12-08",
           "label": "強い雨",
           "icon": "rain",
-          "max": 11,
-          "min": 10
+          "max": 12,
+          "min": 7
         }
       ]
     },
@@ -327,21 +327,14 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-12-05T22:09:39+09:00",
+      "readAt": "2026-12-06T08:00:45+09:00",
       "failures": 0,
       "weather": [
         {
-          "date": "2026-12-05",
-          "label": "霧雨",
-          "icon": "drizzle",
-          "max": 11,
-          "min": 3
-        },
-        {
           "date": "2026-12-06",
-          "label": "強い雨",
+          "label": "雨",
           "icon": "rain",
-          "max": 14,
+          "max": 13,
           "min": 8
         },
         {
@@ -349,7 +342,14 @@ window.SNOW_DATA = {
           "label": "雨",
           "icon": "rain",
           "max": 10,
-          "min": 8
+          "min": 9
+        },
+        {
+          "date": "2026-12-08",
+          "label": "強い雨",
+          "icon": "rain",
+          "max": 10,
+          "min": 5
         }
       ]
     }
