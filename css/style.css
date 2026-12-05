@@ -86,6 +86,61 @@ a {
     opacity: .35;
 }
 
+/* 押すと下が開くボタン（「毎日の積雪を表で見る」「お問い合わせ」）。<details> の <summary> に付ける。
+   見た目は、スマホで「スキー場以外の絶景はこちら→」がなるボタン（.side-tab）と同じ。
+   開いているあいだは .toggle-close の文字（「表を閉じる」など）にして、矢印を上に向ける */
+.toggle-button {
+    display: flex;  /* list-item でなくなるので、最初からついている「▶」は出ない */
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    list-style: none;
+    box-shadow: -4px 4px 16px rgba(23, 50, 77, .3);
+    cursor: pointer;
+    transition: background-color .25s;
+}
+
+.toggle-button::-webkit-details-marker {
+    display: none;  /* Safari の「▶」 */
+}
+
+.toggle-button:hover,
+.toggle-button:focus-visible {
+    background: #0d2236;
+}
+
+.toggle-button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.toggle-arrow {
+    display: inline-block;  /* 回せるように */
+    margin-left: .4em;
+    transition: transform .25s;
+}
+
+.toggle-close,
+details[open] > .toggle-button .toggle-open {
+    display: none;
+}
+
+details[open] > .toggle-button .toggle-close {
+    display: inline;
+}
+
+details[open] > .toggle-button .toggle-arrow {
+    transform: rotate(180deg);
+}
+
 
 /* ---------- 2. トップページ ---------- */
 .page-top {
@@ -541,6 +596,112 @@ a {
     letter-spacing: .05em;
 }
 
+/* お問い合わせ（プロフィールの下）。「お問い合わせ」ボタン（.toggle-button）を押すと、下に白いカードの入力欄が開く */
+.contact-box {
+    max-width: 640px;
+    margin: 32px auto 0;
+}
+
+.contact-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 20px;
+    padding: 28px 32px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: var(--shadow);
+}
+
+.contact-field {
+    display: grid;
+    gap: 6px;
+}
+
+.contact-label {
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .05em;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid rgba(23, 50, 77, .3);
+    border-radius: 12px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 1rem;  /* 16px より小さいと、iPhone で欄を押したときに画面が拡大されてしまう */
+}
+
+.contact-form textarea {
+    min-height: 10em;
+    line-height: 1.7;
+    resize: vertical;  /* 縦にだけ広げられる */
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--blue);
+    outline: 3px solid rgba(26, 95, 214, .2);
+    outline-offset: 0;
+}
+
+/* ロボットよけの欄は、人には見せない */
+.contact-form .contact-botcheck {
+    display: none;
+}
+
+/* 送信ボタン（紺色の丸いボタン。押したあと送り終わるまでは薄くして押せないようにする） */
+.contact-submit {
+    justify-self: center;
+    padding: 12px 44px;
+    border: none;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    box-shadow: -4px 4px 16px rgba(23, 50, 77, .3);
+    cursor: pointer;
+    transition: background-color .25s, opacity .25s;
+}
+
+.contact-submit:hover,
+.contact-submit:focus-visible {
+    background: #0d2236;
+}
+
+.contact-submit:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.contact-submit:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+
+/* 「送信しました」などの一言。何も書いていないときは場所を取らない */
+.contact-status {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.contact-status:empty {
+    display: none;
+}
+
+.contact-status.is-error {
+    color: #b3261e;
+}
+
 .copyright {
     display: block;
     margin-top: 28px;
@@ -956,64 +1117,10 @@ a {
     text-align: center;
 }
 
-/* 「毎日の積雪を表で見る」（押すと開く表） */
+/* 「毎日の積雪を表で見る」（押すと開く表。ボタンの見た目は 1. 共通 の .toggle-button） */
 .chart-table-box {
     margin-top: 24px;
     font-size: .85rem;
-}
-
-/* 開くボタン。見た目は、スマホで「スキー場以外の絶景はこちら→」がなるボタン（.side-tab）と同じ */
-.chart-table-box summary {
-    display: flex;  /* list-item でなくなるので、最初からついている「▶」は出ない */
-    align-items: center;
-    width: max-content;
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 12px 26px;
-    border-radius: 999px;
-    background: var(--navy);
-    color: #fff;
-    font-size: .95rem;
-    font-weight: 700;
-    letter-spacing: .06em;
-    list-style: none;
-    box-shadow: -4px 4px 16px rgba(23, 50, 77, .3);
-    cursor: pointer;
-    transition: background-color .25s;
-}
-
-.chart-table-box summary::-webkit-details-marker {
-    display: none;  /* Safari の「▶」 */
-}
-
-.chart-table-box summary:hover,
-.chart-table-box summary:focus-visible {
-    background: #0d2236;
-}
-
-.chart-table-box summary:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 3px;
-}
-
-.chart-table-arrow {
-    display: inline-block;  /* 回せるように */
-    margin-left: .4em;
-    transition: transform .25s;
-}
-
-/* 表を開いているあいだは「表を閉じる」にして、矢印を上に向ける */
-.chart-table-close,
-.chart-table-box[open] .chart-table-open {
-    display: none;
-}
-
-.chart-table-box[open] .chart-table-close {
-    display: inline;
-}
-
-.chart-table-box[open] .chart-table-arrow {
-    transform: rotate(180deg);
 }
 
 .chart-table-scroll {
@@ -1596,6 +1703,15 @@ body.is-locked {
     .profile-text {
         font-size: 1.05rem;
         line-height: 1.9;
+    }
+
+    /* お問い合わせの白いカードも、スマホでは余白を小さく */
+    .contact-box {
+        margin-top: 24px;
+    }
+
+    .contact-form {
+        padding: 22px 16px;
     }
 
     .resort-header {

@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=16">
+    <link rel="stylesheet" href="css/style.css?v=17">
 </head>
 <body class="page-top">
 
@@ -125,10 +125,10 @@
             </p>
             <div class="chart-grid" id="js-chart-grid"></div>
             <!-- グラフと同じ数字を表でも見られるようにする（ふだんは閉じている）。
-                 ボタンの見た目は、スマホで「スキー場以外の絶景はこちら→」がなるボタンと同じ。
-                 表を開いているあいだは「表を閉じる」になり、矢印が上を向く（CSS の .chart-table-box） -->
+                 ボタンの見た目は、スマホで「スキー場以外の絶景はこちら→」がなるボタンと同じ（CSS の .toggle-button）。
+                 表を開いているあいだは「表を閉じる」になり、矢印が上を向く -->
             <details class="chart-table-box">
-                <summary><span class="chart-table-open">毎日の積雪を表で見る</span><span class="chart-table-close">表を閉じる</span><span class="chart-table-arrow" aria-hidden="true">↓</span></summary>
+                <summary class="toggle-button"><span class="toggle-open">毎日の積雪を表で見る</span><span class="toggle-close">表を閉じる</span><span class="toggle-arrow" aria-hidden="true">↓</span></summary>
                 <div class="chart-table-scroll">
                     <table class="chart-table" id="js-chart-table"></table>
                 </div>
@@ -151,6 +151,36 @@
         </div>
         <!-- 訪問数（ふだんは隠れている。数字は GoatCounter から取ってくる） -->
         <p class="visit-counter" id="js-visit-counter" aria-live="polite"></p>
+
+        <!-- お問い合わせ：「お問い合わせ」ボタンを押すと、お名前・メールアドレス・ご用件の欄が開く。
+             送られた内容は Web3Forms（https://web3forms.com/ の無料サービス）が管理人にメールで届ける。
+             届け先のメールアドレスはこのページには書かない。下の access_key（アクセスキー）が届け先の代わりになる。
+             アクセスキーは公開しても大丈夫なもの（Web3Forms の説明より）。送信のしくみは script.js の「9. お問い合わせ」 -->
+        <details class="contact-box">
+            <summary class="toggle-button"><span class="toggle-open">お問い合わせ</span><span class="toggle-close">閉じる</span><span class="toggle-arrow" aria-hidden="true">↓</span></summary>
+            <form class="contact-form" id="js-contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="">
+                <input type="hidden" name="subject" value="【スキー場絶景集】お問い合わせ">
+                <input type="hidden" name="from_name" value="スキー場絶景集">
+                <!-- ロボットよけ（人には見えない欄。ここにチェックが入っていたら送らない） -->
+                <input type="checkbox" name="botcheck" class="contact-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <label class="contact-field">
+                    <span class="contact-label">お名前</span>
+                    <input type="text" name="name" required maxlength="100" autocomplete="name">
+                </label>
+                <label class="contact-field">
+                    <span class="contact-label">メールアドレス</span>
+                    <input type="email" name="email" required maxlength="200" autocomplete="email">
+                </label>
+                <label class="contact-field">
+                    <span class="contact-label">ご用件</span>
+                    <textarea name="message" required rows="6" maxlength="5000"></textarea>
+                </label>
+                <button type="submit" class="contact-submit">送信する</button>
+                <p class="contact-status" id="js-contact-status" role="status" aria-live="polite"></p>
+            </form>
+        </details>
+
         <small class="copyright">&copy; 2026 スキー場絶景集</small>
     </footer>
 
@@ -161,7 +191,7 @@
     <!-- スキー場の営業情報のデータと、積雪グラフ用の毎日の記録（どちらも毎日自動で書き換わるので ?v= はいらない） -->
     <script src="data/snow.js"></script>
     <script src="data/snow-history.js"></script>
-    <script src="js/script.js?v=16"></script>
+    <script src="js/script.js?v=17"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

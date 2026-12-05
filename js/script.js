@@ -8,6 +8,7 @@
    6. 訪問数（トップページのプロフィール写真をクリック）
    7. 本日のスキー場営業情報（トップページの日本地図の下の表）
    8. 今シーズンの積雪グラフ（営業情報の表の下）
+   9. お問い合わせ（トップページのいちばん下）
 ========================================================= */
 
 if (window.jQuery) {
@@ -21,6 +22,7 @@ if (window.jQuery) {
         setupVisitCounter();
         setupSnowTable();
         setupSnowChart();
+        setupContactForm();
     });
 } else {
     // jQuery が読み込めなかったとき（ネットにつながっていないときなど）は、
@@ -889,4 +891,83 @@ function shortDate(date) {
 // 18, 65 →「18〜65」、70, 70 →「70」
 function rangeText(low, high) {
     return low === high ? String(high) : low + '〜' + high;
+}
+
+
+/* ---------------------------------------------------------
+   9. お問い合わせ（トップページのいちばん下）
+   ・「お問い合わせ」ボタンを押すと、お名前・メールアドレス・ご用件の欄が開く（HTML の <details>）
+   ・送信は Web3Forms（https://web3forms.com/）。管理人へのメールは Web3Forms が送る
+     届け先のメールアドレスはページに書かない。index.html の access_key（アクセスキー）が届け先の代わり
+   ・送ってもページは移らず、送信ボタンの下に「送信しました」などを出す
+   ・JavaScript が動かない古いブラウザでは、ふつうのフォームとして Web3Forms のページに移って送られる
+--------------------------------------------------------- */
+var CONTACT_MESSAGES = {
+    sending: '送信しています…',
+    done: '送信しました。お問い合わせありがとうございます。',
+    failed: '送信できませんでした。時間をおいて、もう一度お試しください。',
+    notReady: 'お問い合わせは準備中です。'
+};
+
+// Web3Forms のアクセスキーの形（8-4-4-4-12 文字の英数字）
+var CONTACT_KEY_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+function setupContactForm() {
+    var $form = $('#js-contact-form');
+    if (!$form.length) return;
+    var $status = $('#js-contact-status');
+    var $submit = $form.find('.contact-submit');
+
+    function showStatus(text, isError) {
+        $status.text(text).toggleClass('is-error', Boolean(isError));
+    }
+
+    // 空欄やメールアドレスの形のまちがいは、ブラウザが送る前に教えてくれる（HTML の required と type="email"）
+    $form.on('submit', function (event) {
+        if (!window.fetch) return;  // とても古いブラウザ：ふつうのフォームとして送る
+        event.preventDefault();  // ページを移らずに、ここで送る
+
+        // 入力欄の中身を { name: 'お名前', email: '…', message: '…', … } の形にまとめる
+        // （チェックの入っていない botcheck は入らない）
+        var data = {};
+        $.each($form.serializeArray(), function (i, field) {
+            data[field.name] = field.value;
+        });
+
+        // ロボットよけの欄にチェックが入っていたら、送ったふりだけして何もしない
+        if (data.botcheck) {
+            $form[0].reset();
+            showStatus(CONTACT_MESSAGES.done);
+            return;
+        }
+
+        // アクセスキーがまだ入っていなければ送らない
+        if (!CONTACT_KEY_PATTERN.test(data.access_key || '')) {
+            showStatus(CONTACT_MESSAGES.notReady, true);
+            return;
+        }
+
+        $submit.prop('disabled', true);
+        showStatus(CONTACT_MESSAGES.sending);
+
+        fetch($form.attr('action'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data)
+        })
+            .then(function (response) {
+                return response.json();
+            })
+            .then(function (result) {
+                if (!result.success) throw new Error(result.message);
+                $form[0].reset();
+                showStatus(CONTACT_MESSAGES.done);
+            })
+            .catch(function () {
+                showStatus(CONTACT_MESSAGES.failed, true);
+            })
+            .then(function () {
+                $submit.prop('disabled', false);  // 送り終わったら、また押せるようにする
+            });
+    });
 }
