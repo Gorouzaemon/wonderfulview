@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=15">
+    <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body class="page-top">
 
@@ -124,9 +124,11 @@
                 <span class="chart-key-item"><span class="chart-key-band" aria-hidden="true"></span>いちばん少ない地点までの幅</span>
             </p>
             <div class="chart-grid" id="js-chart-grid"></div>
-            <!-- グラフと同じ数字を表でも見られるようにする（ふだんは閉じている） -->
+            <!-- グラフと同じ数字を表でも見られるようにする（ふだんは閉じている）。
+                 ボタンの見た目は、スマホで「スキー場以外の絶景はこちら→」がなるボタンと同じ。
+                 表を開いているあいだは「表を閉じる」になり、矢印が上を向く（CSS の .chart-table-box） -->
             <details class="chart-table-box">
-                <summary>毎日の積雪を表で見る</summary>
+                <summary><span class="chart-table-open">毎日の積雪を表で見る</span><span class="chart-table-close">表を閉じる</span><span class="chart-table-arrow" aria-hidden="true">↓</span></summary>
                 <div class="chart-table-scroll">
                     <table class="chart-table" id="js-chart-table"></table>
                 </div>
@@ -159,7 +161,7 @@
     <!-- スキー場の営業情報のデータと、積雪グラフ用の毎日の記録（どちらも毎日自動で書き換わるので ?v= はいらない） -->
     <script src="data/snow.js"></script>
     <script src="data/snow-history.js"></script>
-    <script src="js/script.js?v=15"></script>
+    <script src="js/script.js?v=16"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

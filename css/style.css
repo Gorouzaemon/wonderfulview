@@ -958,16 +958,62 @@ a {
 
 /* 「毎日の積雪を表で見る」（押すと開く表） */
 .chart-table-box {
-    margin-top: 18px;
+    margin-top: 24px;
     font-size: .85rem;
 }
 
+/* 開くボタン。見た目は、スマホで「スキー場以外の絶景はこちら→」がなるボタン（.side-tab）と同じ */
 .chart-table-box summary {
+    display: flex;  /* list-item でなくなるので、最初からついている「▶」は出ない */
+    align-items: center;
     width: max-content;
     max-width: 100%;
     margin: 0 auto;
-    color: #5b7086;
+    padding: 12px 26px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    list-style: none;
+    box-shadow: -4px 4px 16px rgba(23, 50, 77, .3);
     cursor: pointer;
+    transition: background-color .25s;
+}
+
+.chart-table-box summary::-webkit-details-marker {
+    display: none;  /* Safari の「▶」 */
+}
+
+.chart-table-box summary:hover,
+.chart-table-box summary:focus-visible {
+    background: #0d2236;
+}
+
+.chart-table-box summary:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.chart-table-arrow {
+    display: inline-block;  /* 回せるように */
+    margin-left: .4em;
+    transition: transform .25s;
+}
+
+/* 表を開いているあいだは「表を閉じる」にして、矢印を上に向ける */
+.chart-table-close,
+.chart-table-box[open] .chart-table-open {
+    display: none;
+}
+
+.chart-table-box[open] .chart-table-close {
+    display: inline;
+}
+
+.chart-table-box[open] .chart-table-arrow {
+    transform: rotate(180deg);
 }
 
 .chart-table-scroll {
