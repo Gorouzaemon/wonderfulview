@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは js/i18n.js） -->
-    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
-    <title data-en="Hakuba Cortina Vistas! | Ski Resort Vistas">白馬コルチナ絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="長野県小谷村の白馬コルチナで撮った絶景写真集。">
+    <!-- 日本語のページと英語のページ（英語は en/ の中。tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/cortina.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/cortina.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/cortina.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title data-en="Hakuba Cortina Ski Resort: Scenic Photos | Ski Resort Vistas">白馬コルチナ絶景集！｜スキー場絶景集</title>
+    <meta name="description" content="長野県小谷村の白馬コルチナで撮った絶景写真集。" data-en-content="Scenic photos from Hakuba Cortina ski resort in Otari, Nagano, Japan, known for its European castle-style hotel, powder snow and tree runs.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/cortina.html">
     <meta property="og:type" content="website">
@@ -22,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body class="page-resort">
 
@@ -73,9 +78,9 @@
     </div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="js/i18n.js?v=19"></script>
+    <script src="js/i18n.js?v=20"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="js/script.js?v=19"></script>
+    <script src="js/script.js?v=20"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

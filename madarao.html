@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは js/i18n.js） -->
-    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
-    <title data-en="Madarao Kogen Vistas! | Ski Resort Vistas">斑尾高原絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="新潟県と長野県の県境にある斑尾高原スキー場で撮った絶景写真集。">
+    <!-- 日本語のページと英語のページ（英語は en/ の中。tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/madarao.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/madarao.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/madarao.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title data-en="Madarao Kogen Ski Resort: Scenic Spots &amp; Photos | Ski Resort Vistas">斑尾高原絶景集！｜スキー場絶景集</title>
+    <meta name="description" content="新潟県と長野県の県境にある斑尾高原スキー場で撮った絶景写真集。" data-en-content="Scenic spots and photos from Madarao Kogen ski resort on the Niigata–Nagano border, Japan: the big mountain in front of the Madarao Kogen Hotel and one of Japan's largest sets of tree runs.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/madarao.html">
     <meta property="og:type" content="website">
@@ -22,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body class="page-resort">
 
@@ -34,9 +39,29 @@
     </header>
 
     <main class="resort-main">
-        <!-- 説明文 -->
-        <section class="resort-intro">
-            <p data-en="Madarao Kogen is a ski resort on the border between Niigata and Nagano prefectures. When it comes to Madarao Kogen, the highlight has to be its tree-run courses through the woods!!! The snow there isn't groomed, of course, and as you dash between the trees you really feel that you've come to a true snowy mountain!!">斑尾高原は新潟県と長野県の県境にあるスキー場。その斑尾高原と言ったら何といっても樹々の間を滑るツリーランコース！！！勿論圧雪されていない環境で、樹々の間をさっそうと駆け抜けることで本当の雪山に来たんだと強く感じることができます！！</p>
+        <!-- 絶景ポイント（説明文のかわり）。文は本人のメモをもとに整えたもの。コース名・行き方・レベルは公式サイトで確かめて足した
+             ポイントを増やすときは <li class="point"> を1つコピーして書きかえる。英語（data-en）も一緒に直す
+             「写真を見る」は、href にギャラリーの写真と同じファイルを書くと、その写真を大きく表示する（js/script.js） -->
+        <section class="points" aria-labelledby="js-points-title">
+            <h2 class="points-bubble" id="js-points-title" data-en="Scenic spots">絶景ポイント</h2>
+            <ol class="points-list">
+                <li class="point">
+                    <h3 class="point-name"><span data-en="In front of the Madarao Kogen Hotel">斑尾高原ホテルの前</span></h3>
+                    <p class="point-text" data-en="Step out of the Madarao Kogen Hotel and a huge mountain rises right in front of you, like one giant slab. On a clear day, it's a stunning view.">斑尾高原ホテルを出たら、目の前に一枚板のようなでかい山が見える。晴れていたら絶景である。</p>
+                    <p class="point-info">
+                        <span data-en="Where: in front of the Madarao Kogen Hotel (ski-in/ski-out)">場所：斑尾高原ホテルの前（ホテルはゲレンデに直結）</span>
+                    </p>
+                    <a class="point-photo" href="images/madarao/IMG_1126.jpg" data-en="See the photo">写真を見る</a>
+                </li>
+                <li class="point">
+                    <h3 class="point-name"><span data-en="Tree-run courses">ツリーランコース</span></h3>
+                    <p class="point-text" data-en="This resort is known for its tree runs. It's not exactly a scenic view, but skiing through deep, silent snowy woods where you can't hear a thing is a feeling like no other.">このスキー場はツリーランコースが発達している。絶景とは言えないけれど、深々として何も聞こえない雪山を滑っていく感覚は、何物にも代えがたい。</p>
+                    <p class="point-info">
+                        <span data-en="Courses: 17 tree runs across the whole Madarao area, one of the most in Japan">コース：ツリーランコースは斑尾の山ぜんたいで17コース（日本最大級）</span>
+                        <span data-en="Level: advanced (may close depending on conditions)">レベル：上級（コースの状況によっては閉まる）</span>
+                    </p>
+                </li>
+            </ol>
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
@@ -75,9 +100,9 @@
     </div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="js/i18n.js?v=19"></script>
+    <script src="js/i18n.js?v=20"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="js/script.js?v=19"></script>
+    <script src="js/script.js?v=20"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

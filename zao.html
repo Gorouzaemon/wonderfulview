@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは js/i18n.js） -->
-    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
-    <title data-en="Zao Onsen Vistas! | Ski Resort Vistas">蔵王温泉絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="山形県の蔵王温泉スキー場で撮った樹氷などの絶景写真集。">
+    <!-- 日本語のページと英語のページ（英語は en/ の中。tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/zao.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/zao.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/zao.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title data-en="Zao Onsen Ski Resort: Snow Monsters &amp; Scenic Photos | Ski Resort Vistas">蔵王温泉絶景集！｜スキー場絶景集</title>
+    <meta name="description" content="山形県の蔵王温泉スキー場で撮った樹氷などの絶景写真集。" data-en-content="Scenic photos from Zao Onsen ski resort in Yamagata, Japan, including the Juhyogen course through the famous snow monsters (juhyo), and a tip on the weather there.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/zao.html">
     <meta property="og:type" content="website">
@@ -22,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body class="page-resort">
 
@@ -34,9 +39,20 @@
     </header>
 
     <main class="resort-main">
-        <!-- 説明文 -->
-        <section class="resort-intro">
-            <p data-en="Zao Onsen is, of course, super famous for its snow monsters (juhyo, rime-covered trees)! But that's not all Zao Onsen has to offer: there's a super-long 10 km course, hot spring inns with free-flowing natural baths, and so much more! Why not visit it at least once?">蔵王温泉はやっぱり樹氷が有名すぎますよね！ただ蔵王温泉の魅力はそれだけではなく、10kmの超ロングコースや、かけ流しもある温泉宿など沢山あります！皆さんも是非一度行かれてみてはいかがでしょうか。</p>
+        <!-- 絶景ポイント（説明文のかわり）。文は本人のメモをもとに整えたもの。コース名・行き方・レベルは公式サイトで確かめて足した
+             ポイントを増やすときは <li class="point"> を1つコピーして書きかえる。英語（data-en）も一緒に直す -->
+        <section class="points" aria-labelledby="js-points-title">
+            <h2 class="points-bubble" id="js-points-title" data-en="Scenic spots">絶景ポイント</h2>
+            <ol class="points-list">
+                <li class="point">
+                    <h3 class="point-name"><span data-en="Juhyogen course (snow monsters)">樹氷原コース</span></h3>
+                    <p class="point-text" data-en="The course through the snow monsters (juhyo) is as spectacular as you'd expect, a sight you can only see here. But it's rarely sunny, and strong winds and thick fog are common, so be careful!">樹氷のコースはやっぱり壮観。ここでしか見られない景色だと思う。ただ、晴れていることはほとんどなく、強風と濃霧のことが多いので注意！</p>
+                    <p class="point-info">
+                        <span data-en="Access: take the Zao Ropeway (Sanroku Line → Sancho Line) to the top">行き方：蔵王ロープウェイ（山麓線 → 山頂線）で山頂へ</span>
+                        <span data-en="Level: beginner to intermediate">レベル：初級〜中級</span>
+                    </p>
+                </li>
+            </ol>
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
@@ -72,9 +88,9 @@
     </div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="js/i18n.js?v=19"></script>
+    <script src="js/i18n.js?v=20"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="js/script.js?v=19"></script>
+    <script src="js/script.js?v=20"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

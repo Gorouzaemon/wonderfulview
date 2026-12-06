@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 日本語のページと英語のページ（英語は en/ の中。tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/cortina.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/cortina.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/cortina.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title>Hakuba Cortina Ski Resort: Scenic Photos | Ski Resort Vistas</title>
+    <meta name="description" content="Scenic photos from Hakuba Cortina ski resort in Otari, Nagano, Japan, known for its European castle-style hotel, powder snow and tree runs.">
+    <!-- Google 検索や SNS で共有されたとき向けの情報 -->
+    <link rel="canonical" href="https://cho-zekkei-ski.com/en/cortina.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ski Resort Vistas">
+    <meta property="og:title" content="Hakuba Cortina Ski Resort: Scenic Photos | Ski Resort Vistas">
+    <meta property="og:description" content="Scenic photos from Hakuba Cortina ski resort in Otari, Nagano, Japan, known for its European castle-style hotel, powder snow and tree runs.">
+    <meta property="og:url" content="https://cho-zekkei-ski.com/en/cortina.html">
+    <meta property="og:image" content="https://cho-zekkei-ski.com/images/cortina/IMG_6539.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏔</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+    <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
+    <link rel="stylesheet" href="../css/style.css?v=20">
+</head>
+<body class="page-resort">
+    <!-- 英語のページ。tools/build_en.py が日本語のページ（../cortina.html）から作る。直すときは日本語のページ（英語は data-en など）を直して、python -I tools/build_en.py を実行する -->
+
+    <header class="resort-header">
+        <!-- 見出しの後ろに薄く敷く写真（北アルプスの大パノラマ） -->
+        <img class="resort-header-bg bg-low" src="../images/cortina/IMG_6539.jpg" alt="">
+        <a class="back-link" href="hakuba.html">← Back to Hakuba &amp; Otari</a>
+        <h1 class="resort-title"><span>Hakuba Cortina</span><span>Vistas!</span></h1>
+    </header>
+
+    <main class="resort-main">
+        <!-- 説明文（※仮の文章。自分の文章に書きかえてOK） -->
+        <section class="resort-intro">
+            <p>Hakuba Cortina is a ski resort in Otari Village, Nagano. Its landmark is a hotel that looks like a European castle, and it's popular for its fluffy powder snow and tree runs!</p>
+        </section>
+
+        <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
+             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる -->
+        <section class="gallery-section">
+            <h2 class="gallery-heading">Gallery<span class="photo-count" id="js-photo-count"></span></h2>
+            <ul class="gallery" id="js-gallery">
+                <li><a class="gallery-link" href="../images/cortina/IMG_6538.jpg"><img src="../images/cortina/thumb/IMG_6538.jpg" alt="Blue sky and slopes nestled in the mountains" loading="lazy"></a></li>
+                <li><a class="gallery-link" href="../images/cortina/IMG_6539.jpg"><img src="../images/cortina/thumb/IMG_6539.jpg" alt="A grand panorama of the Northern Alps" loading="lazy"></a></li>
+                <li><a class="gallery-link" href="../images/cortina/IMG_6540.jpg"><img src="../images/cortina/thumb/IMG_6540.jpg" alt="Blue sky and a snowy ridge" loading="lazy"></a></li>
+                <li><a class="gallery-link" href="../images/cortina/IMG_6544.jpg"><img src="../images/cortina/thumb/IMG_6544.jpg" alt="Snowy mountains and snowfields under a blue sky" loading="lazy"></a></li>
+            </ul>
+        </section>
+
+        <p class="back-bottom">
+            <a class="back-link" href="hakuba.html">← Back to Hakuba &amp; Otari</a>
+            <a class="back-link" href="index.html">Back to the map</a>
+        </p>
+    </main>
+
+    <footer class="site-footer">
+        <small>© 2026 Ski Resort Vistas</small>
+    </footer>
+
+    <!-- 写真の拡大表示（ライトボックス）。ふだんは隠れていて、写真をクリックすると出てくる -->
+    <div class="lightbox" id="js-lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button class="lightbox-btn lightbox-close" type="button" aria-label="Close">&times;</button>
+        <button class="lightbox-btn lightbox-prev" type="button" aria-label="Previous photo">&#8249;</button>
+        <figure class="lightbox-figure">
+            <img class="lightbox-image" alt="">
+            <figcaption class="lightbox-count"></figcaption>
+        </figure>
+        <button class="lightbox-btn lightbox-next" type="button" aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
+    <script src="../js/i18n.js?v=20"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="../js/script.js?v=20"></script>
+
+    <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
+    <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

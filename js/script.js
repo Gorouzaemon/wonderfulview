@@ -40,9 +40,10 @@ if (window.jQuery) {
 
 /* ---------------------------------------------------------
    0. 日本語 ⇄ 英語（右上の JP / EN ボタン。しくみは js/i18n.js）
-   ・HTML に書いてある文字は、i18n.js が HTML の data-en="英語" と入れかえる
-   ・ここ（script.js）で作る文字は L('日本語', 'English') と両方書いておくと、選ばれている方が使われる
-   ・切りかえたときに作り直したいものは onLanguageChange(作り直す関数) で登録する
+   ・英語のページ（en/ の中）は、tools/build_en.py が日本語のページの data-en="英語" などから作る
+   ・ここ（script.js）で作る文字は L('日本語', 'English') と両方書いておくと、そのページの言語の方が使われる
+   ・onLanguageChange(関数) は前のしくみ（ページの中で切りかえていたころ）の名残り。
+     いまは言語を変えるとページごと移るので、登録しても呼ばれない（消さなくても困らない）
    ・data/snow.js（毎日自動で書き換わる）のスキー場名・県・天気は日本語なので、英語をここに用意しておく。
      スキー場を増やしたら RESORT_NAMES_EN にも英語の名前を足す（足さないと英語表示でも日本語のまま出る）
 --------------------------------------------------------- */
@@ -370,6 +371,15 @@ function setupGallery() {
     $links.on('click', function (e) {
         e.preventDefault();
         open($links.index(this));
+    });
+
+    // 絶景ポイントの「写真を見る」：ギャラリーの中の同じ写真（href が同じもの）を大きく表示する
+    // （写真の並びを変えても、href が同じならその写真が開く）
+    $('.point-photo').on('click', function (e) {
+        var index = $links.index($links.filter('[href="' + $(this).attr('href') + '"]'));
+        if (index < 0) return;  // ギャラリーにない写真なら、ふつうのリンクとして開く
+        e.preventDefault();
+        open(index);
     });
 
     $lightbox.find('.lightbox-prev').on('click', function () {

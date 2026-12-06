@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは js/i18n.js） -->
-    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
-    <title data-en="Biwako Valley Vistas! | Ski Resort Vistas">琵琶湖バレイ絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="滋賀県の琵琶湖バレイスキー場で撮った絶景写真集。">
+    <!-- 日本語のページと英語のページ（英語は en/ の中。tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/biwako.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/biwako.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/biwako.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title data-en="Biwako Valley Ski Resort: Scenic Spots &amp; Photos | Ski Resort Vistas">琵琶湖バレイ絶景集！｜スキー場絶景集</title>
+    <meta name="description" content="滋賀県の琵琶湖バレイスキー場で撮った絶景写真集。" data-en-content="Scenic spots and photos from Biwako Valley ski resort in Shiga, Japan: Lake Biwa seen from the Horai Panorama slope, the Uchimi slope, and the ropeway ride up into the snow.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/biwako.html">
     <meta property="og:type" content="website">
@@ -22,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body class="page-resort">
 
@@ -34,9 +39,34 @@
     </header>
 
     <main class="resort-main">
-        <!-- 説明文 -->
-        <section class="resort-intro">
-            <p data-en="Biwako Valley is better known for its green season, but in winter it also runs as a ski resort! It's by far the closest from the Kansai region, so if you live in Kansai, why not give it a try!">琵琶湖バレイはグリーンシーズンのほうが有名ですが、冬はスキー場としても稼働します！やはり関西圏から圧倒的に近いので関西住の方は一度行かれてみては！</p>
+        <!-- 絶景ポイント（説明文のかわり）。文は本人のメモをもとに整えたもの。コース名・行き方・レベルは公式サイトで確かめて足した
+             ポイントを増やすときは <li class="point"> を1つコピーして書きかえる。英語（data-en）も一緒に直す -->
+        <section class="points" aria-labelledby="js-points-title">
+            <h2 class="points-bubble" id="js-points-title" data-en="Scenic spots">絶景ポイント</h2>
+            <ol class="points-list">
+                <li class="point">
+                    <h3 class="point-name"><span data-en="Uchimi slope">打見ゲレンデ</span></h3>
+                    <p class="point-text" data-en="As you ski down, a huge mountain appears right in front of you. It feels grand.">滑っていくと、目の前にでかい山が見えて壮大な気分になる。</p>
+                    <p class="point-info">
+                        <span data-en="Access: right next to the ropeway top station">行き方：ロープウェイの山頂駅のすぐとなり</span>
+                        <span data-en="Level: beginner (400 m)">レベル：初級（400m）</span>
+                    </p>
+                </li>
+                <li class="point">
+                    <h3 class="point-name"><span data-en="The right side of the Horai Panorama slope">ホーライパノラマゲレンデの右側</span></h3>
+                    <p class="point-text" data-en="The view of Lake Biwa from here is something you won't see at any other ski resort. It's a view only Biwako Valley has.">ここから見える琵琶湖の景色は、ほかのどんなスキー場でも見られない。琵琶湖バレイにしかない絶景だと思う。</p>
+                    <p class="point-info">
+                        <span data-en="Level: intermediate (600 m)">レベル：中級（600m）</span>
+                    </p>
+                </li>
+                <li class="point">
+                    <h3 class="point-name"><span data-en="The ropeway up to the top station">山頂駅までのロープウェイ</span></h3>
+                    <p class="point-text" data-en="On the way up from the base to the top station, everything suddenly turns into a snowy landscape. That's lovely too.">山麓から山頂駅へ上がるあいだに、まわりが一気に雪景色に変わるのもよい。</p>
+                    <p class="point-info">
+                        <span data-en="Ride time: about 5 minutes">乗っている時間：約5分</span>
+                    </p>
+                </li>
+            </ol>
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
@@ -69,9 +99,9 @@
     </div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="js/i18n.js?v=19"></script>
+    <script src="js/i18n.js?v=20"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="js/script.js?v=19"></script>
+    <script src="js/script.js?v=20"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

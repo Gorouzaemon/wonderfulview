@@ -207,9 +207,10 @@ details[open] > .toggle-button .toggle-arrow {
     }
 }
 
-/* 英語を選んでいる人：英語にし終わるまでページを隠す（js/i18n.js が <html> に i18n-ready を付けたら出す）。
-   i18n.js が読み込めなかったときも、1.5秒たったら（日本語のまま）表示する */
-html.lang-en:not(.i18n-ready) body {
+/* 前に JP / EN ボタンで選んだ言語とちがうページを開いたとき、選んだ言語のページへ移るあいだはページを隠す
+   （各ページの <head> のスクリプトが <html> に lang-redirect を付ける。しくみは js/i18n.js）。
+   移れなかったときも、1.5秒たったら表示する */
+html.lang-redirect body {
     visibility: hidden;
     animation: i18n-fallback 0s 1.5s forwards;
 }
@@ -1502,6 +1503,30 @@ html.lang-en .snow-pref {
 
 .point-info span {
     display: block;
+}
+
+/* 絶景ポイントの「写真を見る」：押すと、ギャラリーの同じ写真を大きく表示する（js/script.js の setupGallery） */
+.point-photo {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 16px;
+    border: 1.5px solid var(--blue);
+    border-radius: 999px;
+    color: var(--blue);
+    font-size: .9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+.point-photo::after {
+    content: " →";
+}
+
+.point-photo:hover,
+.point-photo:focus-visible {
+    background: var(--blue);
+    color: #fff;
 }
 
 .gallery-heading {

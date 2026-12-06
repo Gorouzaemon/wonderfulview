@@ -3,12 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは ../js/i18n.js） -->
-    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
-    <title data-en="Kyushu Area | Nature Vistas">九州エリア｜自然の絶景集</title>
+    <!-- 日本語のページと英語のページ（英語は ../en/natural-zekkei/ の中。../tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/natural-zekkei/kyushu.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/natural-zekkei/kyushu.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/natural-zekkei/kyushu.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは ../js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title data-en="Kyushu Area, Japan: Scenic Photos | Nature Vistas">九州エリア｜自然の絶景集</title>
     <!-- このエリアの写真はまだないので、Google の検索には出さない（写真を入れて作り直すと、自動で外れる） -->
     <meta name="robots" content="noindex">
-    <meta name="description" content="九州エリアで撮った絶景写真を、地図から選んで見られるページです。">
+    <meta name="description" content="九州エリアで撮った絶景写真を、地図から選んで見られるページです。" data-en-content="Scenic photos taken in the Kyushu area of Japan. Choose a place on the map.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/natural-zekkei/kyushu.html">
     <meta property="og:type" content="website">
@@ -24,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- 共通の見た目（スキー場絶景集と同じ）＋ 自然の絶景集だけの見た目。?v= はファイルを直したら増やす -->
-    <link rel="stylesheet" href="../css/style.css?v=19">
+    <link rel="stylesheet" href="../css/style.css?v=20">
     <link rel="stylesheet" href="css/natural.css?v=4">
 </head>
 <body class="page-natural page-area">
@@ -87,7 +92,7 @@
     <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）と、地図の動き -->
-    <script src="../js/i18n.js?v=19"></script>
+    <script src="../js/i18n.js?v=20"></script>
     <script src="js/natural.js?v=4"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる -->

@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは js/i18n.js） -->
-    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
-    <title data-en="Hakuba Happo-One Vistas! | Ski Resort Vistas">白馬八方尾根絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="長野県白馬村の白馬八方尾根で撮った絶景写真集。">
+    <!-- 日本語のページと英語のページ（英語は en/ の中。tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/happo.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/happo.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/happo.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title data-en="Hakuba Happo-One Ski Resort: Scenic Spots &amp; Photos | Ski Resort Vistas">白馬八方尾根絶景集！｜スキー場絶景集</title>
+    <meta name="description" content="長野県白馬村の白馬八方尾根で撮った絶景写真集。" data-en-content="Scenic spots and photos from Hakuba Happo-One ski resort in Hakuba, Nagano, Japan: the Riesen Slalom course and the rarely open Riesen Grat at the very top (1,830 m).">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/happo.html">
     <meta property="og:type" content="website">
@@ -22,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body class="page-resort">
 
@@ -34,9 +39,28 @@
     </header>
 
     <main class="resort-main">
-        <!-- 説明文（※仮の文章。自分の文章に書きかえてOK） -->
-        <section class="resort-intro">
-            <p data-en="Hakuba Happo-One, in Hakuba Village, Nagano, is Hakuba's signature ski resort. Its slopes hosted the downhill and other events at the Nagano Olympics, and the view of the Northern Alps towering right before your eyes is breathtaking!">白馬八方尾根は長野県白馬村にある、白馬を代表するスキー場。長野オリンピックでは滑降などの会場にもなったゲレンデで、目の前にそびえる北アルプスの山々の眺めは圧巻です！</p>
+        <!-- 絶景ポイント（説明文のかわり）。文は本人のメモをもとに整えたもの。コース名・行き方・レベルは公式サイトで確かめて足した
+             ポイントを増やすときは <li class="point"> を1つコピーして書きかえる。英語（data-en）も一緒に直す -->
+        <section class="points" aria-labelledby="js-points-title">
+            <h2 class="points-bubble" id="js-points-title" data-en="Scenic spots">絶景ポイント</h2>
+            <ol class="points-list">
+                <li class="point">
+                    <h3 class="point-name"><span data-en="Riesen Slalom course">リーゼンスラロームコース</span></h3>
+                    <p class="point-text" data-en="As you ski down, the foothills of Hakuba Village come a little closer with every turn. That's a kind of stunning view too.">滑っていくと、白馬村の山麓が少しずつ近づいてくる。これも絶景の一種だと思う。</p>
+                    <p class="point-info">
+                        <span data-en="Course: intermediate, about 3,000 m long (800 m vertical drop)">コース：中級・全長約3,000m（標高差800m）</span>
+                        <span data-en="Access: ski in from the gondola top station (the Riesen Quad lift also runs alongside the course)">行き方：ゴンドラの山頂駅から滑りこめる（コースに沿ってリーゼンクワッドリフトもある）</span>
+                    </p>
+                </li>
+                <li class="point">
+                    <h3 class="point-name"><span data-en="Riesen Grat course">リーゼングラートコース</span></h3>
+                    <p class="point-text" data-en="The top course, and it rarely opens. But on a clear day, from what's probably the highest point around here, the view should be amazing! I've come to Happo-One 13 years in a row and have seen it maybe once!">いちばん上のコースで、めったに開かない。でも晴れていたら、たぶんこのあたりでいちばん標高が高い場所から、すごい絶景が見られるはず！13年連続で八方尾根に通っているけど、見られたのは一回くらい！</p>
+                    <p class="point-info">
+                        <span data-en="Where: the very top of the ski area (1,830 m)">場所：ゲレンデのいちばん上（標高1,830m）</span>
+                        <span data-en="Course: intermediate to advanced, 600 m">コース：中級・上級・600m</span>
+                    </p>
+                </li>
+            </ol>
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
@@ -72,9 +96,9 @@
     </div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="js/i18n.js?v=19"></script>
+    <script src="js/i18n.js?v=20"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="js/script.js?v=19"></script>
+    <script src="js/script.js?v=20"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" class="lang-en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 日本語のページと英語のページ（英語は ../en/natural-zekkei/ の中。../tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/natural-zekkei/hokkaido.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/natural-zekkei/hokkaido.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/natural-zekkei/hokkaido.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは ../js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title>Hokkaido Area, Japan: Scenic Photos | Nature Vistas</title>
+    <!-- このエリアの写真はまだないので、Google の検索には出さない（写真を入れて作り直すと、自動で外れる） -->
+    <meta name="robots" content="noindex">
+    <meta name="description" content="Scenic photos taken in the Hokkaido area of Japan. Choose a place on the map.">
+    <!-- Google 検索や SNS で共有されたとき向けの情報 -->
+    <link rel="canonical" href="https://cho-zekkei-ski.com/en/natural-zekkei/hokkaido.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Nature Vistas">
+    <meta property="og:title" content="Hokkaido Area, Japan: Scenic Photos | Nature Vistas">
+    <meta property="og:description" content="Scenic photos taken in the Hokkaido area of Japan. Choose a place on the map.">
+    <meta property="og:url" content="https://cho-zekkei-ski.com/en/natural-zekkei/hokkaido.html">
+    <meta property="og:image" content="https://cho-zekkei-ski.com/natural-zekkei/images/hero.webp">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏞</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+    <!-- 共通の見た目（スキー場絶景集と同じ）＋ 自然の絶景集だけの見た目。?v= はファイルを直したら増やす -->
+    <link rel="stylesheet" href="../../css/style.css?v=20">
+    <link rel="stylesheet" href="../../natural-zekkei/css/natural.css?v=4">
+</head>
+<body class="page-natural page-area">
+    <!-- 英語のページ。tools/build_en.py が日本語のページ（../../natural-zekkei/hokkaido.html）から作る。直すときは日本語のページ（英語は data-en など）を直して、python -I tools/build_en.py を実行する -->
+    <!-- このページは tools/build_pages.py が作る。直すときは build_pages.py を直して、もう一度実行する -->
+
+    <header class="resort-header">
+        <a class="back-link" href="index.html">← Back to the map</a>
+        <h1 class="resort-title"><span>Hokkaido</span><span>Area</span></h1>
+    </header>
+
+    <main class="resort-main">
+        <section class="resort-intro">
+            <p>Photos from this area are coming soon.</p>
+        </section>
+
+        <section class="area-map-section">
+            <h2 class="gallery-heading">Choose on the Map</h2>
+            <!-- 地図の形は tools/maps.json から。県を押すとその県の写真のページへ -->
+            <div class="natural-area-map js-natural-area-map">
+<svg viewBox="0 0 1400 875" data-frame="420.01 -23.15 343.56 214.72" role="group" aria-label="Map (choose a prefecture)">
+<path class="land-context" d="M143 938l0-1 1-7 1-8 0-4-1-1 0-3-1-3-6 0-2-1 1-4 3-2 3-3 3 0 2-4 3-1 2-2 2-4 2-4 7-4 3 1 3 3 1 1 2 0 2 0 3-2 6-4 2 2 3-1 2-1 2-3 5-10 3-10 1-3 0-5 1-3 1-5 2 4 1 2 1 1 1 1 2 0-1-4 0-2 1-1 1 0 1 0 2 1 0-2-1-1-3 0-1 0-2 0-1-1 0-1-1 0-1 1-1-1 1-4 0-2-2-5-3-2-2 0-2-1 0-2 1 0 4 0 2 1 3-2 1-4 1-3 0-2 0-2 1-4 1-1 0-3 1-1 2 3 2 1 2 1 2 3 2 5 4 3 2 0 4-2 2-4 3 0 6 1 5 5 0 4-1 5-1 5 0 1 0 2 0 4 0 5 1 6 1 19 3 8 6 3 6 0 4-4 3-2 3-6 0-1 0-2 0-1 1-1-1 0-1 0-1 0-1-1 1-1 2 0 0-1 0-1 1-1 0-1 1-1 1-3 1 0 2 0 1 2 3 1 2 1 1 2 1 1 1 2 0 1 0 1-1 1 0 1 1 0 1 1 3 1 3 2 1 1 1 0 2 1 0 2 1 2 1 1 3 2 2 0 2-1 3-2 3-3 6-12 2-5 2-11 1-3 0-1 1-2 1-1 2-2 1-3-1-5-1-5-3-4-3-5-3-3-2 0-2 2-1 1-1 2 0 1 1 0 1-1 1-1 0-1 0 1 0 1-2 2-5 3-2 0-3 2-2 3-3-1-4-2-1 0-2-1-2 1-3 3-5-1-2 2-2-1-1 0-5 3-2 3-2-1-4-3 0-6 1-2 1-2 2-5-1-3 3-4 1-4 1-3 0-1 1-2 2-4 1-4 2-5 2-2 4-6 2-1 1-1 1-3 0-2-1-2 1-1 0-1 1-2 2 3 3 2 1 2 2 2 2 2 1 1 2 0 6 1 5 4 4 5 2 3 2 3 0 1 2 2 5 4 5 3 5 0 4-1 4-1 4-3 3-3 3-1 1-2 1 1 0 1-1 1 0 1 0 1-1 0 0 1 1 1-1 2-2 1-1 3-1 3-1 3-3 9-1 5 0 1-3 10 0 4 1 2-1 2 0 2 0 2-3 10 0 9-1 8 1 2 0 18 0 15 1 10 3 13 2 4 1 2 3 4 1 1 2 1 2-2 2 0 1 2 1 2 4 4 6 9-1 0-11 6-2 2-1 2 0 1-1 2-2 1-2 0-3-1-5-2-2 0-3 1-7 2-3 1-3-1-1-1-2-1-1-1-8 3-22 10-8 7-2 1-2 0-1-1-2-1-6-5 2-4 0-2 0-2 2-4 1-3 0-2 1-1 1-2 0-2 0-5 0-2-1-1-1-1 0-1 1 0 0-1 1-1 0-1 0-1-1 0 0-1-1-2-2-1-6-3-2-1-4 1-2 2-3 3-2 1-3 1-5 3-2 0-1 0-4 1-2 0-2 0-2-1-1-1-2 0-2-1-2 1-1 1-1 1-2-1-7-6-5-3 0-2-1-1-2-1-3-1-3 1-4 3-4 1-23-3-4-1-2-1-2-1-2 0-3 2-2 1-2 1-2 0z"/>
+<a class="pref-link" href="#" data-soon data-soon-ja="北海道の写真は、これから載せます。" data-soon-en="Photos from Hokkaido are coming soon." data-pref="1" aria-label="Hokkaido"><path class="pref-shape" d="M698 351l2 1 6 0 2 1-4 1-6-1-10-5 1-1 2 0 3 1 3 1z M923 496l1 0 4 1 2 1-1 2-1 0-3 0-1 1-3 3-1 1-5 1-1 0-2 2-2 1-3-1-2 0-1 1-1 2-1 1-4 3-1 2-1 1-1 5-1 2-1 1-3 4 1 1-1 1-3-1-2-1-3-2-3 0-4 1-12 0-3 1-3 3-4 1-9 1-2 1-2 1-1 2 0 3 2 1 2 0 2 1-1 2-2 0-4 0-1 1 0 1-1 2-3 1-3 0-6-2 2 4 1 2-1 2-1 1-2 1-8 1-5-1-3-2-4-3 0-2 1-2 0-2-3 0-1-1-1 0-1 0-1 0 0 1-2 2-1 1-1 0-1 3-2 2 0 2 0 2 2 2 2 2 1 2-5 1-18-5-9 0-4 2-4-1-9-4-1-1-1-1 0-2 0-2-1-1-2-1-3 0-17 3-19 7-20 13-13 14-20 15-9 9-18 24-14 22-3 7-1 8 0 10 0 4 0 3-1 4-5 14-1 3-4 3-2 7-2 3-2-1-2-3-3-3-1-1-1-4-2-3-3-3-19-15-25-11-25-18-11-4-21-18-7-9-6-8-13-3-10-8-6-9-2-1-3-1-8-6-11-4-12-1-11 2-16 4-22 15-4 1-2 2-2 1-2 0-1 0-2 1-10 6-2 2-9 9-2 2-1 1-2 0-1-1-2 0-1-1-1-2 0-2 1 0 4 1 2 0 0-2-1-1-4-2-2-2-1-1-1-2 0-7-19-26-6-3-3-1-8 1-9-3-3 0-6 2-5 4-5 5-9 12-3 6-3 7-1 8 0 8 3 4 13 9 3 4 9 11 2 1 3 0 5-1 8 0 2 0 3-1 7 6 2 5 5 9 2 2 4 4 2 2 7 12 2 2 3 2 2 1 4 1 3 1 2 2 9 10 2 3-1 1-6 1-3 1-3 1-8 7-5 2-6-3-10-7-6-3-6 0-6 3-3 0-1-2 1-3 2-1 2-2-1-3-2-2-3-1-3 0-3 1-1 3-3 7-2 3-8 4-1 1-2 1-7 1-2 1-3 6 0 13-2 6-4 2-17 4-2 1-3 3-2 3-1 3-2 3-3-1-6-4-1 0-2 1-2 0-1-1-3-2-1-1-2-2-1-3-1-7-3-10 0-4 1-4 3-5 3-10 8-10 2-7 1 0 3 0 1 0 1-1 1-2 0-3 0-1 0-2 0-1 0-1 1 0 2-1 0-2 0-3 1-1 0-2-1-4 0-3 1-2-3-6-5-12-4-5-12-7-2-3 0-1-1-1-2-5-1-1-3-2-6-5-1-2-1-4 0-7 1-3 2-4 6-8 2-3 2-8 1-7-1-13 2-6 5-6 6-2 12 1 3-1 2-1 6-6 1-1 2 0 1 0 1-1 1-1 4-7 2-2 3 0 2 2 2 5 2 2 3 1 3-1 1-4 0-4 2-2 2-1 2-3 4-6 2-3 10-7 5-3 3-3 1-3-1-3-2-3 0-4-1-2-5-9-4-5-4-5-3-5-1-7 6-12 6 1 3 0 2-2 1-1 1-2 0-2 2-1 1 1 2 1 1 2 1 0 2 2 10 9 2 2 3 5 2 2 9 6 1 1 1 3 2 1 1 0 13 0 10-3 3 0 1 1-1 2-2 3 2 3 2 1 4 1 5 2 3 1 3 2 1 1 2 0 2 0 4-2 10-6 9-9 4-4 4-6 2-8 1-7-1-5-6-11-1-5 1-3 1-3 3-3-2-7-1-2 1-3-2-8-1-3 1-4 3-4 4-5 2-2 3-2 3-1 5 0 3-1 2-1 8-5 4-5 3-5 3-8 2-7 1-7 1-36 2-6 12-18 8-29 1-7 1-21-2-21-3-13-13-37-1-7 2-8 1-1 3-2 1-2 0-2 1-1 0-2 3-4 1-3-1-5 0-3 0-3 2-3 2-2 1 2 1 1 0 2 0 2 1 2 1 0 3-1 6 0 6-1 4-3 1 0 1-1 1-2 0-2 0-2 2-3 4-2 3-1 2 2 1 6 1 2 2 1 2 1 4 10 4 5 10 9 4 5 34 51 8 21 2 3 4 3 5 11 21 29 4 3 4 8 8 6 8 11 10 9 2 1 2 1 5 6 2 2 5 2 1 1 2 5 0 1 3 4 1 1 17 13 27 12 0 1-10-2-2 2 1 1 2 3 1 1 1 7 2-1 2 2 1 1 2 0 18 2 1 0 4-3 2-2 2 0 15 1 4 3 2 2-2 1-2 1-2 2-3 8 4 2 1 0 2-1 2-1 1-3 2-2 0-3 2-5 4-1 2 2-1 5 1 5 1 2 2 1 1 2 2 6 1 1 1 1 5 4 2 1 4 2 17 4 21 3 6-1 5-3 16-15 12-12 1-2 9-5 6-6 3-1 2-2 6-10 5-5 3-3 1-3 1-1 1-1 1 1 1 3 2 4 1 2-1 7-3 6-8 10-1 3-2 9-1 2-12 14-4 5-3 6-2 6 1 3-1 4-2 3-1 4-2 2 0 2 0 2 0 2 4 11 2 3 7 9 2 3 1 3 1 3 0 4 0 1 2 2 1 3 1 4 2 15 3 6 4 6 5 5-4 1-7-8-4-1-1 2 0 2 0 1 2 1 2 1 2 1 1 1-2 1 2 3 4 2 4 1 10 2 3 1 3 3 1-2-1-1-2-2 0-2 1-1 5-4 5-6 2-1 3-1 2 0 1-1 0-2 1-1 1-1 2 0 6 1 1-1 2-1 1-1 0 1 1 0z M127 626l2 2-2 4-5 5-1 5-1 4-1 4-2 3-5 4-2 0-1-2 0-2 0-2 0-1 0-2 0-3 0-2-1-2 0-2 1-3 1-3 2-2 2-1 2 0 3-1 1 0 2 0 4-2z M868 458l4 3 1 2 1 2-2 0-5 1-1 2-1 2-2 0-1-1 1-2 1-2 4-1 2-1-16-10 11 3z M399 152l1 3-2 1-1 2-1 2-1 1-5 2-2 1-2-1-6-5-3-4-2-4 2-3 0-1-1-2 0-1 4-4 2-1 3-1 4 2 3 3 3 4z M370 101l2 2 0 3-3 17-2 5-2 5-1-3 1-1 0-1-2-6-1-4 0-4 1-8 0-2-3-6 1-1 1 0 0 1 1 0 0 1 1 3 2 1 2-1z M91 745l0 1 1 1-1 1-4 2-1-1 0-2 0-1 1-1 1 0 1 0z M975 472l3 0 2 1 1 1 0 2-2 1-1 2 0 3-7 3-2 0-1-1 0-3 0-1-1 0-2-2-2-3 6-3 3-1z M1065 421l1 2 2 1 2 0 2 0-1 3-1 2-2 2-2 1-2 0-2 1-3 2-1 0-1-1-1 0-1 1-1 2-1 1-1 1-1 0-3 1-1 0-2 1-3-1 1 3-3 2-1 1-2 0-2-1-3-2-2-1-1-1 0-2 2-5-1-2 0-2 0-1 5-1 4-1 12-6 3-1 3 1 2-2 1-1 2 0 2 2z M1018 322l10-3 2 0-2 7-1 2-1 1 0 1-1 1 0 1-2 1-2 1-3-3-2-1-1 1-5 1-1 1-4 6-1 1-5 5-3 1-4 2-3 0-3-2-3 2-7 0-3 2-1 1-1 1-1 0-1 1-1 3 0 1-2 2-1 1-1 1-2 1-13 10-1 1-4 5-1 2 0 5-1 2-1 2-2-1-3 0-3 2-1 4 0 3-2 3-2 3-1 2-3 1-2 1-8 1-2 1-4 4-4 3-1 2-2 18-2 12 0 1-1-1 0-1-1-2 0-2 1-2 0-2 1-1-5-3-5 1-4 0-1-8 0-4 0-2-1-1 0-1-1-2 0-1 1-1 3-1 1-1 3-5 2-2 7-3 1-1 2-2 13-9 2-5 1-1 3 0 2-2 3-3 1-3 1-7 1-1 2-3 1-1 1-2 6-3 2-1 0-2 1-3 0-2 4-4 2-2 5-2 2-1 1-1 0-2 1-1 0-1 1-2 2-2 0-1 1-4 1-3 1-2 2-2 6-11 4-5 5-1 3 1 1 0 7 7 0 1 3 1 7 5 3 2z M1307 162l1 2 4 6 0 3-3 3-4 2-3 1-4 1-10-2-7 1-4 1-11 8-3 2-12 1-8 3-8 4-11 11-7 9-6 6-4 6-3 1-7 6-5 0-4-1-3 0-2 1-2 2-1 1-4-5-1-4-3-2-6 2-4 4 0 3 0 3 3 2 0 2-3 2-1 1-4 4-1 2-2 4-1 2-9 7-12 7-7 8-5 4-3 3-6 11-9 3-4-2-8 5-4 6-4 4-2 4-1 3-1 3-3-1-3-1-4-1-2-2 0-3 0-2 2-2 2-3 2-3 4-2 1-2-1-3-1-4 0-3 1-3 2 0 1 4 0 3 3 2 2 1 2-2 2-3-1-4-2-2-1-5 4-1 4 4 3 1 5-1 3-5 6-6 0-3 1-4-5-3-5-1-3-4 2-5 5-1 4 5 4 1 4-3-1-5 3-3 12-6 6-5 5-4 2-1 2-3 2-4 1-4 0-4 0-2 0-1 0-1 1-2 2-1 2 0 2 2 1 1 3 2 3 0 3-1 3-3 9-12 3-4 3-2 12-3 1-1 0-2-1-2-1-2-1-1 1-8 0-1-1-4 0-2 1-5 3-2 3-3 3-2 1-1 1 1 1 3 0 4 0 2 3 7 1 1 0 2 0 3 0 1 0 2 1 2 3 2 4 1 29-3 6-4 5-7 3-3 3-2 0-1 3-4 1-1 3-2 4-3 2-4 1-1 1 0 3-1 1 0 1-1 1-3 1-1 1 0 2 0 10-4 4 0 4 1 6 7 1 3-4 3-3 2 0 1z M964 487l1 2 0 1-1 0-1 1 0 1-1 1-2-1-1 1-2 2-1-1-1-1 0-1 1 0 2-2 1 0 0-1 1 2 2-1 1-1-1-1 1 0z M944 488l0 1 1 1-1 1-2 0 0-1-1 0-2 1 0-1-1 0 0-1 1-1-1-1-3-2 2-1 1 0 1 1 0 1 1 0 3-1 1 0 1 1-1 0 0 1z M997 456l1 3-2 1-9-2 1-1 1 0 2 0 1-3 1 0 3 2z"/></a>
+</svg>
+<span class="pref-name" data-pref="1" style="left:37.43%;top:53.82%">Hokkaido</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- 右はしのタブ：スキー場絶景集へ（同じタブで移動） -->
+    <a class="side-tab" href="../index.html">Ski resort vistas<span class="side-tab-arrow">→</span></a>
+
+    <footer class="natural-footer">
+        <small class="copyright">© 2026 Ski Resort Vistas</small>
+    </footer>
+
+    <!-- 「準備中」などのお知らせ -->
+    <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
+
+    <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）と、地図の動き -->
+    <script src="../../js/i18n.js?v=20"></script>
+    <script src="../../natural-zekkei/js/natural.js?v=4"></script>
+
+    <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる -->
+    <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

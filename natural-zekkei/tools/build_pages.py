@@ -6,6 +6,8 @@
       ・写真は都道府県ごとに1ページ。ページの中では、場所ごとに見出しと線で区切って並べる
       ・公開中（LAUNCHED = True）は、サイト全体の ../sitemap.xml の自然の絶景集の分も書きかえる
         （作り直したら、スキー場のページと一緒に GitHub に送る）
+      ・最後に ../../tools/build_en.py を実行して、英語のページ（../../en/）も作り直す。
+        英語の文（data-en など）は、このファイルの PLACES や、下のページの形の中にある
   python -I build_pages.py photos <場所の slug> <写真のファイル か フォルダ> ...
       写真を WebP にして ../images/<slug>/（大きい写真。長い辺 2000px）と
       ../images/<slug>/thumb/（一覧に並べる小さい写真。長い辺 800px）に入れる
@@ -41,7 +43,9 @@ ROOT = os.path.dirname(SITE)   # サイト全体（スキー場絶景集）の�
 # （写真がまだないエリアのページだけは、検索に出さない）
 LAUNCHED = True
 SITE_URL = 'https://cho-zekkei-ski.com/natural-zekkei/'
+EN_URL = 'https://cho-zekkei-ski.com/en/natural-zekkei/'   # 英語のページ（../../tools/build_en.py が作る）
 SITEMAP = os.path.join(ROOT, 'sitemap.xml')
+BUILD_EN = os.path.join(ROOT, 'tools', 'build_en.py')
 
 # css/natural.css か js/natural.js を直したら 1つ増やす（ブラウザが古いファイルを使い続けないように）
 NATURAL_VERSION = 4
@@ -177,19 +181,34 @@ ICON = ("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0
         "<text y='.9em' font-size='90'>🏞</text></svg>")
 GENERATED = '    <!-- このページは tools/build_pages.py が作る。直すときは build_pages.py を直して、もう一度実行する -->\n'
 
+# 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは ../js/i18n.js）。
+# 全ページ同じ（スキー場のページの <head> にあるものと1文字もちがわないようにする。ちがうと build_en.py が止まる）
+LANG_SCRIPT = ("    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, "
+               "l = document.querySelector('link[rel=\"alternate\"][hreflang=\"' + s + '\"]'); "
+               "if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; "
+               "window.goatcounter = { no_onload: true }; "
+               "location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>")
+
 
 def head(page, title, desc, image, index=True):
-    """page: このページのファイル名。title: (日本語, 英語)。image: SNS で共有されたときに出る写真。
-    index: False にすると、公開中でも Google の検索に出さない（写真がまだないエリアのページ）"""
+    """page: このページのファイル名。title・desc: (日本語, 英語)。image: SNS で共有されたときに出る写真。
+    index: False にすると、公開中でも Google の検索に出さない（写真がまだないエリアのページ）
+    英語は英語のページ（en/natural-zekkei/。../../tools/build_en.py が作る）で使う"""
+    path = '' if page == 'index.html' else page
     lines = [
         '<!DOCTYPE html>',
         '<html lang="ja">',
         '<head>',
         '    <meta charset="UTF-8">',
         '    <meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        '    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは ../js/i18n.js） -->',
-        "    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') "
-        "document.documentElement.className += ' lang-en'; } catch (e) {}</script>",
+        '    <!-- 日本語のページと英語のページ（英語は ../en/natural-zekkei/ の中。../tools/build_en.py が日本語のページから作る）。'
+        'Google が、検索した人の言語に合うほうを出す。',
+        '         x-default（日本語でも英語でもない人向け）は英語のページ -->',
+        '    <link rel="alternate" hreflang="ja" href="%s">' % (SITE_URL + path),
+        '    <link rel="alternate" hreflang="en" href="%s">' % (EN_URL + path),
+        '    <link rel="alternate" hreflang="x-default" href="%s">' % (EN_URL + path),
+        '    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは ../js/i18n.js） -->',
+        LANG_SCRIPT,
         '    <title data-en="%s">%s</title>' % (esc(title[1]), esc(title[0])),
     ]
     if not LAUNCHED:
@@ -198,16 +217,16 @@ def head(page, title, desc, image, index=True):
     elif not index:
         lines += ['    <!-- このエリアの写真はまだないので、Google の検索には出さない（写真を入れて作り直すと、自動で外れる） -->',
                   '    <meta name="robots" content="noindex">']
-    lines.append('    <meta name="description" content="%s">' % esc(desc))
+    lines.append('    <meta name="description" content="%s" data-en-content="%s">' % (esc(desc[0]), esc(desc[1])))
     if LAUNCHED:
-        url = SITE_URL + ('' if page == 'index.html' else page)
+        url = SITE_URL + path
         lines += [
             '    <!-- Google 検索や SNS で共有されたとき向けの情報 -->',
             '    <link rel="canonical" href="%s">' % url,
             '    <meta property="og:type" content="website">',
             '    <meta property="og:site_name" content="%s">' % esc(NAME[0]),
             '    <meta property="og:title" content="%s">' % esc(title[0]),
-            '    <meta property="og:description" content="%s">' % esc(desc),
+            '    <meta property="og:description" content="%s">' % esc(desc[0]),
             '    <meta property="og:url" content="%s">' % url,
             '    <meta property="og:image" content="%s">' % (SITE_URL + image),
             '    <meta property="og:locale" content="ja_JP">',
@@ -284,8 +303,9 @@ def top_page(maps, places):
         sub = ('（全%dか所収録）' % count, '(Featuring %d places)' % count)
     else:
         sub = ('（試作）', '(Prototype)')
-    title = ('%s｜日本地図からエリアを選ぶ' % NAME[0], '%s | Choose an area on the map of Japan' % NAME[1])
-    desc = 'スキー場以外で撮った日本の絶景写真を、日本地図のエリアから選んで見られるページです' + END
+    title = ('%s｜日本地図からエリアを選ぶ' % NAME[0], '%s | Scenic photos of Japan, picked from a map' % NAME[1])
+    desc = ('スキー場以外で撮った日本の絶景写真を、日本地図のエリアから選んで見られるページです' + END,
+            'Photos of superb scenery across Japan, beyond ski resorts. Choose an area on the map of Japan.')
     body = '''<body class="page-top page-natural">
 %(gen)s
     <!-- 1画面目：タイトル -->
@@ -353,8 +373,9 @@ def area_page(area, maps, prefs, pages):
     in_area = sorted((pr for pr in prefs.values() if pr['area'] == aid), key=lambda pr: pr['code'])
     with_page = [pr for pr in in_area if pr['ja'] in pages]
     mine = [p for p in PLACES if prefs[p['pref']]['area'] == aid]
-    title = ('%sエリア｜%s' % (ja, NAME[0]), '%s Area | %s' % (en, NAME[1]))
-    desc = '%sエリアで撮った絶景写真を、地図から選んで見られるページです' % ja + END
+    title = ('%sエリア｜%s' % (ja, NAME[0]), '%s Area, Japan: Scenic Photos | %s' % (en, NAME[1]))
+    desc = ('%sエリアで撮った絶景写真を、地図から選んで見られるページです' % ja + END,
+            'Scenic photos taken in the %s area of Japan. Choose a place on the map.' % en)
 
     if len(in_area) == 1:   # 北海道エリア（北海道だけ）
         heading = ('地図から選ぶ', 'Choose on the Map')
@@ -417,8 +438,9 @@ def pref_page(pr, places, areas):
     場所ごとに「名前＋右へ薄れていく線」の見出しで区切り（スキー場の営業情報の表の、県の見出しと同じ形）、
     その下に説明文と写真を並べる"""
     area_ja, area_en = {a[0]: (a[1], a[2]) for a in areas}[pr['area']]
-    title = ('%s｜%s' % (pr['ja'], NAME[0]), '%s | %s' % (pr['en'], NAME[1]))
-    desc = '%sで撮った絶景写真を、場所ごとにまとめたページです' % pr['ja'] + END
+    title = ('%s｜%s' % (pr['ja'], NAME[0]), '%s, Japan: Scenic Spots & Photos | %s' % (pr['en'], NAME[1]))
+    desc = ('%sで撮った絶景写真を、場所ごとにまとめたページです' % pr['ja'] + END,
+            'Scenic photos from %s, Japan, by place: %s.' % (pr['en'], ', '.join(p['name'][1] for p in places)))
     lead, first = places[0], places[0]['photos'][0]
 
     blocks = []
@@ -502,14 +524,18 @@ def update_sitemap(entries):
     end = text.index(blocks[-1]) + len(blocks[-1])
     if text[start:end] != ''.join(blocks) or text[end:].strip() != '</urlset>':
         raise SystemExit('sitemap.xml の形がいつもと違うので、書きかえませんでした（手で確かめる）')
-    keep, old_dates = [], {}
+    keep, old_dates, at = [], {}, None
     for block in blocks:
         loc = re.search(r'<loc>(.*?)</loc>', block).group(1)
         if loc.startswith(SITE_URL):
+            if at is None:
+                at = len(keep)   # 自然の絶景集の分は、前と同じ場所に入れる（英語のページの分より前）
             m = re.search(r'<lastmod>(.*?)</lastmod>', block)
             old_dates[loc] = m.group(1) if m else ''
         else:
             keep.append(block)
+    if at is None:   # まだ1つもないとき：英語のページの分（build_en.py が書く）の前に入れる
+        at = next((i for i, b in enumerate(keep) if '<loc>https://cho-zekkei-ski.com/en/' in b), len(keep))
     today = datetime.date.today().isoformat()
     new = []
     for url, images, changed in entries:
@@ -518,7 +544,7 @@ def update_sitemap(entries):
         lines += ['    <image:image><image:loc>%s</image:loc></image:image>' % u for u in images]
         lines.append('  </url>')
         new.append(nl.join(lines) + nl)
-    out = text[:start] + ''.join(keep) + ''.join(new) + text[end:]
+    out = text[:start] + ''.join(keep[:at]) + ''.join(new) + ''.join(keep[at:]) + text[end:]
     if out == text:
         print('same  ../sitemap.xml')
         return
@@ -576,6 +602,9 @@ def build():
         print('※ このスクリプトが作っていないページがあります（いらなくなったページなら消す）:', ', '.join(others))
     print('LAUNCHED = %s ／ スキー場と共通のファイルの ?v= %s ／ natural の ?v=%d'
           % (LAUNCHED, ', '.join('%s=%s' % kv for kv in SKI_V.items()), NATURAL_VERSION))
+    # 英語のページ（../en/。スキー場のページの分も）を作り直す
+    print('--- ../tools/build_en.py')
+    subprocess.run([sys.executable, '-I', BUILD_EN], check=True)
 
 
 # ---------------------------------------------------------------------------

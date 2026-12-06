@@ -3,10 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは js/i18n.js） -->
-    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
-    <title data-en="Shiga Kogen Vistas! | Ski Resort Vistas">志賀高原絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="長野県の志賀高原スキー場で撮った絶景写真集。">
+    <!-- 日本語のページと英語のページ（英語は en/ の中。tools/build_en.py が日本語のページから作る）。Google が、検索した人の言語に合うほうを出す。
+         x-default（日本語でも英語でもない人向け）は英語のページ -->
+    <link rel="alternate" hreflang="ja" href="https://cho-zekkei-ski.com/shiga.html">
+    <link rel="alternate" hreflang="en" href="https://cho-zekkei-ski.com/en/shiga.html">
+    <link rel="alternate" hreflang="x-default" href="https://cho-zekkei-ski.com/en/shiga.html">
+    <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
+    <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
+    <title data-en="Shiga Kogen Ski Resort: Scenic Spots &amp; Photos | Ski Resort Vistas">志賀高原絶景集！｜スキー場絶景集</title>
+    <meta name="description" content="長野県の志賀高原スキー場で撮った絶景写真集。" data-en-content="Scenic spots and photos from Shiga Kogen in Nagano, Japan, a cluster of many small ski areas, including a wide-open view around Ichinose in the Central area.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/shiga.html">
     <meta property="og:type" content="website">
@@ -22,7 +27,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=19">
+    <link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body class="page-resort">
 
@@ -34,9 +39,23 @@
     </header>
 
     <main class="resort-main">
-        <!-- 説明文 -->
-        <section class="resort-intro">
-            <p data-en="Shiga Kogen, in Yamanouchi Town, Nagano, is one of Japan's largest ski areas, with a huge number of ski resorts gathered in one place. Its longest course rivals those of Nozawa Onsen and Zao Onsen! The snow quality is excellent, and on slopes that also hosted Nagano Olympic events, you can enjoy plenty of superb snowy-mountain views!">志賀高原は長野県山ノ内町にある、とにかくたくさんのスキー場が集まった日本最大級のスキーエリア。最長コースは野沢温泉や蔵王温泉に匹敵する長さ！雪質もよく、長野オリンピックの会場にもなったゲレンデで、雪山の絶景をたっぷり楽しめます！</p>
+        <!-- 絶景ポイント（説明文のかわり）。文は本人のメモをもとに整えたもの。コース名・行き方・レベルは公式サイトで確かめて足した
+             ポイントを増やすときは <li class="point"> を1つコピーして書きかえる。英語（data-en）も一緒に直す -->
+        <section class="points" aria-labelledby="js-points-title">
+            <h2 class="points-bubble" id="js-points-title" data-en="Scenic spots">絶景ポイント</h2>
+            <ol class="points-list">
+                <li class="point">
+                    <h3 class="point-name"><span data-en="A cluster of small ski areas">小さなスキー場の集まり</span></h3>
+                    <p class="point-text" data-en="It's enormous. Since it's made up of lots of small ski areas, rather than super-grand courses, you get to feel each ski area up close. That's what I love about it.">めちゃくちゃ広い。全体的に小さなスキー場が集まっているので、超壮大なコースというよりは、スキー場をより近くに感じられる。そこが好き。</p>
+                </li>
+                <li class="point">
+                    <h3 class="point-name"><span data-en="Around Ichinose">一の瀬のあたり</span><span class="point-area" data-en="Central area">中央エリア</span></h3>
+                    <p class="point-text" data-en="I remember a spot where you could see the runs laid out like one big slab. It was quite a view.">コースを一枚板のように見わたせるところがあったはずで、それはかなりの絶景だったと記憶している。</p>
+                    <p class="point-info">
+                        <span data-en="Ski areas at Ichinose: Ichinose Family, Ichinose Diamond, Ichinose Yamanokami">一の瀬のスキー場：一の瀬ファミリー・一の瀬ダイヤモンド・一の瀬山の神</span>
+                    </p>
+                </li>
+            </ol>
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
@@ -76,9 +95,9 @@
     </div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="js/i18n.js?v=19"></script>
+    <script src="js/i18n.js?v=20"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="js/script.js?v=19"></script>
+    <script src="js/script.js?v=20"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"
