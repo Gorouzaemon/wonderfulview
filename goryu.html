@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=18">
+    <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body class="page-resort">
 
@@ -34,9 +34,34 @@
     </header>
 
     <main class="resort-main">
-        <!-- 説明文（※仮の文章。自分の文章に書きかえてOK） -->
-        <section class="resort-intro">
-            <p data-en="Hakuba47 &amp; Goryu is a ski area in Hakuba Village, Nagano. The neighboring Hakuba47 and Hakuba Goryu have connected slopes, and you can ski back and forth between them on a shared lift ticket! On clear days you can see the snowy Northern Alps up close, with a view all the way down to the town of Hakuba below!">白馬47＆五竜は長野県白馬村にあるスキー場。となり合う白馬47と白馬五竜はゲレンデがつながっていて、共通のリフト券で行き来できます！晴れた日には北アルプスの雪山を間近に、ふもとの白馬の町並みまで一望できます！</p>
+        <!-- 絶景ポイント（説明文のかわり）。文は本人が書いたもの。コース名・行き方・レベルは公式サイトで確かめて足した
+             ポイントを増やすときは <li class="point"> を1つコピーして書きかえる。英語（data-en）も一緒に直す -->
+        <section class="points" aria-labelledby="js-points-title">
+            <h2 class="points-bubble" id="js-points-title" data-en="Scenic spots">絶景ポイント</h2>
+            <ol class="points-list">
+                <li class="point">
+                    <h3 class="point-name"><span data-en="Alps Daira slopes">アルプス平ゲレンデ</span><span class="point-area" data-en="Hakuba Goryu">白馬五竜</span></h3>
+                    <p class="point-text" data-en="The view from the Alps Daira slopes is stunning.">アルプス平ゲレンデからの景色が絶景。</p>
+                    <p class="point-info">
+                        <span data-en="Access: ride the Telecabin gondola from the Toomi slopes straight up to Alps Daira">行き方：とおみゲレンデからゴンドラ「テレキャビン」で一気にアルプス平へ</span>
+                        <span data-en="Level: beginner to intermediate">レベル：初級〜中級</span>
+                    </p>
+                </li>
+                <li class="point">
+                    <h3 class="point-name"><span data-en="On your left on Route 8">Route 8 を滑るときの左手</span><span class="point-area" data-en="Hakuba47">白馬47</span></h3>
+                    <p class="point-text" data-en="The top course, linking over from Hakuba Goryu. The mountains on your left as you ski down are stunning, and you can see the lifts of Hakuba Happo-One.">白馬五竜からつながる、いちばん上のコース。滑るときの左手の山が絶景で、白馬八方尾根のリフトが見える。</p>
+                    <p class="point-info">
+                        <span data-en="Course: Route 8 (beginner, 2,800 m)">コース：Route 8（初級・2,800m）</span>
+                    </p>
+                </li>
+                <li class="point">
+                    <h3 class="point-name"><span data-en="The run down (Route 8 → Route 1)">下山コース（Route 8 → Route 1）</span><span class="point-area" data-en="Hakuba47">白馬47</span></h3>
+                    <p class="point-text" data-en="In several places the run turns left, toward Happo, and the enormous mountains right in front of you seem to close in on you. It's wonderful.">何回か左（八方方面）に向かうところがあって、そこでは目の前の超壮大な山が迫ってくる感覚があって素晴らしい。</p>
+                    <p class="point-info">
+                        <span data-en="Courses: Route 8 (beginner) → Route 1 (intermediate, 2,500 m)">コース：Route 8（初級）→ Route 1（中級・2,500m）</span>
+                    </p>
+                </li>
+            </ol>
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
@@ -87,9 +112,9 @@
     </div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="js/i18n.js?v=18"></script>
+    <script src="js/i18n.js?v=19"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
-    <script src="js/script.js?v=18"></script>
+    <script src="js/script.js?v=19"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

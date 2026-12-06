@@ -1376,6 +1376,134 @@ html.lang-en .snow-pref {
     box-shadow: var(--shadow);
 }
 
+/* 絶景ポイント（説明文のかわり）：左上に「絶景ポイント」の吹き出し、その下に番号つきで場所を並べる */
+.points {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto 56px;
+    padding: 50px 36px 28px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--shadow);
+}
+
+/* 吹き出し：カードの左上からはみ出させて、しっぽを下に向ける（赤は白い文字が読みやすい濃さ） */
+.points-bubble {
+    position: absolute;
+    top: -24px;
+    left: 24px;
+    margin: 0;
+    padding: 8px 24px;
+    border-radius: 999px;
+    background: #d32f2f;
+    color: #fff;
+    font-family: var(--mincho);
+    font-weight: 900;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    letter-spacing: .12em;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(211, 47, 47, .35);
+}
+
+.points-bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 32px;
+    border-style: solid;
+    border-width: 13px 9px 0;  /* 下向きの三角（しっぽ） */
+    border-color: #d32f2f transparent transparent;
+}
+
+.points-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: point;
+    word-break: auto-phrase;  /* 日本語を文節で折り返す（「絶 / 景。」のように切れない。対応していないブラウザはふつうに折り返す） */
+}
+
+.point {
+    position: relative;
+    padding-left: 50px;
+    counter-increment: point;
+}
+
+/* 番号（紺の丸） */
+.point::before {
+    content: counter(point);
+    position: absolute;
+    top: 1px;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    font-family: var(--mincho);
+    font-weight: 900;
+    font-size: 1.05rem;
+}
+
+/* ポイントとポイントのあいだに横線 */
+.point + .point {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid #e3eaf1;
+}
+
+.point + .point::before {
+    top: 23px;
+}
+
+.point-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin: 0 0 6px;
+    font-family: var(--mincho);
+    font-weight: 900;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    letter-spacing: .04em;
+}
+
+/* どのスキー場の場所か（小さい札） */
+.point-area {
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: #e8f0fb;
+    color: var(--blue);
+    font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
+.point-text {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+/* 行き方・レベル・コース（公式サイトで確かめた情報） */
+.point-info {
+    margin: 8px 0 0;
+    color: #5b7086;
+    font-size: .9rem;
+    line-height: 1.7;
+}
+
+.point-info span {
+    display: block;
+}
+
 .gallery-heading {
     display: flex;
     justify-content: center;
@@ -1852,6 +1980,35 @@ body.is-locked {
     .resort-intro {
         margin-top: -16px;
         padding: 20px 22px;
+        font-size: 1rem;
+    }
+
+    .points {
+        padding: 44px 18px 20px;
+    }
+
+    .points-bubble {
+        top: -21px;
+        left: 16px;
+        padding: 7px 20px;
+        font-size: 1.15rem;
+    }
+
+    .point {
+        padding-left: 42px;
+    }
+
+    .point::before {
+        width: 30px;
+        height: 30px;
+        font-size: .95rem;
+    }
+
+    .point-name {
+        font-size: 1.1rem;
+    }
+
+    .point-text {
         font-size: 1rem;
     }
 
