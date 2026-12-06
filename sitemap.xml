@@ -131,4 +131,44 @@
     <image:image><image:loc>https://cho-zekkei-ski.com/images/zao/IMG_3883.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/zao/IMG_3884.jpg</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://cho-zekkei-ski.com/natural-zekkei/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/hero.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cho-zekkei-ski.com/natural-zekkei/kansai.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://cho-zekkei-ski.com/natural-zekkei/chugoku.html</loc>
+    <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://cho-zekkei-ski.com/natural-zekkei/pref-shiga.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/05.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/06.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/07.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/08.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/hieizan/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/hieizan/02.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://cho-zekkei-ski.com/natural-zekkei/pref-tottori.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/tottori-sakyu/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/tottori-sakyu/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/daisen-bokujo/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/daisen-bokujo/04.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/daisen-bokujo/02.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/daisen-bokujo/03.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/daisen-bokujo/05.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/yonago-jo/01.webp</image:loc></image:image>
+    <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/yonago-jo/02.webp</image:loc></image:image>
+  </url>
 </urlset>

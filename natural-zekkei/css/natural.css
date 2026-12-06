@@ -1,0 +1,317 @@
+/* =========================================================
+   自然の絶景集  natural.css
+   ・共通の見た目（文字・色・見出し・右のタブ・JP / EN ボタンなど）は ../css/style.css を使い、
+     ここには自然の絶景集だけの見た目を書く
+   ・日本地図はエリアごとの形を並べた絵（SVG）。形そのものは地図作りのスクリプトが HTML に書きこむ
+   【目次】
+     1. 色
+     2. 1画面目の写真
+     3. 日本地図（9つのエリア。カーソルで金色）
+     4. エリアの地図（拡大した地図。県はカーソルで金色・県の名前）
+     5. 都道府県のページ（場所ごとに見出しと線で区切る）
+     6. 下の部分（コピーライト）
+========================================================= */
+
+
+/* ---------------------------------------------------------
+   1. 色
+--------------------------------------------------------- */
+:root {
+    --land: #07913a;       /* 陸の緑（スキー場の日本地図と同じ色） */
+    --gold: #e6b422;       /* カーソルを合わせたエリア（日本の伝統色「金色」） */
+    --land-pale: #a9d3b4;  /* エリアの地図で、まわりにある別のエリアの陸 */
+    --water: #4fb0ea;      /* 日本地図の湖（琵琶湖） */
+}
+
+
+/* ---------------------------------------------------------
+   2. 1画面目の後ろに薄く敷く写真（雲のかかった大山）
+--------------------------------------------------------- */
+.page-natural::before {
+    background-image: url("../images/hero.webp");
+}
+
+
+/* ---------------------------------------------------------
+   3. 日本地図（9つのエリア）
+   ・パソコン：エリアにカーソルを乗せると金色＋名前。クリックでそのエリアのページへ（同じタブ）
+   ・スマホ：1回目のタップで金色＋名前、2回目でそのエリアのページへ（js/natural.js）
+--------------------------------------------------------- */
+.natural-map {
+    position: relative;
+    z-index: 1;
+    /* スキー場の日本地図と同じ大きさ（画面に収まるいちばん大きいサイズ） */
+    width: min(100%, calc((100vh - 110px) * 1.273));
+    width: min(100%, calc((100svh - 110px) * 1.273));
+}
+
+.natural-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    /* 白いふちどり＋影（スキー場の日本地図と同じ） */
+    filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 6px 6px rgba(0, 45, 90, .3));
+}
+
+.area-link {
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.area-shape {
+    fill: var(--land);
+    transition: fill .2s ease;
+}
+
+/* 金色になるのは「カーソルを乗せたとき」「1回目のタップ」「キーボードで選んだとき」 */
+.area-link.is-active .area-shape {
+    fill: var(--gold);
+}
+
+@media (hover: hover) {
+    .area-link:hover .area-shape {
+        fill: var(--gold);
+    }
+}
+
+/* エリアとエリアの境目（白い細い線） */
+.area-borders {
+    fill: none;
+    stroke: rgba(255, 255, 255, .85);
+    stroke-width: 1.2px;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+/* 湖（琵琶湖）。エリアの上に重ねて描く（白い枠線はなし）。カーソルやタップは下のエリアに届く */
+.lake {
+    fill: var(--water);
+    stroke: none;
+    pointer-events: none;
+}
+
+/* 左上の「沖縄・奄美」の枠 */
+.inset-frame {
+    fill: rgba(255, 255, 255, .1);
+    stroke: rgba(255, 255, 255, .85);
+    stroke-width: 1.2px;
+    stroke-dasharray: 5 4;
+}
+
+.inset-caption {
+    position: absolute;
+    z-index: 2;
+    color: #fff;
+    font-family: var(--mincho);
+    font-weight: 700;
+    font-size: clamp(.62rem, 1.3vw, .85rem);
+    letter-spacing: .12em;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 40, 90, .5);
+    pointer-events: none;
+}
+
+/* エリアの名前（カーソルを乗せたときだけ出る白い札）
+   エリアの真ん中より少し上に出して、金色になったエリアが札で隠れないようにする */
+.map-label {
+    position: absolute;
+    z-index: 3;
+    translate: -50% -125%;
+    padding: 4px 14px 4px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .96);
+    color: var(--navy);
+    font-family: var(--mincho);
+    font-weight: 900;
+    font-size: clamp(.85rem, 1.7vw, 1.15rem);
+    letter-spacing: .1em;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 40, 90, .28);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .15s ease, transform .15s ease;
+    pointer-events: none;
+}
+
+.map-label.is-shown {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ---------------------------------------------------------
+   4. エリアの地図（拡大した地図。まわりのエリアは薄い緑）
+   ・湖（琵琶湖）は陸の形に穴をあけてあるので、うしろの海の色が見える
+   ・県は1つずつリンク。パソコン：カーソルを乗せると金色、クリックでその県の写真のページへ（同じタブ）
+     スマホ：1回目のタップで金色、2回目で開く（js/natural.js）
+--------------------------------------------------------- */
+.natural-area-map {
+    position: relative;
+    /* 幅は「880px」「画面の幅」「地図が画面の高さに収まる幅」のうち、いちばん小さいもの
+       （--map-ratio＝地図の幅÷高さ。js/natural.js が地図から読んで入れる） */
+    width: min(100%, 880px, calc((100vh - 150px) * var(--map-ratio, 9)));
+    width: min(100%, 880px, calc((100svh - 150px) * var(--map-ratio, 9)));
+    margin: 0 auto;
+}
+
+.natural-area-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    border-radius: 20px;
+    background:
+        radial-gradient(ellipse 60% 45% at 25% 30%, rgba(255, 255, 255, .18), transparent),
+        linear-gradient(180deg, #6cc6f2 0%, #3a9be3 60%, #2a7fcf 100%);
+    box-shadow: var(--shadow);
+}
+
+.land-context {
+    fill: var(--land-pale);
+}
+
+.pref-link {
+    cursor: pointer;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.pref-shape {
+    fill: var(--land);
+    transition: fill .2s ease;
+}
+
+/* 金色になるのは「カーソルを乗せたとき」「1回目のタップ」「キーボードで選んだとき」「その県の点に乗せたとき」 */
+.pref-link.is-active .pref-shape {
+    fill: var(--gold);
+}
+
+@media (hover: hover) {
+    .pref-link:hover .pref-shape {
+        fill: var(--gold);
+    }
+}
+
+/* 県と県の境目（白い線）。カーソルやタップは下の県に届く */
+.pref-borders {
+    fill: none;
+    stroke: rgba(255, 255, 255, .9);
+    stroke-width: 1.3px;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    pointer-events: none;
+}
+
+/* 県の名前（地図の上に白い字で） */
+.pref-name {
+    position: absolute;
+    z-index: 1;
+    translate: -50% -50%;
+    padding-left: .12em;
+    color: #fff;
+    font-family: var(--mincho);
+    font-weight: 700;
+    font-size: clamp(.68rem, 1.5vw, .95rem);
+    letter-spacing: .12em;
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0, 50, 20, .7);
+    pointer-events: none;
+}
+
+/* 九州エリアの下の「沖縄・奄美」の地図の見出し */
+.area-sub-heading {
+    margin: 44px 0 14px;
+    font-family: var(--mincho);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: .12em;
+}
+
+.area-sub-map {
+    width: min(100%, 640px, calc((100vh - 150px) * var(--map-ratio, 9)));
+    width: min(100%, 640px, calc((100svh - 150px) * var(--map-ratio, 9)));
+}
+
+.natural-hint {
+    margin-top: 16px;
+    font-size: .95rem;
+    font-weight: 700;
+    text-wrap: balance;
+}
+
+/* 地図の下の県のボタンは、../css/style.css の .area-list（スキー場の白馬のページと同じ白いボタン）をそのまま使う。
+   並べるのは写真のある県だけ */
+
+
+/* ---------------------------------------------------------
+   5. 都道府県のページ（写真を場所ごとに区切って並べる）
+   ・場所の見出しは、スキー場の営業情報の表の県の見出し（../css/style.css の .snow-pref）と同じ形：
+     明朝体の名前と、右へ薄れていく線
+   ・写真の並べ方（パソコンは横5列、スマホは2列）と拡大表示は、スキー場のページと同じ（.gallery と ../js/script.js）
+--------------------------------------------------------- */
+/* 上に並べる「その場所へ飛ぶ」ボタン（白いボタンは .area-list） */
+.place-jump {
+    margin-bottom: 8px;
+}
+
+.place-block {
+    margin-top: 44px;
+    scroll-margin-top: 20px;  /* ボタンや地図の点から飛んできたとき、見出しが画面の上にくっつかないように */
+}
+
+.place-heading {
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    padding-left: .1em;
+    color: var(--navy);
+    font-family: var(--mincho);
+    font-weight: 900;
+    font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+    line-height: 1.4;
+    letter-spacing: .2em;
+}
+
+.place-heading::after {
+    content: "";
+    flex: 1;
+    min-width: 2em;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(23, 50, 77, .45), transparent 90%);
+}
+
+html.lang-en .place-heading {
+    letter-spacing: .06em;
+}
+
+/* 場所の説明文（名前の下に小さく） */
+.place-intro {
+    margin-top: 6px;
+    padding-left: .1em;
+    color: #5b7086;
+    font-size: .95rem;
+    line-height: 1.8;
+}
+
+.place-block .gallery {
+    margin-top: 16px;
+}
+
+/* 上のボタンで場所へ飛ぶときは、するするっと動かす（動きを減らす設定の人には、すぐ飛ぶ） */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   6. 下の部分（コピーライト）
+--------------------------------------------------------- */
+.natural-footer {
+    padding: 40px 72px 32px;  /* 右の固定タブと重ならないように左右をあける */
+    text-align: center;
+}

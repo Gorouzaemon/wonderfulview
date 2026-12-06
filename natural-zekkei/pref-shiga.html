@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは ../js/i18n.js） -->
+    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
+    <title data-en="Shiga | Nature Vistas">滋賀県｜自然の絶景集</title>
+    <meta name="description" content="滋賀県で撮った絶景写真を、場所ごとにまとめたページです。">
+    <!-- Google 検索や SNS で共有されたとき向けの情報 -->
+    <link rel="canonical" href="https://cho-zekkei-ski.com/natural-zekkei/pref-shiga.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="自然の絶景集">
+    <meta property="og:title" content="滋賀県｜自然の絶景集">
+    <meta property="og:description" content="滋賀県で撮った絶景写真を、場所ごとにまとめたページです。">
+    <meta property="og:url" content="https://cho-zekkei-ski.com/natural-zekkei/pref-shiga.html">
+    <meta property="og:image" content="https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/01.webp">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏞</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+    <!-- 共通の見た目（スキー場絶景集と同じ）＋ 自然の絶景集だけの見た目。?v= はファイルを直したら増やす -->
+    <link rel="stylesheet" href="../css/style.css?v=18">
+    <link rel="stylesheet" href="css/natural.css?v=4">
+</head>
+<body class="page-resort page-place page-pref">
+    <!-- このページは tools/build_pages.py が作る。直すときは build_pages.py を直して、もう一度実行する -->
+
+    <header class="resort-header">
+        <!-- 見出しの後ろにうすく敷く写真（湖の向こうの山に沈む夕日） -->
+        <img class="resort-header-bg" src="images/azuchi/01.webp" alt="">
+        <a class="back-link" href="kansai.html" data-en="← Back to the Kansai area">← 関西エリアにもどる</a>
+        <h1 class="resort-title"><span data-en="Shiga">滋賀県</span><span data-en="Vistas!">絶景集！</span></h1>
+    </header>
+
+    <main class="resort-main">
+        <!-- 写真の一覧：場所ごとに見出しと線で区切る。小さい写真（thumb）をクリックすると大きい写真を表示する
+             （拡大表示では、この県の写真を上から順に全部めくれる） -->
+        <section class="gallery-section">
+            <h2 class="gallery-heading" data-en="Gallery">絶景ギャラリー<span class="photo-count" id="js-photo-count"></span></h2>
+            <ul class="area-list place-jump">
+                <li><a href="#azuchi" data-en="Azuchi &amp; Omihachiman">安土・近江八幡</a></li>
+                <li><a href="#hieizan" data-en="Mt. Hiei">比叡山</a></li>
+            </ul>
+            <div class="place-blocks" id="js-gallery">
+                <section class="place-block" id="azuchi">
+                    <h3 class="place-heading" data-en="Azuchi &amp; Omihachiman">安土・近江八幡</h3>
+                    <p class="place-intro" data-en="The area around Azuchi and Omihachiman on the east shore of Lake Biwa, where the sun sets behind the mountains across the lake.">琵琶湖の東の岸にある、安土と近江八幡のあたりです。湖の向こうの山に、夕日が沈んでいきます。</p>
+                    <ul class="gallery">
+                        <li><a class="gallery-link" href="images/azuchi/01.webp"><img src="images/azuchi/thumb/01.webp" alt="湖の向こうの山に沈む夕日" data-en-alt="The sun setting behind the mountains across the lake" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/azuchi/02.webp"><img src="images/azuchi/thumb/02.webp" alt="湖岸から見た、雲間の夕日" data-en-alt="The setting sun between the clouds, seen from the lakeshore" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/azuchi/03.webp"><img src="images/azuchi/thumb/03.webp" alt="木のシルエットと、オレンジ色に染まる湖" data-en-alt="Silhouetted trees and the lake glowing orange at sunset" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/azuchi/04.webp"><img src="images/azuchi/thumb/04.webp" alt="雲の広がる夕空と、光る湖面" data-en-alt="Clouds spreading across the evening sky above the shining lake" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/azuchi/05.webp"><img src="images/azuchi/thumb/05.webp" alt="夕焼け雲が映る湖と、水鳥" data-en-alt="Sunset clouds reflected in the lake, with water birds" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/azuchi/06.webp"><img src="images/azuchi/thumb/06.webp" alt="黄色い花の向こうに広がる、おだやかな湖" data-en-alt="A calm lake beyond yellow flowers" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/azuchi/07.webp"><img src="images/azuchi/thumb/07.webp" alt="青空の下に咲く、一面のコスモス" data-en-alt="A field of cosmos flowers under the blue sky" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/azuchi/08.webp"><img src="images/azuchi/thumb/08.webp" alt="白いコスモスと、ピンクのコスモス畑" data-en-alt="A white cosmos in a field of pink cosmos" loading="lazy"></a></li>
+                    </ul>
+                </section>
+
+                <section class="place-block" id="hieizan">
+                    <h3 class="place-heading" data-en="Mt. Hiei">比叡山</h3>
+                    <p class="place-intro" data-en="A mountain on the border of Shiga and Kyoto. From the top, you can see far across the mountains.">滋賀県と京都府の境にそびえる山です。山の上からは、遠くの山なみまで見わたせます。</p>
+                    <ul class="gallery">
+                        <li><a class="gallery-link" href="images/hieizan/01.webp"><img src="images/hieizan/thumb/01.webp" alt="山の上の草原と、遠くまで重なる山なみ" data-en-alt="A meadow on the mountain, with layers of mountains stretching far away" loading="lazy"></a></li>
+                        <li><a class="gallery-link" href="images/hieizan/02.webp"><img src="images/hieizan/thumb/02.webp" alt="ロープウェイの鉄塔と、夕日に照らされた杉の木" data-en-alt="A ropeway tower and cedar trees lit by the evening sun" loading="lazy"></a></li>
+                    </ul>
+                </section>
+            </div>
+        </section>
+
+        <p class="back-bottom">
+            <a class="back-link" href="kansai.html" data-en="← Back to the Kansai area">← 関西エリアにもどる</a>
+            <a class="back-link" href="index.html" data-en="Back to the map">日本地図にもどる</a>
+        </p>
+    </main>
+
+    <!-- 右はしのタブ：スキー場絶景集へ（同じタブで移動） -->
+    <a class="side-tab" href="../index.html" data-en="Ski resort vistas">スキー場の絶景はこちら<span class="side-tab-arrow">→</span></a>
+
+    <footer class="natural-footer">
+        <small class="copyright" data-en="© 2026 Ski Resort Vistas">&copy; 2026 スキー場絶景集</small>
+    </footer>
+
+    <!-- 「準備中」などのお知らせ -->
+    <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
+
+    <!-- 写真の拡大表示（ライトボックス）。ふだんは隠れていて、写真をクリックすると出てくる -->
+    <div class="lightbox" id="js-lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示" data-en-aria-label="Photo viewer">
+        <button class="lightbox-btn lightbox-close" type="button" aria-label="閉じる" data-en-aria-label="Close">&times;</button>
+        <button class="lightbox-btn lightbox-prev" type="button" aria-label="前の写真" data-en-aria-label="Previous photo">&#8249;</button>
+        <figure class="lightbox-figure">
+            <img class="lightbox-image" alt="">
+            <figcaption class="lightbox-count"></figcaption>
+        </figure>
+        <button class="lightbox-btn lightbox-next" type="button" aria-label="次の写真" data-en-aria-label="Next photo">&#8250;</button>
+    </div>
+
+    <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
+    <script src="../js/i18n.js?v=18"></script>
+    <!-- 写真の一覧と拡大表示は、スキー場のページと同じしくみ（../js/script.js） -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="../js/script.js?v=18"></script>
+
+    <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる -->
+    <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"
+            async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
