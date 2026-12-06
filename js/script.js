@@ -9,6 +9,8 @@
    7. 本日のスキー場営業情報（トップページの日本地図の下の表）
    8. 今シーズンの積雪グラフ（営業情報の表の下）
    9. お問い合わせ（トップページのいちばん下）
+   ※ 日本語と英語の切りかえ（右上の JP / EN）は js/i18n.js。
+     ここで作る文字は L('日本語', 'English') のように両方書く（下の「0.」）
 ========================================================= */
 
 if (window.jQuery) {
@@ -23,11 +25,127 @@ if (window.jQuery) {
         setupSnowTable();
         setupSnowChart();
         setupContactForm();
+        // JP / EN を切りかえたら、営業情報の表と積雪グラフを、選んだ言語で作り直す
+        onLanguageChange(function () {
+            setupSnowTable();
+            setupSnowChart();
+        });
     });
 } else {
     // jQuery が読み込めなかったとき（ネットにつながっていないときなど）は、
     // CSS で隠している地図や写真をそのまま表示する
     document.documentElement.className += ' no-jquery';
+}
+
+
+/* ---------------------------------------------------------
+   0. 日本語 ⇄ 英語（右上の JP / EN ボタン。しくみは js/i18n.js）
+   ・HTML に書いてある文字は、i18n.js が HTML の data-en="英語" と入れかえる
+   ・ここ（script.js）で作る文字は L('日本語', 'English') と両方書いておくと、選ばれている方が使われる
+   ・切りかえたときに作り直したいものは onLanguageChange(作り直す関数) で登録する
+   ・data/snow.js（毎日自動で書き換わる）のスキー場名・県・天気は日本語なので、英語をここに用意しておく。
+     スキー場を増やしたら RESORT_NAMES_EN にも英語の名前を足す（足さないと英語表示でも日本語のまま出る）
+--------------------------------------------------------- */
+function isEnglish() {
+    return Boolean(window.I18N && I18N.lang() === 'en');
+}
+
+function L(ja, en) {
+    return isEnglish() ? en : ja;
+}
+
+function onLanguageChange(fn) {
+    if (window.I18N) {
+        I18N.onChange(fn);
+    }
+}
+
+// スキー場の英語名（左は data/snow.js の id）
+var RESORT_NAMES_EN = {
+    zao: 'Zao Onsen',
+    madarao: 'Madarao Kogen',
+    shiga: 'Shiga Kogen',
+    happo: 'Hakuba Happo-One',
+    iwatake: 'Hakuba Iwatake',
+    goryu: 'Hakuba47 & Goryu',
+    tsugaike: 'Tsugaike Kogen',
+    cortina: 'Hakuba Cortina',
+    biwako: 'Biwako Valley',
+    okuibuki: 'Okuibuki'
+};
+
+var PREFS_EN = {
+    '山形県': 'Yamagata Prefecture',
+    '長野県': 'Nagano Prefecture',
+    '滋賀県': 'Shiga Prefecture'
+};
+
+// 天気の言葉（tools/update_snow.py の WEATHER_CODES と同じ言葉）
+var WEATHER_EN = {
+    '快晴': 'Clear',
+    '晴れ': 'Sunny',
+    '晴れ時々くもり': 'Partly cloudy',
+    'くもり': 'Cloudy',
+    '霧': 'Fog',
+    '霧雨': 'Drizzle',
+    '着氷性の霧雨': 'Freezing drizzle',
+    '小雨': 'Light rain',
+    '雨': 'Rain',
+    '強い雨': 'Heavy rain',
+    '着氷性の雨': 'Freezing rain',
+    '小雪': 'Light snow',
+    '雪': 'Snow',
+    '大雪': 'Heavy snow',
+    '霧雪': 'Snow grains',
+    'にわか雨': 'Showers',
+    '激しいにわか雨': 'Heavy showers',
+    'にわか雪': 'Snow showers',
+    '強いにわか雪': 'Heavy snow showers',
+    '雷雨': 'Thunderstorm',
+    '雷雨・ひょう': 'Thunderstorm, hail',
+    '激しい雷雨': 'Severe thunderstorm'
+};
+
+// 上にない言葉が来たときは、アイコンの名前から英語にする
+var WEATHER_ICON_EN = {
+    'sun': 'Sunny',
+    'cloud-sun': 'Partly cloudy',
+    'cloud': 'Cloudy',
+    'rain': 'Rain',
+    'drizzle': 'Drizzle',
+    'fog': 'Fog',
+    'thunder': 'Thunderstorm',
+    'snow': 'Snow'
+};
+
+var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function resortName(resort) {
+    return (isEnglish() && RESORT_NAMES_EN[resort.id]) || resort.name;
+}
+
+function prefName(pref) {
+    return (isEnglish() && PREFS_EN[pref]) || pref;
+}
+
+function weatherLabel(weather) {
+    if (!isEnglish()) return weather.label;
+    return WEATHER_EN[weather.label] || WEATHER_ICON_EN[weather.icon] || weather.label;
+}
+
+// 英語表示の日時：「2026-12-05T22:09:39+09:00」→「Dec 5, 22:09」（日本時間のまま）
+function timeLabelEn(iso) {
+    var time = new Date(iso).getTime();
+    if (isNaN(time)) return '';
+    var japan = new Date(time + 9 * 60 * 60 * 1000);
+    var minutes = japan.getUTCMinutes();
+    return MONTHS_EN[japan.getUTCMonth()] + ' ' + japan.getUTCDate() + ', ' +
+        japan.getUTCHours() + ':' + (minutes < 10 ? '0' : '') + minutes;
+}
+
+// 「0〜25cm」の「〜」は、英語表示では「–」（0–25cm）
+function rangeMark() {
+    return L('〜', '–');
 }
 
 
@@ -175,7 +293,8 @@ function setupSideTab() {
     $('#js-side-tab').on('click', function (e) {
         if ($(this).attr('href') === '#') {
             e.preventDefault();
-            $toast.html('スキー場以外の絶景集は準備中です。<br>お楽しみに！')
+            $toast.html(L('スキー場以外の絶景集は準備中です。<br>お楽しみに！',
+                'Vistas beyond ski resorts are coming soon.<br>Stay tuned!'))
                 .stop(true, true)
                 .fadeIn(200)
                 .delay(2200)
@@ -201,8 +320,12 @@ function setupGallery() {
     var current = 0;      // いま表示している写真の番号（0から数える）
     var $lastFocus = $(); // 閉じたときにフォーカスを戻す場所
 
-    // 見出しに写真の枚数を表示（写真を増やすと自動で変わる）
-    $('#js-photo-count').text('全' + $links.length + '枚');
+    // 見出しに写真の枚数を表示（写真を増やすと自動で変わる。英語表示では「9 photos」）
+    function showPhotoCount() {
+        $('#js-photo-count').text(L('全' + $links.length + '枚', $links.length + ' photos'));
+    }
+    showPhotoCount();
+    onLanguageChange(showPhotoCount);
 
     // 大きい写真の読み込みが終わったら、ふわっと表示
     $image.on('load', function () {
@@ -215,15 +338,14 @@ function setupGallery() {
         var src = $link.attr('href');
 
         $count.text((current + 1) + ' / ' + $links.length);
+        // 写真の説明は毎回入れなおす（JP / EN を切りかえたあと、同じ写真を開いたときのため）
+        $image.attr('alt', $link.find('img').attr('alt'));
 
         if ($image.attr('src') === src) {
             $image.stop(true).css('opacity', 1);
             return;
         }
-        $image.stop(true).css('opacity', 0).attr({
-            src: src,
-            alt: $link.find('img').attr('alt')
-        });
+        $image.stop(true).css('opacity', 0).attr('src', src);
 
         // 前後の写真を先に読み込んでおく（切りかえが速くなる）
         $.each([current - 1, current + 1], function (i, n) {
@@ -322,6 +444,19 @@ var GOATCOUNTER_TOTAL_URL = 'https://gorouzaemon.goatcounter.com/counter/TOTAL.j
 function setupVisitCounter() {
     var $counter = $('#js-visit-counter');
     if (!$counter.length) return;
+    // いま出している内容（JP / EN を切りかえたら、同じ内容を選んだ言語で出し直す）
+    // 'loading'（読み込み中）、'failed'（読み込めなかった）、または訪問数（「1,234」のような3桁区切りの文字列）
+    var state = null;
+
+    function show() {
+        if (state === 'loading') {
+            $counter.text(L('訪問数を読み込み中…', 'Loading the visit count…'));
+        } else if (state === 'failed') {
+            $counter.text(L('訪問数を読み込めませんでした', 'Couldn\'t load the visit count'));
+        } else if (state !== null) {
+            $counter.text(L('これまでの訪問数：', 'Total visits: ') + state);
+        }
+    }
 
     $('#js-profile-photo').on('click', function () {
         // 出ているときはしまう
@@ -330,17 +465,22 @@ function setupVisitCounter() {
             return;
         }
 
-        $counter.text('訪問数を読み込み中…').stop(true, true).slideDown(200);
+        state = 'loading';
+        show();
+        $counter.stop(true, true).slideDown(200);
 
         $.getJSON(GOATCOUNTER_TOTAL_URL)
             .done(function (data) {
-                // data.count は「1,234」のような3桁区切りの文字列
-                $counter.text('これまでの訪問数：' + data.count);
+                state = String(data.count);
+                show();
             })
             .fail(function () {
-                $counter.text('訪問数を読み込めませんでした');
+                state = 'failed';
+                show();
             });
     });
+
+    onLanguageChange(show);
 }
 
 
@@ -354,11 +494,11 @@ function setupVisitCounter() {
      間違った情報を出さないように「公式サイトを確認」にする
 --------------------------------------------------------- */
 var SNOW_STATUS = {
-    full: { label: '全面可', className: 'is-full' },
-    mostly: { label: '大部分可', className: 'is-mostly' },
-    partial: { label: '一部可', className: 'is-partial' },
-    closed: { label: 'クローズ', className: 'is-closed' },
-    unknown: { label: '公式サイトを確認', className: 'is-unknown' }
+    full: { label: '全面可', en: 'Fully open', className: 'is-full' },
+    mostly: { label: '大部分可', en: 'Mostly open', className: 'is-mostly' },
+    partial: { label: '一部可', en: 'Partly open', className: 'is-partial' },
+    closed: { label: 'クローズ', en: 'Closed', className: 'is-closed' },
+    unknown: { label: '公式サイトを確認', en: 'See official site', className: 'is-unknown' }
 };
 var SNOW_MAX_AGE_DAYS = 3;  // これより古いデータは表示しない
 
@@ -369,6 +509,10 @@ function setupSnowTable() {
 
     var ageDays = (Date.now() - new Date(data.updatedAt).getTime()) / (24 * 60 * 60 * 1000);
     var isOld = !(ageDays <= SNOW_MAX_AGE_DAYS);
+
+    // 作り直すとき（JP / EN の切りかえ）のために、前に作った行を消しておく
+    $rows.siblings('tbody').remove();
+    $rows.empty();
 
     // 同じ県のスキー場をまとめる（県の順番は、表に初めて出てくる順）。
     // 県ごとに <tbody> を分けて、いちばん上の行に県の名前を明朝体で出す（見た目は CSS の .snow-pref）
@@ -393,7 +537,7 @@ function setupSnowTable() {
         }
         if (group.pref) {
             $('<tr class="snow-pref-row">').append(
-                $('<th scope="rowgroup">').attr('colspan', columns).append($('<span class="snow-pref">').text(group.pref))
+                $('<th scope="rowgroup">').attr('colspan', columns).append($('<span class="snow-pref">').text(prefName(group.pref)))
             ).appendTo($body);
         }
         $.each(group.resorts, function (i, resort) {
@@ -403,18 +547,24 @@ function setupSnowTable() {
 
     $('#js-snow-table').prop('hidden', false);
     // それぞれの文は、幅が足りないときに文の切れ目で折り返す（CSS の .snow-note span）
+    // 英語表示の日時は、データの updatedAt（日本時間）から「Dec 5, 22:09」の形で作る
+    var updatedEn = timeLabelEn(data.updatedAt) + ' (Japan time)';
     $('#js-snow-note').empty().append(
         $('<span>').text(isOld
-            ? '最終更新は ' + data.updatedLabel + ' です。自動更新が止まっているようなので、最新の情報は公式サイトでご確認ください。'
-            : data.updatedLabel + ' 時点の情報です。正確な情報は各スキー場の公式サイトでご確認ください。'),
-        $('<span>').text('コースの欄は「滑走できるコース数/全コース数」です。'),
+            ? L('最終更新は ' + data.updatedLabel + ' です。自動更新が止まっているようなので、最新の情報は公式サイトでご確認ください。',
+                'Last updated ' + updatedEn + '. Automatic updates seem to have stopped, so please check the official websites for the latest information.')
+            : L(data.updatedLabel + ' 時点の情報です。正確な情報は各スキー場の公式サイトでご確認ください。',
+                'As of ' + updatedEn + '. For accurate information, please check each resort\'s official website.')),
+        $('<span>').text(L('コースの欄は「滑走できるコース数/全コース数」です。', '"Runs" shows open runs / total runs.')),
         // 天気の出典（Open-Meteo のデータは CC BY 4.0。出典とライセンスへのリンクを載せる決まり）
         $('<span class="snow-credit">').append(
-            '天気データ：',
+            L('天気データ：', 'Weather data: '),
             $('<a href="https://open-meteo.com/" target="_blank" rel="noopener">').text('Open-Meteo.com'),
-            '（',
-            $('<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">').text('CC BY 4.0'),
-            '）'
+            L('（', ' ('),
+            $('<a target="_blank" rel="noopener">')
+                .attr('href', L('https://creativecommons.org/licenses/by/4.0/deed.ja', 'https://creativecommons.org/licenses/by/4.0/deed.en'))
+                .text('CC BY 4.0'),
+            L('）', ')')
         )
     );
 }
@@ -427,16 +577,17 @@ function snowRow(resort, isOld) {
     var $status = status === SNOW_STATUS.unknown
         ? $('<a target="_blank" rel="noopener">').attr('href', resort.official)
         : $('<span>');
-    $status.addClass('snow-status ' + status.className).text(status.label);
+    $status.addClass('snow-status ' + status.className).text(L(status.label, status.en));
 
     // スキー場名は地図の点と同じく別のタブで開く（rel="opener" で「日本地図にもどる」が使える）
-    var $name = $('<a class="snow-name" target="_blank" rel="opener">').attr('href', resort.page).text(resort.name);
-    var $official = $('<a class="snow-official" target="_blank" rel="noopener">').attr('href', resort.official).text('公式');
+    var $name = $('<a class="snow-name" target="_blank" rel="opener">').attr('href', resort.page).text(resortName(resort));
+    var $official = $('<a class="snow-official" target="_blank" rel="noopener">').attr('href', resort.official).text(L('公式', 'Official'));
 
     // 公式サイトが一時的に読めず、前回の情報を出しているときは、いつの情報かを小さく書く
     var $statusCell = $('<td>').append($status);
     if (!isOld && resort.readLabel && status !== SNOW_STATUS.unknown) {
-        $statusCell.append($('<span class="snow-old">').text(resort.readLabel + 'の情報'));
+        $statusCell.append($('<span class="snow-old">').text(
+            L(resort.readLabel + 'の情報', 'As of ' + (timeLabelEn(resort.readAt) || resort.readLabel))));
     }
 
     // 積雪の右の列に、今日の天気と最高・最低気温（保存してある数日分の予報から今日の分を出す）
@@ -445,7 +596,7 @@ function snowRow(resort, isOld) {
     var weather = todaysWeather(resort.weather);
     if (!isOld && weather) {
         $weatherCell.append(
-            $('<span class="snow-weather">').append(weatherIcon(weather.icon), document.createTextNode(weather.label)),
+            $('<span class="snow-weather">').append(weatherIcon(weather.icon), document.createTextNode(weatherLabel(weather))),
             $('<span class="snow-temp">').append(
                 $('<span class="snow-temp-max">').append(weather.max, $('<span class="snow-temp-unit">').text('℃')),
                 $('<span class="snow-temp-slash">').text('/'),
@@ -458,7 +609,7 @@ function snowRow(resort, isOld) {
 
     return $('<tr>').append(
         $('<th scope="row">').append($name, $official),
-        $('<td class="snow-depth">').append(breakable((!isOld && resort.snow) || '—', '〜')),
+        $('<td class="snow-depth">').append(breakable(String((!isOld && resort.snow) || '—').replace(/〜/g, rangeMark()), rangeMark())),
         $weatherCell,
         $statusCell,
         $('<td class="snow-courses">').append(breakable((!isOld && resort.courses) || '—', '/'))
@@ -597,13 +748,14 @@ function setupSnowChart() {
     var scale = chartScale(maxCm);
 
     // スキー場ごとのカード：上にスキー場名と積雪の数字、下にグラフ
+    // （JP / EN の切りかえで作り直すときも、ここで前のカードを消してから作る）
     var $grid = $('#js-chart-grid').empty();
     $.each(charts, function (i, chart) {
         chart.$value = $('<span class="chart-value">');
         chart.$date = $('<span class="chart-date">');
         var $card = $('<figure class="chart-card">').append(
             $('<figcaption class="chart-head">').append(
-                $('<span class="chart-name">').text(chart.resort.name),
+                $('<span class="chart-name">').text(resortName(chart.resort)),
                 $('<span class="chart-reading">').append(chart.$value, chart.$date)
             )
         ).appendTo($grid);
@@ -612,13 +764,14 @@ function setupSnowChart() {
             chart.$value.text('—');
             // 細い画面では「まだ積雪の発表が／ありません」の切れ目で折り返す（CSS の .chart-empty span）
             $card.append($('<p class="chart-empty">').append(
-                $('<span>').text('まだ積雪の発表が'),
-                $('<span>').text('ありません')
+                $('<span>').text(L('まだ積雪の発表が', 'No snow depth')),
+                $('<span>').text(L('ありません', 'reported yet'))
             ));
             return;
         }
         chart.$plot = $('<div class="chart-plot" tabindex="0">')
-            .attr('aria-label', chart.resort.name + 'の積雪グラフ（← → キーで日付を動かせます）')
+            .attr('aria-label', L(chart.resort.name + 'の積雪グラフ（← → キーで日付を動かせます）',
+                resortName(chart.resort) + ' snow depth chart (use the ← → keys to change the date)'))
             .appendTo($card);
         chart.current = chart.points.length - 1;  // 右上に出している記録の番号（ふだんは最新の日）
         setupChartPointer(chart);
@@ -635,10 +788,11 @@ function setupSnowChart() {
     $section.prop('hidden', false);  // 先に表示してから、幅を測って描く
     drawAll();
 
-    // 画面の幅が変わったら描き直す（スマホを横向きにしたときなど）
+    // 画面の幅が変わったら描き直す（スマホを横向きにしたときなど）。
+    // 「.snowChart」の名前を付けておき、作り直すときは前の分を外してから付け直す（二重にならないように）
     var lastWidth = $grid.width();
     var timer = null;
-    $(window).on('resize', function () {
+    $(window).off('resize.snowChart').on('resize.snowChart', function () {
         clearTimeout(timer);
         timer = setTimeout(function () {
             if ($grid.width() !== lastWidth) {
@@ -649,7 +803,7 @@ function setupSnowChart() {
     });
 
     // スマホ：グラフ以外の場所を触ったら、右上の数字を最新の日に戻す
-    $(document).on('pointerdown', function (e) {
+    $(document).off('pointerdown.snowChart').on('pointerdown.snowChart', function (e) {
         if (e.originalEvent.pointerType === 'mouse') return;
         $.each(charts, function (i, chart) {
             if (chart.$plot && !$(e.target).closest(chart.$plot).length) {
@@ -661,10 +815,13 @@ function setupSnowChart() {
     buildChartTable(charts, days);
 
     $('#js-chart-note').empty().append(
-        $('<span>').text('各スキー場の公式サイトが発表した積雪を、1日1回記録しています（' +
-            shortDate(range.first) + '〜' + shortDate(range.last) + '）。'),
-        $('<span>').text('グラフにカーソルを乗せる（スマホは指でなぞる）と、その日の積雪が出ます。'),
-        $('<span>').text('縦の目盛りはどのグラフも同じです。')
+        $('<span>').text(L('各スキー場の公式サイトが発表した積雪を、1日1回記録しています（' +
+            shortDate(range.first) + '〜' + shortDate(range.last) + '）。',
+            'Snow depths published on each resort\'s official website, recorded once a day (' +
+            shortDate(range.first) + '–' + shortDate(range.last) + ').')),
+        $('<span>').text(L('グラフにカーソルを乗せる（スマホは指でなぞる）と、その日の積雪が出ます。',
+            'Hover over a chart (or trace it with your finger on a phone) to see that day\'s snow depth.')),
+        $('<span>').text(L('縦の目盛りはどのグラフも同じです。', 'All charts use the same vertical scale.'))
     );
 }
 
@@ -802,9 +959,9 @@ function showChartPoint(chart, index, withCross) {
 
 // グラフと同じ数字の表（「毎日の積雪を表で見る」を開くと出る）。新しい日が上
 function buildChartTable(charts, days) {
-    var $head = $('<tr>').append($('<th scope="col">').text('日付'));
+    var $head = $('<tr>').append($('<th scope="col">').text(L('日付', 'Date')));
     $.each(charts, function (i, chart) {
-        $head.append($('<th scope="col">').text(chart.resort.name));
+        $head.append($('<th scope="col">').text(resortName(chart.resort)));
     });
     var $body = $('<tbody>');
     for (var d = days.length - 1; d >= 0; d--) {
@@ -817,7 +974,7 @@ function buildChartTable(charts, days) {
         $body.append($row);
     }
     $('#js-chart-table').empty().append(
-        $('<caption>').text('毎日の積雪（cm）。新しい日が上です'),
+        $('<caption>').text(L('毎日の積雪（cm）。新しい日が上です', 'Daily snow depth (cm), newest first')),
         $('<thead>').append($head),
         $body
     );
@@ -874,7 +1031,7 @@ function monthStarts(first, last) {
         }
         var date = year + '-' + (month < 10 ? '0' : '') + month + '-01';
         if (date > last) return list;
-        list.push({ date: date, label: month + '月' });
+        list.push({ date: date, label: L(month + '月', MONTHS_EN[month - 1]) });
     }
 }
 
@@ -888,9 +1045,9 @@ function shortDate(date) {
     return Number(date.slice(5, 7)) + '/' + Number(date.slice(8, 10));
 }
 
-// 18, 65 →「18〜65」、70, 70 →「70」
+// 18, 65 →「18〜65」（英語表示は「18–65」）、70, 70 →「70」
 function rangeText(low, high) {
-    return low === high ? String(high) : low + '〜' + high;
+    return low === high ? String(high) : low + rangeMark() + high;
 }
 
 
@@ -902,11 +1059,11 @@ function rangeText(low, high) {
    ・送ってもページは移らず、送信ボタンの下に「送信しました」などを出す
    ・JavaScript が動かない古いブラウザでは、ふつうのフォームとして Web3Forms のページに移って送られる
 --------------------------------------------------------- */
-var CONTACT_MESSAGES = {
-    sending: '送信しています…',
-    done: '送信しました。お問い合わせありがとうございます。',
-    failed: '送信できませんでした。時間をおいて、もう一度お試しください。',
-    notReady: 'お問い合わせは準備中です。'
+var CONTACT_MESSAGES = {  // [日本語, 英語]
+    sending: ['送信しています…', 'Sending…'],
+    done: ['送信しました。お問い合わせありがとうございます。', 'Sent! Thank you for your message.'],
+    failed: ['送信できませんでした。時間をおいて、もう一度お試しください。', 'Your message couldn\'t be sent. Please wait a moment and try again.'],
+    notReady: ['お問い合わせは準備中です。', 'The contact form isn\'t ready yet.']
 };
 
 // Web3Forms のアクセスキーの形（8-4-4-4-12 文字の英数字）
@@ -918,9 +1075,16 @@ function setupContactForm() {
     var $status = $('#js-contact-status');
     var $submit = $form.find('.contact-submit');
 
-    function showStatus(text, isError) {
-        $status.text(text).toggleClass('is-error', Boolean(isError));
+    // 送信ボタンの下に出す文。JP / EN を切りかえたら、同じ文を選んだ言語で出し直す
+    var shown = null;
+    function showStatus(key, isError) {
+        var message = CONTACT_MESSAGES[key];
+        shown = { key: key, isError: Boolean(isError) };
+        $status.text(L(message[0], message[1])).toggleClass('is-error', Boolean(isError));
     }
+    onLanguageChange(function () {
+        if (shown) showStatus(shown.key, shown.isError);
+    });
 
     // 空欄やメールアドレスの形のまちがいは、ブラウザが送る前に教えてくれる（HTML の required と type="email"）
     $form.on('submit', function (event) {
@@ -937,18 +1101,18 @@ function setupContactForm() {
         // ロボットよけの欄にチェックが入っていたら、送ったふりだけして何もしない
         if (data.botcheck) {
             $form[0].reset();
-            showStatus(CONTACT_MESSAGES.done);
+            showStatus('done');
             return;
         }
 
         // アクセスキーがまだ入っていなければ送らない
         if (!CONTACT_KEY_PATTERN.test(data.access_key || '')) {
-            showStatus(CONTACT_MESSAGES.notReady, true);
+            showStatus('notReady', true);
             return;
         }
 
         $submit.prop('disabled', true);
-        showStatus(CONTACT_MESSAGES.sending);
+        showStatus('sending');
 
         fetch($form.attr('action'), {
             method: 'POST',
@@ -961,10 +1125,10 @@ function setupContactForm() {
             .then(function (result) {
                 if (!result.success) throw new Error(result.message);
                 $form[0].reset();
-                showStatus(CONTACT_MESSAGES.done);
+                showStatus('done');
             })
             .catch(function () {
-                showStatus(CONTACT_MESSAGES.failed, true);
+                showStatus('failed', true);
             })
             .then(function () {
                 $submit.prop('disabled', false);  // 送り終わったら、また押せるようにする

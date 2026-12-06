@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /* =========================================================
    スキー場絶景集  style.css
-   1. 共通（色・文字・リセット）
+   1. 共通（色・文字・リセット・押すと開くボタン・JP / EN ボタン）
    2. トップページ
       2-1. 1画面目（タイトル）
       2-2. 日本地図（青い海・波の絵・スポット）
@@ -139,6 +139,125 @@ details[open] > .toggle-button .toggle-close {
 
 details[open] > .toggle-button .toggle-arrow {
     transform: rotate(180deg);
+}
+
+/* 日本語 / 英語の切りかえボタン（どのページも右上。ボタンは js/i18n.js が作る）。
+   選んでいる方（aria-pressed="true"）を紺色にする */
+.lang-switch {
+    position: absolute;
+    z-index: 30;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 4px 12px rgba(23, 50, 77, .15);
+}
+
+.lang-switch button {
+    min-width: 46px;
+    padding: 7px 12px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.lang-switch button:hover {
+    background: rgba(23, 50, 77, .1);
+}
+
+.lang-switch button[aria-pressed="true"] {
+    background: var(--navy);
+    color: #fff;
+    cursor: default;
+}
+
+.lang-switch button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* スマホ：JP / EN ボタンを少し小さくして、左上の「もどる」ボタンとぶつからないようにする */
+@media (max-width: 600px) {
+    .lang-switch {
+        right: 14px;
+    }
+
+    .lang-switch button {
+        min-width: 42px;
+        padding: 7px 10px;
+    }
+}
+
+/* とても細いスマホ（幅 350px 以下）：左上の「もどる」ボタンも少し小さくする */
+@media (max-width: 350px) {
+    .resort-header .back-link {
+        padding: 7px 12px;
+        font-size: .8rem;
+    }
+}
+
+/* 英語を選んでいる人：英語にし終わるまでページを隠す（js/i18n.js が <html> に i18n-ready を付けたら出す）。
+   i18n.js が読み込めなかったときも、1.5秒たったら（日本語のまま）表示する */
+html.lang-en:not(.i18n-ready) body {
+    visibility: hidden;
+    animation: i18n-fallback 0s 1.5s forwards;
+}
+
+@keyframes i18n-fallback {
+    to {
+        visibility: visible;
+    }
+}
+
+/* 英語のとき：タイトルの2つのかたまり（「Ski Resort」と「Vistas!」）の間をあける。
+   日本語は単語の間に空白がいらないので、HTML では <span> をくっつけて書いている */
+html.lang-en .site-title span,
+html.lang-en .resort-title span {
+    margin: 0 .14em;
+}
+
+/* 英語のとき：表やグラフの下の説明も、文と文の間をあける（どちらも文ごとのかたまりで並べている） */
+html.lang-en .snow-note span {
+    margin: 0 .2em;
+}
+
+html.lang-en .chart-empty {
+    column-gap: .3em;
+}
+
+/* 英語のとき：海の名前（Sea of Japan など）と県の見出し（Nagano Prefecture など）は、
+   日本語より字数が多いので、字と字の間を少しつめる */
+html.lang-en .sea-label {
+    letter-spacing: .25em;
+}
+
+/* 「Pacific Ocean」は長いので、右下の波の絵に重ならないように、少し左上にずらす */
+html.lang-en .label-pacific {
+    top: 71.5%;
+    left: 78%;
+}
+
+html.lang-en .snow-pref {
+    letter-spacing: .1em;
+}
+
+/* 英語のとき、スマホのタイトルは「Ski Resort」「Vistas!」の2行に収まる大きさにする
+   （日本語と同じ 17vw だと「Ski」「Resort」が別の行に分かれてしまう） */
+@media (max-width: 600px) {
+    html.lang-en .site-title {
+        font-size: 13vw;
+    }
 }
 
 
@@ -1272,6 +1391,7 @@ details[open] > .toggle-button .toggle-arrow {
 .photo-count {
     color: #5b7086;
     font-size: .9rem;
+    white-space: nowrap;  /* 英語の「12 photos」が2行に分かれないように */
 }
 
 /* 写真一覧（パソコンでは横5列） */
@@ -1347,6 +1467,17 @@ details[open] > .toggle-button .toggle-arrow {
 
 .label-otari  { top: 22%; left: 70%; }
 .label-hakuba { top: 86%; left: 32%; }
+
+/* 英語のとき：「Hakuba」は「白馬村」より横に長く、スマホでは地図の左のふちから出てしまうので、
+   字の間を少しつめて、少し右上にずらす */
+html.lang-en .area-label {
+    letter-spacing: .2em;
+}
+
+html.lang-en .label-hakuba {
+    top: 85%;
+    left: 37%;
+}
 
 .area-hint {
     margin-top: 20px;

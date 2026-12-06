@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>スキー場絶景集！｜日本地図から選べるスキー場の絶景写真集</title>
+    <!-- 英語（EN）を選んでいる人には、はじめから英語で見せるための印（しくみは js/i18n.js） -->
+    <script>try { if (localStorage.getItem('zekkei-lang') === 'en') document.documentElement.className += ' lang-en'; } catch (e) {}</script>
+    <title data-en="Ski Resort Vistas! | Superb ski resort photos you can pick from a map of Japan">スキー場絶景集！｜日本地図から選べるスキー場の絶景写真集</title>
     <meta name="description" content="全国のスキー場で撮った絶景写真を、日本地図から選んで見られる写真集サイト。白馬・志賀高原・斑尾高原・蔵王温泉・琵琶湖バレイ・奥伊吹などのゲレンデや雪山、樹氷の絶景を紹介しています。">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/">
@@ -24,18 +26,18 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="css/style.css?v=17">
+    <link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body class="page-top">
 
     <!-- 1画面目：タイトルだけを画面いっぱいに大きく -->
     <header class="hero">
         <div class="hero-inner">
-            <h1 class="site-title"><span>スキー場</span><span>絶景集！</span></h1>
-            <!-- スキー場を増やしたら数字を書きかえる -->
-            <p class="site-subtitle">（全10スキー場収録）</p>
+            <h1 class="site-title"><span data-en="Ski Resort">スキー場</span><span data-en="Vistas!">絶景集！</span></h1>
+            <!-- スキー場を増やしたら数字を書きかえる（英語表示の data-en の数字も） -->
+            <p class="site-subtitle" data-en="(Featuring 10 ski resorts)">（全10スキー場収録）</p>
         </div>
-        <a class="scroll-cue" id="js-scroll-cue" href="#map">日本地図へ<span class="scroll-cue-line"></span></a>
+        <a class="scroll-cue" id="js-scroll-cue" href="#map" data-en="To the map">日本地図へ<span class="scroll-cue-line"></span></a>
     </header>
 
     <!-- 2画面目：スクロールすると、画面いっぱいの青い海に日本地図が出てくる -->
@@ -57,58 +59,58 @@
             <img class="sea-deco deco-side-2" src="images/sea/wave.svg" alt="">
             <img class="sea-deco deco-side-3" src="images/sea/wave-lines.svg" alt="">
             <img class="sea-deco deco-side-4" src="images/sea/wave-lines.svg" alt="">
-            <span class="sea-label label-japan-sea" aria-hidden="true">日本海</span>
-            <span class="sea-label label-pacific" aria-hidden="true">太平洋</span>
+            <span class="sea-label label-japan-sea" aria-hidden="true" data-en="Sea of Japan">日本海</span>
+            <span class="sea-label label-pacific" aria-hidden="true" data-en="Pacific Ocean">太平洋</span>
 
-            <img class="map-image" src="images/japan-map.png" alt="日本地図">
+            <img class="map-image" src="images/japan-map.png" alt="日本地図" data-en-alt="Map of Japan">
 
             <!-- ▼スキー場のスポット（クリックすると別のタブで開く）
                  rel="opener" があると、開いたページの「日本地図にもどる」でそのタブを閉じて、この地図のタブに戻れる
                  増やすときはこの a タグをコピーして、
                  href（飛び先のページ）・data-lat / data-lon（Googleマップで調べた緯度・経度）・名前 を書きかえる -->
             <a class="spot" href="madarao.html" target="_blank" rel="opener" data-lat="36.848" data-lon="138.320">
-                <span class="spot-name">斑尾高原</span>
+                <span class="spot-name" data-en="Madarao Kogen">斑尾高原</span>
             </a>
             <!-- 白馬エリア（白馬村＆小谷村）は少し大きいボタン。クリックすると、村の地図からスキー場を選ぶページへ -->
             <a class="spot spot-area" href="hakuba.html" target="_blank" rel="opener" data-lat="36.715" data-lon="137.850">
-                <span class="spot-name">白馬村＆小谷村</span>
+                <span class="spot-name" data-en="Hakuba &amp; Otari">白馬村＆小谷村</span>
             </a>
             <a class="spot" href="zao.html" target="_blank" rel="opener" data-lat="38.160" data-lon="140.415">
-                <span class="spot-name">蔵王温泉</span>
+                <span class="spot-name" data-en="Zao Onsen">蔵王温泉</span>
             </a>
             <a class="spot" href="shiga.html" target="_blank" rel="opener" data-lat="36.715" data-lon="138.500">
-                <span class="spot-name">志賀高原</span>
+                <span class="spot-name" data-en="Shiga Kogen">志賀高原</span>
             </a>
             <a class="spot" href="biwako.html" target="_blank" rel="opener" data-lat="35.253" data-lon="135.878">
-                <span class="spot-name">琵琶湖バレイ</span>
+                <span class="spot-name" data-en="Biwako Valley">琵琶湖バレイ</span>
             </a>
             <a class="spot" href="okuibuki.html" target="_blank" rel="opener" data-lat="35.490" data-lon="136.420">
-                <span class="spot-name">奥伊吹</span>
+                <span class="spot-name" data-en="Okuibuki">奥伊吹</span>
             </a>
         </div>
 
-        <p class="map-hint">青い点にカーソルを合わせるとスキー場名が出るよ。クリックすると、そのスキー場の絶景集が別のタブで開くよ！</p>
+        <p class="map-hint" data-en="Hover over a blue dot to see the resort's name. Click it, and that resort's vistas open in a new tab!">青い点にカーソルを合わせるとスキー場名が出るよ。クリックすると、そのスキー場の絶景集が別のタブで開くよ！</p>
     </main>
 
     <!-- 日本地図の下：本日のスキー場営業情報（積雪と滑走可否の表）
          中身は data/snow.js。GitHub 上のプログラム（tools/update_snow.py）が毎日書き換えて、script.js が表にする -->
     <section class="snow-section" id="snow" aria-labelledby="js-snow-heading">
         <div class="snow-card">
-            <h2 class="snow-heading" id="js-snow-heading">本日のスキー場営業情報</h2>
+            <h2 class="snow-heading" id="js-snow-heading" data-en="Today's Ski Resort Conditions">本日のスキー場営業情報</h2>
             <table class="snow-table" id="js-snow-table" aria-labelledby="js-snow-heading" hidden>
                 <thead>
                     <tr>
-                        <th scope="col">スキー場</th>
-                        <th scope="col">積雪</th>
-                        <th scope="col">天気</th>
-                        <th scope="col">滑走可否</th>
-                        <th scope="col">コース</th>
+                        <th scope="col" data-en="Resort">スキー場</th>
+                        <th scope="col" data-en="Snow">積雪</th>
+                        <th scope="col" data-en="Weather">天気</th>
+                        <th scope="col" data-en="Status">滑走可否</th>
+                        <th scope="col" data-en="Runs">コース</th>
                     </tr>
                 </thead>
                 <tbody id="js-snow-rows"></tbody>
             </table>
             <!-- データを読み込めなかったときは、この文章がそのまま出る -->
-            <p class="snow-note" id="js-snow-note">営業情報を読み込めませんでした。各スキー場の公式サイトをご確認ください。</p>
+            <p class="snow-note" id="js-snow-note" data-en="Couldn't load the conditions. Please check each resort's official website.">営業情報を読み込めませんでした。各スキー場の公式サイトをご確認ください。</p>
         </div>
     </section>
 
@@ -117,18 +119,18 @@
          データが読み込めなかったときは、このかたまりごと隠れたまま（hidden） -->
     <section class="snow-section chart-section" id="snow-chart" aria-labelledby="js-chart-heading" hidden>
         <div class="snow-card">
-            <h2 class="snow-heading" id="js-chart-heading">今シーズンの積雪グラフ</h2>
+            <h2 class="snow-heading" id="js-chart-heading" data-en="Snow Depth This Season">今シーズンの積雪グラフ</h2>
             <!-- 線と帯の見方（線＝いちばん多い地点、帯＝いちばん少ない地点まで） -->
             <p class="chart-key">
-                <span class="chart-key-item"><span class="chart-key-line" aria-hidden="true"></span>いちばん積雪が多い地点</span>
-                <span class="chart-key-item"><span class="chart-key-band" aria-hidden="true"></span>いちばん少ない地点までの幅</span>
+                <span class="chart-key-item" data-en="Deepest measuring point"><span class="chart-key-line" aria-hidden="true"></span>いちばん積雪が多い地点</span>
+                <span class="chart-key-item" data-en="Range down to the shallowest point"><span class="chart-key-band" aria-hidden="true"></span>いちばん少ない地点までの幅</span>
             </p>
             <div class="chart-grid" id="js-chart-grid"></div>
             <!-- グラフと同じ数字を表でも見られるようにする（ふだんは閉じている）。
                  ボタンの見た目は、スマホで「スキー場以外の絶景はこちら→」がなるボタンと同じ（CSS の .toggle-button）。
                  表を開いているあいだは「表を閉じる」になり、矢印が上を向く -->
             <details class="chart-table-box">
-                <summary class="toggle-button"><span class="toggle-open">毎日の積雪を表で見る</span><span class="toggle-close">表を閉じる</span><span class="toggle-arrow" aria-hidden="true">↓</span></summary>
+                <summary class="toggle-button"><span class="toggle-open" data-en="See daily snow depths as a table">毎日の積雪を表で見る</span><span class="toggle-close" data-en="Close the table">表を閉じる</span><span class="toggle-arrow" aria-hidden="true">↓</span></summary>
                 <div class="chart-table-scroll">
                     <table class="chart-table" id="js-chart-table"></table>
                 </div>
@@ -138,7 +140,7 @@
     </section>
 
     <!-- 右側のタブ（スキー場以外の絶景サイトは準備中。できたら href="#" を新しいページに書きかえる） -->
-    <a class="side-tab" id="js-side-tab" href="#">
+    <a class="side-tab" id="js-side-tab" href="#" data-en="Vistas beyond ski resorts">
         スキー場以外の絶景はこちら<span class="side-tab-arrow">→</span>
     </a>
 
@@ -146,8 +148,8 @@
     <footer class="profile-footer">
         <div class="profile">
             <!-- 写真をクリックすると、下に訪問数がちょろっと出る -->
-            <img class="profile-photo" id="js-profile-photo" src="images/profile.jpg" alt="五郎左衛門の写真">
-            <p class="profile-text">初めまして。このサイトを製作した五郎左衛門と言います。スキーは趣味程度ですが10年以上、色んなスキー場に行ってまいりました。これからも日本全国だけでなく世界中のスキー場に行き、その都度このサイトを更新していきます！！</p>
+            <img class="profile-photo" id="js-profile-photo" src="images/profile.jpg" alt="五郎左衛門の写真" data-en-alt="Photo of Gorouzaemon">
+            <p class="profile-text" data-en="Nice to meet you. I'm Gorouzaemon, the creator of this site. Skiing is just a hobby for me, but I've been visiting all kinds of ski resorts for more than ten years. From now on, I'll keep going to ski resorts not only all over Japan but all around the world, and I'll update this site each time!!">初めまして。このサイトを製作した五郎左衛門と言います。スキーは趣味程度ですが10年以上、色んなスキー場に行ってまいりました。これからも日本全国だけでなく世界中のスキー場に行き、その都度このサイトを更新していきます！！</p>
         </div>
         <!-- 訪問数（ふだんは隠れている。数字は GoatCounter から取ってくる） -->
         <p class="visit-counter" id="js-visit-counter" aria-live="polite"></p>
@@ -158,41 +160,43 @@
              届け先を変えたいときは、このページではなく Web3Forms の管理画面（https://app.web3forms.com/）で変える。
              アクセスキーは公開しても大丈夫なもの（Web3Forms の説明より）。送信のしくみは script.js の「9. お問い合わせ」 -->
         <details class="contact-box">
-            <summary class="toggle-button"><span class="toggle-open">お問い合わせ</span><span class="toggle-close">閉じる</span><span class="toggle-arrow" aria-hidden="true">↓</span></summary>
+            <summary class="toggle-button"><span class="toggle-open" data-en="Contact">お問い合わせ</span><span class="toggle-close" data-en="Close">閉じる</span><span class="toggle-arrow" aria-hidden="true">↓</span></summary>
             <form class="contact-form" id="js-contact-form" action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="08e3b944-4d06-4f7b-a2dd-a92cc4e4979d">
-                <input type="hidden" name="subject" value="【スキー場絶景集】お問い合わせ">
+                <input type="hidden" name="subject" value="【スキー場絶景集】お問い合わせ" data-en-value="【スキー場絶景集】お問い合わせ（英語表示から）">
                 <input type="hidden" name="from_name" value="スキー場絶景集">
                 <!-- ロボットよけ（人には見えない欄。ここにチェックが入っていたら送らない） -->
                 <input type="checkbox" name="botcheck" class="contact-botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
                 <label class="contact-field">
-                    <span class="contact-label">お名前</span>
+                    <span class="contact-label" data-en="Name">お名前</span>
                     <input type="text" name="name" required maxlength="100" autocomplete="name">
                 </label>
                 <label class="contact-field">
-                    <span class="contact-label">メールアドレス</span>
+                    <span class="contact-label" data-en="Email">メールアドレス</span>
                     <input type="email" name="email" required maxlength="200" autocomplete="email">
                 </label>
                 <label class="contact-field">
-                    <span class="contact-label">ご用件</span>
+                    <span class="contact-label" data-en="Message">ご用件</span>
                     <textarea name="message" required rows="6" maxlength="5000"></textarea>
                 </label>
-                <button type="submit" class="contact-submit">送信する</button>
+                <button type="submit" class="contact-submit" data-en="Send">送信する</button>
                 <p class="contact-status" id="js-contact-status" role="status" aria-live="polite"></p>
             </form>
         </details>
 
-        <small class="copyright">&copy; 2026 スキー場絶景集</small>
+        <small class="copyright" data-en="© 2026 Ski Resort Vistas">&copy; 2026 スキー場絶景集</small>
     </footer>
 
     <!-- お知らせ（「準備中です」などを一瞬だけ表示する） -->
     <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
 
+    <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
+    <script src="js/i18n.js?v=18"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <!-- スキー場の営業情報のデータと、積雪グラフ用の毎日の記録（どちらも毎日自動で書き換わるので ?v= はいらない） -->
     <script src="data/snow.js"></script>
     <script src="data/snow-history.js"></script>
-    <script src="js/script.js?v=17"></script>
+    <script src="js/script.js?v=18"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"
