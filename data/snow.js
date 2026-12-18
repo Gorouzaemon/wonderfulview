@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-12-19T06:51:42+09:00",
-  "updatedLabel": "12月19日 6時51分",
+  "updatedAt": "2026-12-19T08:00:52+09:00",
+  "updatedLabel": "12月19日 8時0分",
   "resorts": [
     {
       "id": "zao",
@@ -9,10 +9,10 @@ window.SNOW_DATA = {
       "name": "蔵王温泉",
       "page": "zao.html",
       "official": "https://zaomountainresort.com/area-information/",
-      "snow": "0〜15cm",
+      "snow": "3〜15cm",
       "status": "closed",
       "courses": "0/24",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -47,7 +47,7 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": "0/32",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -82,7 +82,7 @@ window.SNOW_DATA = {
       "snow": "0〜30cm",
       "status": "partial",
       "courses": "4/110",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -117,7 +117,7 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -152,7 +152,7 @@ window.SNOW_DATA = {
       "snow": "0〜96cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -187,7 +187,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -219,10 +219,10 @@ window.SNOW_DATA = {
       "name": "白馬八方尾根",
       "page": "happo.html",
       "official": "https://www.happo-one.jp/gelande/condition/",
-      "snow": "0〜62cm",
+      "snow": "0〜50cm",
       "status": "closed",
       "courses": "0/33",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -257,7 +257,7 @@ window.SNOW_DATA = {
       "snow": "0〜50cm",
       "status": "partial",
       "courses": "5/39",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -292,7 +292,7 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -327,7 +327,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-12-19T06:51:42+09:00",
+      "readAt": "2026-12-19T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
