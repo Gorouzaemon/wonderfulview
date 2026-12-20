@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-12-21T06:27:45+09:00",
-  "updatedLabel": "12月21日 6時27分",
+  "updatedAt": "2026-12-21T08:00:51+09:00",
+  "updatedLabel": "12月21日 8時0分",
   "resorts": [
     {
       "id": "zao",
@@ -12,7 +12,7 @@ window.SNOW_DATA = {
       "snow": "3〜15cm",
       "status": "closed",
       "courses": "0/24",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -47,7 +47,7 @@ window.SNOW_DATA = {
       "snow": "13cm",
       "status": "closed",
       "courses": "0/32",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -79,10 +79,10 @@ window.SNOW_DATA = {
       "name": "志賀高原",
       "page": "shiga.html",
       "official": "https://www.shigakogen-ski.or.jp/lift/index.php",
-      "snow": "0〜30cm",
+      "snow": "0〜40cm",
       "status": "partial",
       "courses": "5/110",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -117,7 +117,7 @@ window.SNOW_DATA = {
       "snow": "0cm",
       "status": "closed",
       "courses": null,
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -149,10 +149,10 @@ window.SNOW_DATA = {
       "name": "栂池高原",
       "page": "tsugaike.html",
       "official": "https://www.tsugaike.gr.jp/",
-      "snow": "1〜98cm",
+      "snow": "15〜97cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -187,7 +187,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -222,7 +222,7 @@ window.SNOW_DATA = {
       "snow": "2〜65cm",
       "status": "partial",
       "courses": "2/33",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -254,10 +254,10 @@ window.SNOW_DATA = {
       "name": "白馬47＆五竜",
       "page": "goryu.html",
       "official": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",
-      "snow": "0〜55cm",
+      "snow": "0〜60cm",
       "status": "partial",
       "courses": "5/39",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -292,7 +292,7 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
@@ -327,7 +327,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-12-21T06:27:45+09:00",
+      "readAt": "2026-12-21T08:00:51+09:00",
       "failures": 0,
       "weather": [
         {
