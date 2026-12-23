@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://cho-zekkei-ski.com/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/happo-one.jpg</image:loc></image:image>
   </url>
   <url>
@@ -133,20 +133,20 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/natural-zekkei/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/hero.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/natural-zekkei/kansai.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/natural-zekkei/chugoku.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/natural-zekkei/pref-shiga.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/01.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/02.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/03.webp</image:loc></image:image>
@@ -160,7 +160,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/natural-zekkei/pref-tottori.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/tottori-sakyu/01.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/tottori-sakyu/02.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/daisen-bokujo/01.webp</image:loc></image:image>
@@ -173,19 +173,19 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/happo-one.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/biwako.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/biwako/IMG_3900.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/biwako/IMG_3898.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/biwako/IMG_3901.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/cortina.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/cortina/IMG_6539.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/cortina/IMG_6538.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/cortina/IMG_6540.jpg</image:loc></image:image>
@@ -193,7 +193,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/goryu.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/goryu/IMG_3876.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/goryu/IMG_3863.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/goryu/IMG_3864.jpg</image:loc></image:image>
@@ -215,7 +215,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/hakuba.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/hakuba/IMG_0533.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/hakuba/IMG_0237.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/hakuba/IMG_0250.jpg</image:loc></image:image>
@@ -231,14 +231,14 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/happo.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/happo/IMG_0497.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/happo/IMG_0496.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/happo/IMG_0498.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/iwatake.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/iwatake/IMG_6512.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/iwatake/IMG_6511.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/iwatake/IMG_6516.jpg</image:loc></image:image>
@@ -248,7 +248,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/madarao.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/madarao/IMG_1126.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/madarao/IMG_1111.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/madarao/IMG_1115.jpg</image:loc></image:image>
@@ -261,7 +261,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/okuibuki.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/okuibuki/IMG_3911.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/okuibuki/IMG_3907.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/okuibuki/IMG_3908.jpg</image:loc></image:image>
@@ -270,7 +270,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/shiga.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/shiga/IMG_3886.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/shiga/IMG_3887.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/shiga/IMG_3888.jpg</image:loc></image:image>
@@ -284,7 +284,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/tsugaike.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/tsugaike/IMG_0258.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/tsugaike/IMG_0259.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/tsugaike/IMG_0260.jpg</image:loc></image:image>
@@ -293,7 +293,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/zao.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/zao/IMG_3879.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/zao/IMG_3880.jpg</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/images/zao/IMG_3881.jpg</image:loc></image:image>
@@ -303,20 +303,20 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/natural-zekkei/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/hero.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/natural-zekkei/kansai.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/natural-zekkei/chugoku.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/natural-zekkei/pref-shiga.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/01.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/02.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/azuchi/03.webp</image:loc></image:image>
@@ -330,7 +330,7 @@
   </url>
   <url>
     <loc>https://cho-zekkei-ski.com/en/natural-zekkei/pref-tottori.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/tottori-sakyu/01.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/tottori-sakyu/02.webp</image:loc></image:image>
     <image:image><image:loc>https://cho-zekkei-ski.com/natural-zekkei/images/daisen-bokujo/01.webp</image:loc></image:image>

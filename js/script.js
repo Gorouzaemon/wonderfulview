@@ -555,6 +555,7 @@ function setupSnowTable() {
         });
     });
 
+    showSnowSummary(data, isOld);
     $('#js-snow-table').prop('hidden', false);
     // それぞれの文は、幅が足りないときに文の切れ目で折り返す（CSS の .snow-note span）
     // 英語表示の日時は、データの updatedAt（日本時間）から「Dec 5, 22:09」の形で作る
@@ -566,6 +567,8 @@ function setupSnowTable() {
             : L(data.updatedLabel + ' 時点の情報です。正確な情報は各スキー場の公式サイトでご確認ください。',
                 'As of ' + updatedEn + '. For accurate information, please check each resort\'s official website.')),
         $('<span>').text(L('コースの欄は「滑走できるコース数/全コース数」です。', '"Runs" shows open runs / total runs.')),
+        // 「例年」の数字の説明（表に「例年」が1つでも出ているときだけ）
+        $('#js-snow-table .snow-usual').length ? $('<span>').text(usualNote()) : '',
         // 天気の出典（Open-Meteo のデータは CC BY 4.0。出典とライセンスへのリンクを載せる決まり）
         $('<span class="snow-credit">').append(
             L('天気データ：', 'Weather data: '),
@@ -619,7 +622,10 @@ function snowRow(resort, isOld) {
 
     return $('<tr>').append(
         $('<th scope="row">').append($name, $official),
-        $('<td class="snow-depth">').append(breakable(String((!isOld && resort.snow) || '—').replace(/〜/g, rangeMark()), rangeMark())),
+        $('<td class="snow-depth">').append(
+            breakable(String((!isOld && resort.snow) || '—').replace(/〜/g, rangeMark()), rangeMark()),
+            isOld ? '' : usualLines(resort)
+        ),
         $weatherCell,
         $statusCell,
         $('<td class="snow-courses">').append(breakable((!isOld && resort.courses) || '—', '/'))
@@ -708,11 +714,155 @@ function todaysWeather(weather) {
 
 
 /* ---------------------------------------------------------
+   7-2. 例年とくらべる（いまの積雪が多いのか少ないのか）
+   ・data/snow-normal.js の中身（window.SNOW_NORMAL）は、過去の冬に各スキー場の公式サイトが発表した
+     積雪の、同じ時期の真ん中の値（tools/build_normal.py が作る。毎日は変わらない）
+       days    … くらべる日（10日ごと。「12-01」の形）
+       resorts … スキー場の id ごとに、days と同じ順番で並べた積雪 cm（分からない所は null）
+     間の日は、前後の日の数字からまっすぐつないで計算する
+   ・今も例年も「いちばん積雪が多い地点」でくらべる
+   ・表（積雪の下）、表の上の1文、グラフの点線の3か所で使う
+--------------------------------------------------------- */
+// 例年を 1 としたとき、below 倍より少なければその言葉にする（上から順に見る）。
+// label は表の積雪の下、sentence は表の上の1文（[前, 目立たせる言葉, 後ろ]）に使う
+var SNOW_LEVELS = [
+    { below: 0.5, label: 'かなり少ない', en: 'Far below usual', className: 'is-much-less',
+        sentence: ['例年の今ごろより', 'かなり少なめ', 'です'], sentenceEn: 'far less snow than usual' },
+    { below: 0.8, label: '少なめ', en: 'Below usual', className: 'is-less',
+        sentence: ['例年の今ごろより', '少なめ', 'です'], sentenceEn: 'less snow than usual' },
+    { below: 1.25, label: '例年なみ', en: 'About usual', className: 'is-usual',
+        sentence: ['例年の今ごろと', '同じくらい', 'です'], sentenceEn: 'about as much snow as usual' },
+    { below: 1.6, label: '多め', en: 'Above usual', className: 'is-more',
+        sentence: ['例年の今ごろより', '多め', 'です'], sentenceEn: 'more snow than usual' },
+    { below: Infinity, label: 'かなり多い', en: 'Far above usual', className: 'is-much-more',
+        sentence: ['例年の今ごろより', 'かなり多め', 'です'], sentenceEn: 'far more snow than usual' }
+];
+var SNOW_SAME_CM = 10;  // 例年との差がこの cm より小さければ「例年なみ」（雪が少ない時期に、数 cm の差で大げさにならないように）
+
+// そのスキー場の、その日（「2026-12-23」の形）の例年の積雪 cm。分からなければ null
+function usualDepth(id, date) {
+    var normal = window.SNOW_NORMAL;
+    var values = normal && normal.resorts && normal.resorts[id];
+    if (!values || !date) return null;
+    var time = dateToTime(date);
+    var startYear = Number(date.slice(0, 4)) - (Number(date.slice(5, 7)) >= 8 ? 0 : 1);  // その冬が始まった年
+    var before = null;
+    for (var i = 0; i < normal.days.length; i++) {
+        var month = Number(normal.days[i].slice(0, 2));
+        var point = {
+            time: dateToTime((month >= 8 ? startYear : startYear + 1) + '-' + normal.days[i]),
+            cm: values[i]
+        };
+        if (typeof point.cm !== 'number') {
+            before = null;
+            continue;
+        }
+        if (point.time === time) return point.cm;
+        if (point.time > time) {
+            return before ? before.cm + (point.cm - before.cm) * (time - before.time) / (point.time - before.time) : null;
+        }
+        before = point;
+    }
+    return null;
+}
+
+// ページに出すときは「約」なので、きりのいい数字にする（50cm までは5cm ごと、それより多ければ10cm ごと）
+function roundUsual(cm) {
+    var step = cm < 50 ? 5 : 10;
+    return Math.round(cm / step) * step;
+}
+
+// いまの積雪 cm と例年の cm から、SNOW_LEVELS のどれかを選ぶ
+function snowLevel(cm, usual) {
+    if (Math.abs(cm - usual) < SNOW_SAME_CM) return SNOW_LEVELS[2];
+    var last = SNOW_LEVELS.length - 1;
+    for (var i = 0; i < last; i++) {
+        if (cm < usual * SNOW_LEVELS[i].below) return SNOW_LEVELS[i];
+    }
+    return SNOW_LEVELS[last];
+}
+
+// 表の「10〜70cm」から、いちばん多い地点の 70 を取り出す（積雪の発表がなければ null）
+function deepestCm(label) {
+    var numbers = String(label || '').match(/\d+/g);
+    return numbers ? Math.max.apply(null, numbers.map(Number)) : null;
+}
+
+// そのスキー場の「いま」と「例年」。くらべられなければ level は null
+function compareWithUsual(resort) {
+    var usual = usualDepth(resort.id, String(resort.readAt || (window.SNOW_DATA || {}).updatedAt || '').slice(0, 10));
+    var cm = deepestCm(resort.snow);
+    return {
+        cm: cm,
+        usual: usual,
+        level: cm === null || usual === null ? null : snowLevel(cm, usual)
+    };
+}
+
+// 「例年 約90cm」（表の積雪の下と、グラフの上に使う）
+function usualLabel(cm) {
+    return L('例年 約', 'Usual: ~') + roundUsual(cm) + 'cm';
+}
+
+// 表の積雪の下に出す「かなり少ない」と「例年 約90cm」
+function usualLines(resort) {
+    var result = compareWithUsual(resort);
+    if (result.usual === null) return '';
+    return [
+        result.level ? $('<span class="snow-level">').addClass(result.level.className).text(L(result.level.label, result.level.en)) : '',
+        $('<span class="snow-usual">').text(usualLabel(result.usual))
+    ];
+}
+
+// 表の上の1文：「いまの雪は、例年の今ごろより かなり少なめ です」と、その内わけ
+// スキー場ごとに「例年の何倍か」を出して、その真ん中の値で決める（1か所だけ極端でも引っぱられないように）
+function showSnowSummary(data, isOld) {
+    var ratios = [];
+    var counts = { less: 0, usual: 0, more: 0 };
+    $.each(isOld ? [] : data.resorts, function (i, resort) {
+        var result = compareWithUsual(resort);
+        if (!result.level || result.usual < SNOW_SAME_CM) return;
+        ratios.push(result.cm / result.usual);
+        counts[result.level.below < 1 ? 'less' : (result.level === SNOW_LEVELS[2] ? 'usual' : 'more')]++;
+    });
+    var $summary = $('#js-snow-summary');
+    if (ratios.length < 3) {  // くらべられるスキー場が少なすぎるときは、何も言わない
+        $summary.prop('hidden', true);
+        return;
+    }
+    ratios.sort(function (a, b) {
+        return a - b;
+    });
+    var middle = (ratios[Math.floor((ratios.length - 1) / 2)] + ratios[Math.ceil((ratios.length - 1) / 2)]) / 2;
+    var level = snowLevel(middle * 100, 100);
+    var $strong = $('<strong class="snow-level">').addClass(level.className);
+    // それぞれのかたまりは、細い画面ではかたまりの切れ目で折り返す（CSS の .snow-summary span）
+    $summary.empty().append(isEnglish()
+        ? ['Right now there is ', $strong.text(level.sentenceEn)]
+        : [$('<span>').text('いまの雪は、'), $('<span>').append(level.sentence[0], $strong.text(level.sentence[1]), level.sentence[2])]
+    ).append(
+        $('<span class="snow-summary-detail">').text(L(
+            ratios.length + 'か所のうち　少なめ ' + counts.less + '・例年なみ ' + counts.usual + '・多め ' + counts.more,
+            'Of ' + ratios.length + ' resorts: ' + counts.less + ' below, ' + counts.usual + ' about, ' + counts.more + ' above usual'))
+    ).prop('hidden', false);
+}
+
+// 「例年」の数字が何かの説明（表の下とグラフの下に出す）
+function usualNote() {
+    var normal = window.SNOW_NORMAL;
+    return L('「例年」は、過去の冬（' + normal.seasons[0] + '〜' + normal.seasons[1] + '年）に公式サイトが発表した、同じ時期の積雪の目安です（いちばん多い地点）。',
+        '"Usual" is a guide based on snow depths the resorts\' official websites published at this time of year in past winters (' +
+        normal.seasons[0] + '–' + normal.seasons[1] + '), at the deepest point.');
+}
+
+
+/* ---------------------------------------------------------
    8. 今シーズンの積雪グラフ（トップページの営業情報の表の下）
    ・data/snow-history.js の中身（window.SNOW_HISTORY）を、スキー場ごとの小さなグラフにして並べる
      data/snow-history.js は GitHub 上のプログラム（tools/update_snow.py）が毎日1行ずつ書き足す
      （AI は使っていないので、毎日更新されても料金はかからない）
    ・濃い線＝いちばん積雪が多い地点、薄い帯＝いちばん少ない地点までの幅
+     灰色の点線＝例年の同じ時期（data/snow-normal.js。7-2 と同じ数字）
    ・縦の目盛り（cm）はどのグラフも同じ。横はシーズンの最初の記録の日から最新の日まで
    ・カーソルを乗せる／指でなぞる／キーボードの ← → で、その日の積雪が右上に出る
    ・グラフの高さは CSS の .chart-plot で決める。画面の幅が変わったら描き直す
@@ -753,9 +903,25 @@ function setupSnowChart() {
                 maxCm = Math.max(maxCm, Number(value[1]));
             }
         });
-        charts.push({ resort: resort, points: points });
+        // 例年の点線：グラフの横軸と同じ期間を、1日ずつ
+        var usual = [];
+        for (var d = 0; d <= range.span; d++) {
+            var date = new Date(firstTime + d * DAY_MS).toISOString().slice(0, 10);
+            var cm = usualDepth(resort.id, date);
+            if (cm !== null) {
+                usual.push({ day: d, cm: cm });
+                if (points.length) maxCm = Math.max(maxCm, cm);
+            }
+        }
+        charts.push({ resort: resort, points: points, usual: usual });
     });
     var scale = chartScale(maxCm);
+
+    // 例年の数字がまだ1日もない時期（11月のはじめなど）は、点線の見方と下の説明も出さない
+    var hasUsual = $.grep(charts, function (chart) {
+        return chart.usual.length > 0;
+    }).length > 0;
+    $section.find('.chart-key-usual').parent().toggle(hasUsual);
 
     // スキー場ごとのカード：上にスキー場名と積雪の数字、下にグラフ
     // （JP / EN の切りかえで作り直すときも、ここで前のカードを消してから作る）
@@ -769,6 +935,9 @@ function setupSnowChart() {
                 $('<span class="chart-reading">').append(chart.$value, chart.$date)
             )
         ).appendTo($grid);
+        if (chart.usual.length) {  // 右上の数字と同じ日の「例年 約90cm」（はじめは最新の日）
+            chart.$usual = $('<p class="chart-usual">').text(chartUsualText(chart, range.span)).appendTo($card);
+        }
 
         if (!chart.points.length) {
             chart.$value.text('—');
@@ -831,8 +1000,17 @@ function setupSnowChart() {
             shortDate(range.first) + '–' + shortDate(range.last) + ').')),
         $('<span>').text(L('グラフにカーソルを乗せる（スマホは指でなぞる）と、その日の積雪が出ます。',
             'Hover over a chart (or trace it with your finger on a phone) to see that day\'s snow depth.')),
-        $('<span>').text(L('縦の目盛りはどのグラフも同じです。', 'All charts use the same vertical scale.'))
+        $('<span>').text(L('縦の目盛りはどのグラフも同じです。', 'All charts use the same vertical scale.')),
+        hasUsual ? $('<span>').text(usualNote()) : ''
     );
+}
+
+// グラフの day 日目の例年（「例年 約90cm」）。例年の数字がない日（11月など）は「例年 —」
+function chartUsualText(chart, day) {
+    var usual = $.grep(chart.usual, function (p) {
+        return p.day === day;
+    })[0];
+    return usual ? usualLabel(usual.cm) : L('例年 —', 'Usual: —');
 }
 
 // グラフ1つを描く（SVG）。入るのは数字と日付だけなので、文字列で組み立てる
@@ -872,6 +1050,13 @@ function drawSnowChart(chart, scale, range) {
             svg.push('<text class="chart-tick" x="' + mx + '" y="' + bottomY + '" text-anchor="middle">' + month.label + '</text>');
             lastLabelX = mx + 14;
         }
+    });
+
+    // 例年の点線（今年の線の下に描く）。例年が分からない日は、線をつながない
+    $.each(splitSegments(chart.usual), function (i, segment) {
+        svg.push('<polyline class="chart-usual-line" points="' + $.map(segment, function (p) {
+            return x(p.day).toFixed(1) + ',' + y(p.cm).toFixed(1);
+        }).join(' ') + '"/>');
     });
 
     // 帯（少ない地点〜多い地点）と線（多い地点）。記録がとぎれた日は、線をつながない
@@ -953,6 +1138,9 @@ function showChartPoint(chart, index, withCross) {
     chart.crossShown = !!withCross;
     chart.$value.text(rangeText(point.low, point.high) + 'cm');
     chart.$date.text(shortDate(point.date));
+    if (chart.$usual) {
+        chart.$usual.text(chartUsualText(chart, point.day));
+    }
 
     var $svg = chart.$plot.find('svg');
     var cross = $svg.find('.chart-cross')[0];
@@ -974,6 +1162,21 @@ function buildChartTable(charts, days) {
         $head.append($('<th scope="col">').text(resortName(chart.resort)));
     });
     var $body = $('<tbody>');
+    // いちばん上の行：最新の日と同じ時期の、例年の積雪（1か所でも分かるときだけ）
+    var latest = days[days.length - 1].date;
+    var known = 0;
+    var $usual = $('<tr class="chart-table-usual">').append($('<th scope="row">').append(
+        document.createTextNode(L('例年', 'Usual')),
+        $('<span class="chart-table-when">').text(L(shortDate(latest) + 'ごろ', 'around ' + shortDate(latest)))
+    ));
+    $.each(charts, function (i, chart) {
+        var cm = usualDepth(chart.resort.id, latest);
+        known += cm === null ? 0 : 1;
+        $usual.append($('<td>').text(cm === null ? '—' : String(roundUsual(cm))));
+    });
+    if (known) {
+        $body.append($usual);
+    }
     for (var d = days.length - 1; d >= 0; d--) {
         var day = days[d];
         var $row = $('<tr>').append($('<th scope="row">').text(shortDate(day.date)));

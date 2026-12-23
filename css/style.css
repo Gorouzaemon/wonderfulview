@@ -969,6 +969,66 @@ html.lang-en .snow-pref {
     white-space: nowrap;
 }
 
+/* 例年とくらべた言葉（かなり少ない／少なめ／例年なみ／多め／かなり多い）と、その下の「例年 約90cm」。
+   少ないほど茶色、多いほど青。滑走可否の丸いボタンと見まちがえないように、こちらは色の付いた文字だけにする */
+.snow-level {
+    font-weight: 700;
+}
+
+.snow-level.is-much-less {
+    color: #a8380b;
+}
+
+.snow-level.is-less {
+    color: #96590a;
+}
+
+.snow-level.is-usual {
+    color: #46586a;
+}
+
+.snow-level.is-more {
+    color: #1a5fd6;
+}
+
+.snow-level.is-much-more {
+    color: #123f9c;
+}
+
+.snow-depth .snow-level,
+.snow-usual {
+    display: block;
+    font-size: .8rem;
+    line-height: 1.45;
+}
+
+.snow-usual {
+    color: #5b7086;
+}
+
+/* 表の上の1文：「いまの雪は、例年の今ごろより かなり少なめ です」 */
+.snow-summary {
+    margin-top: 16px;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.snow-summary span {
+    display: inline-block;  /* 細い画面では、言葉のかたまりの切れ目で折り返す */
+}
+
+.snow-summary .snow-level {
+    margin: 0 .15em;
+    font-size: 1.25em;
+}
+
+.snow-summary .snow-summary-detail {
+    display: block;
+    color: #5b7086;
+    font-size: .85rem;
+}
+
 /* 滑走可否の色：全面可＝水色、大部分可＝黄緑、一部可＝黄色、クローズ＝灰色 */
 .snow-status {
     display: inline-block;
@@ -1069,6 +1129,7 @@ html.lang-en .snow-pref {
     line-height: 1.7;
     text-align: center;
     text-wrap: balance;
+    word-break: auto-phrase;  /* スマホで「コ／ース」と切れないように、文節で折り返す（対応していないブラウザはふつうに折り返す） */
 }
 
 /* それぞれの文は、幅が足りないときに文の切れ目で折り返す */
@@ -1113,6 +1174,13 @@ html.lang-en .snow-pref {
     height: 10px;
     border-radius: 2px;
     background: rgba(26, 95, 214, .14);
+}
+
+/* 例年の点線（グラフの中の .chart-usual-line と同じ形） */
+.chart-key-usual {
+    width: 18px;
+    height: 0;
+    border-top: 2px dashed #7a8a99;
 }
 
 /* グラフを並べる：パソコンは3列、スマホは2列（幅に合わせて自動で決まる） */
@@ -1163,6 +1231,14 @@ html.lang-en .snow-pref {
     font-variant-numeric: tabular-nums;
 }
 
+/* スキー場名と積雪の下の「例年 約90cm」 */
+.chart-usual {
+    color: #5b7086;
+    font-size: .75rem;
+    line-height: 1.4;
+    text-align: right;
+}
+
 /* グラフ本体（中の SVG は script.js が幅に合わせて描く） */
 .chart-plot {
     height: 120px;
@@ -1209,6 +1285,14 @@ html.lang-en .snow-pref {
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+/* 例年の点線（今年の青い線より控えめに） */
+.chart-usual-line {
+    fill: none;
+    stroke: #7a8a99;
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
 }
 
 /* 点は白いふちどり付き（線と重なっても見えるように） */
@@ -1280,6 +1364,16 @@ html.lang-en .snow-pref {
 .chart-table tbody th {
     color: #5b7086;
     font-weight: 400;
+}
+
+/* いちばん上の「例年」の行。その下の「12/23ごろ」は小さく */
+.chart-table-usual {
+    background: rgba(122, 138, 153, .1);
+}
+
+.chart-table-when {
+    display: block;
+    font-size: .8em;
 }
 
 
@@ -1887,6 +1981,27 @@ body.is-locked {
         white-space: normal;
     }
 
+    /* スキー場名は「白馬コルチ／ナ」のように途中で折れないように（英語は長いので、単語の間で折り返す） */
+    .snow-name {
+        word-break: keep-all;
+    }
+
+    /* 例年とくらべた言葉：スマホでは小さくして、途中で折れないように（英語は単語の間で折り返す） */
+    .snow-depth .snow-level,
+    .snow-usual {
+        font-size: .68rem;
+        word-break: keep-all;
+    }
+
+    .snow-usual {
+        white-space: nowrap;
+    }
+
+    .chart-usual {
+        font-size: .7rem;
+        text-align: left;
+    }
+
     /* 天気：長い天気（晴れ時々くもり など）は折り返す。最高気温の「℃」は省いて「0/-4℃」にする */
     .snow-weather {
         white-space: normal;
@@ -2054,6 +2169,38 @@ body.is-locked {
 
     .lightbox-next {
         right: 8px;
+    }
+}
+
+/* 細めのスマホ（幅360pxなど）：スキー場名を少しだけ小さくして、天気の「くもり」が途中で折れないようにする */
+@media (max-width: 374px) {
+    .snow-name {
+        font-size: .9em;
+    }
+}
+
+/* とても細い画面（幅320pxなど）：営業情報の表がはみ出さないように、すき間をつめて、スキー場名の途中でも折り返す */
+@media (max-width: 350px) {
+    .snow-table th,
+    .snow-table td {
+        padding-left: 1px;
+        padding-right: 1px;
+    }
+
+    .snow-name {
+        font-size: inherit;
+        word-break: normal;
+    }
+
+    .snow-depth .snow-level,
+    .snow-usual {
+        font-size: .64rem;
+    }
+
+    /* 天気は記号の下に言葉を出す（「くも／り」と、言葉の途中で折れないように） */
+    .snow-weather-icon {
+        display: block;
+        margin: 0 auto;
     }
 }
 
