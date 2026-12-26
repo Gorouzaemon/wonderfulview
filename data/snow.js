@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-12-27T06:40:48+09:00",
-  "updatedLabel": "12月27日 6時40分",
+  "updatedAt": "2026-12-27T08:00:52+09:00",
+  "updatedLabel": "12月27日 8時0分",
   "resorts": [
     {
       "id": "zao",
@@ -12,7 +12,7 @@ window.SNOW_DATA = {
       "snow": "5〜25cm",
       "status": "partial",
       "courses": "8/24",
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -44,12 +44,10 @@ window.SNOW_DATA = {
       "name": "斑尾高原",
       "page": "madarao.html",
       "official": "https://www.madarao.jp/ski/conditions",
-      "snow": "45cm",
-      "status": "closed",
-      "courses": "0/32",
-      "failures": 1,
-      "readAt": "2026-12-26T08:00:50+09:00",
-      "readLabel": "12月26日 8時0分",
+      "snow": null,
+      "status": "unknown",
+      "courses": null,
+      "failures": 2,
       "weather": [
         {
           "date": "2026-12-27",
@@ -80,12 +78,10 @@ window.SNOW_DATA = {
       "name": "志賀高原",
       "page": "shiga.html",
       "official": "https://www.shigakogen-ski.or.jp/lift/index.php",
-      "snow": "0〜50cm",
-      "status": "partial",
-      "courses": "8/110",
-      "failures": 1,
-      "readAt": "2026-12-26T08:00:50+09:00",
-      "readLabel": "12月26日 8時0分",
+      "snow": null,
+      "status": "unknown",
+      "courses": null,
+      "failures": 2,
       "weather": [
         {
           "date": "2026-12-27",
@@ -116,10 +112,10 @@ window.SNOW_DATA = {
       "name": "白馬コルチナ",
       "page": "cortina.html",
       "official": "https://www.hgp.co.jp/cortina/ski/",
-      "snow": "30cm",
-      "status": "partial",
+      "snow": "110cm",
+      "status": "mostly",
       "courses": null,
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -154,7 +150,7 @@ window.SNOW_DATA = {
       "snow": "120cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -186,10 +182,10 @@ window.SNOW_DATA = {
       "name": "白馬岩岳",
       "page": "iwatake.html",
       "official": "https://iwatake-mountain-resort.com/winter/course_lift/",
-      "snow": "10〜30cm",
+      "snow": "15〜35cm",
       "status": "closed",
       "courses": "0/8",
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -224,7 +220,7 @@ window.SNOW_DATA = {
       "snow": "15〜110cm",
       "status": "partial",
       "courses": null,
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -259,7 +255,7 @@ window.SNOW_DATA = {
       "snow": "0〜100cm",
       "status": "partial",
       "courses": "4/39",
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -294,7 +290,7 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "2/13",
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
@@ -329,7 +325,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "closed",
       "courses": "0/9",
-      "readAt": "2026-12-27T06:40:48+09:00",
+      "readAt": "2026-12-27T08:00:52+09:00",
       "failures": 0,
       "weather": [
         {
