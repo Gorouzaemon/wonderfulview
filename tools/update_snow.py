@@ -670,7 +670,7 @@ def tsugaike_open_courses(lines):
     in_list = False
     for line in lines:
         if in_list and line.startswith("・"):
-            names = TSUGAIKE_COURSE.findall(line)
+            names = TSUGAIKE_COURSE.findall(re.sub(r"\([^()]*\)", "", line))  # かっこの中の注意書きは数えない
             if not names and not TSUGAIKE_NOT_COURSES.search(line):
                 raise Unreadable(f"知らないコース「{line}」")
             for name in names:
