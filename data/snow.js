@@ -1,7 +1,7 @@
 // このファイルは tools/update_snow.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SNOW_DATA = {
-  "updatedAt": "2026-12-27T23:23:21+09:00",
-  "updatedLabel": "12月27日 23時23分",
+  "updatedAt": "2026-12-27T23:42:41+09:00",
+  "updatedLabel": "12月27日 23時42分",
   "resorts": [
     {
       "id": "zao",
@@ -12,7 +12,7 @@ window.SNOW_DATA = {
       "snow": "5〜25cm",
       "status": "partial",
       "courses": "10/24",
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -47,7 +47,7 @@ window.SNOW_DATA = {
       "snow": "49cm",
       "status": "partial",
       "courses": "16/32",
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -82,7 +82,7 @@ window.SNOW_DATA = {
       "snow": "0〜50cm",
       "status": "partial",
       "courses": "24/110",
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -117,7 +117,7 @@ window.SNOW_DATA = {
       "snow": "110cm",
       "status": "mostly",
       "courses": null,
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -149,10 +149,10 @@ window.SNOW_DATA = {
       "name": "栂池高原",
       "page": "tsugaike.html",
       "official": "https://www.tsugaike.gr.jp/",
-      "snow": "120cm",
+      "snow": "100〜146cm",
       "status": "partial",
-      "courses": null,
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "courses": "3/10",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -187,7 +187,7 @@ window.SNOW_DATA = {
       "snow": "15〜35cm",
       "status": "partial",
       "courses": "2/8",
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -218,11 +218,11 @@ window.SNOW_DATA = {
       "pref": "長野県",
       "name": "白馬八方尾根",
       "page": "happo.html",
-      "official": "https://www.happo-one.jp/gelande/condition/",
+      "official": "https://www.happo-one.jp/gelande/lift/",
       "snow": "15〜110cm",
       "status": "partial",
-      "courses": null,
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "courses": "6/39",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -257,7 +257,7 @@ window.SNOW_DATA = {
       "snow": "0〜100cm",
       "status": "partial",
       "courses": "16/39",
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -292,7 +292,7 @@ window.SNOW_DATA = {
       "snow": "70cm",
       "status": "partial",
       "courses": "3/13",
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
@@ -327,7 +327,7 @@ window.SNOW_DATA = {
       "snow": null,
       "status": "partial",
       "courses": "2/9",
-      "readAt": "2026-12-27T23:23:21+09:00",
+      "readAt": "2026-12-27T23:42:41+09:00",
       "failures": 0,
       "weather": [
         {
