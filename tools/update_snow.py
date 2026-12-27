@@ -48,9 +48,11 @@ import urllib.request
 # 読みに行くページ（1回の実行で1ページ1回だけ。返事がないときだけ、少し待ってやり直す）
 PAGES = {
     "zao": "https://zaomountainresort.com/area-information/",
-    "madarao": "https://www.madarao.jp/ski/",
-    "madarao_cond": "https://www.madarao.jp/ski/conditions",
-    "shiga": "https://www.shigakogen.gr.jp/lift_information/",
+    "madarao_cond": "https://www.madarao.jp/ski/conditions",  # 斑尾の詳細ページ。ふだんはこちらを読む
+    "madarao": "https://www.madarao.jp/ski/",  # 斑尾のトップページ。詳細ページが読めないときの予備
+    # 志賀高原のリフト運行状況（https://www.shigakogen.gr.jp/lift_information/）は、2026/12/27 から、
+    # ページを開いた後でこのデータを読み込んで表示する作りになった。なのでデータのほうを直接読む
+    "shiga": "https://system.shigakogen.gr.jp/api/lift",
     "hakuba": "https://www.hakubavalley.com/weather/",  # 白馬の5行の積雪（と、予備の滑走可否）
     "okuibuki": "https://www.okuibuki.co.jp/gelande/",
     "biwako": "https://www.biwako-valley.com/winter",
@@ -129,13 +131,14 @@ ZAO_WORDS = {
     "滑走不可": CLOSED,
     "シーズン終了": CLOSED,
 }
-SHIGA_WORDS = {
-    "全面滑走可能": FULL,
-    "一部滑走可能": PARTIAL,
-    "閉鎖中": CLOSED,
-    "滑走不可": CLOSED,
-    "準備中": CLOSED,
-    "天候回復待": CLOSED,  # 2026/11/19 に奥志賀高原で初めて出た
+# 志賀高原のデータでは、コースの状態が番号で書かれている（意味は公式ページのプログラムと同じ）
+SHIGA_COURSE_CODES = {
+    1: FULL,     # 全面滑走可能
+    2: PARTIAL,  # 一部滑走可能
+    3: CLOSED,   # 天候回復待
+    4: CLOSED,   # 滑走不可
+    5: CLOSED,   # 準備中
+    6: CLOSED,   # 閉鎖中
 }
 BIWAKO_WORDS = {
     "オープン予定": FULL,
@@ -155,6 +158,8 @@ MADARAO_LIFT_WORDS = {
     "営業終了": CLOSED,
     "運休": CLOSED,
 }
+# 斑尾の「滑走可能コース」の一覧に並ぶけれど、公式のコース数には入っていないもの（スノーパーク）
+MADARAO_NOT_COURSES = re.compile(r"SNOW ?BASE|パーク|PARK", re.IGNORECASE)
 OKUIBUKI_COURSE_WORDS = {
     "OPEN": FULL,
     "CLOSE": CLOSED,
@@ -195,8 +200,8 @@ GORYU_COURSE_WORDS = {
 }
 # 五竜と Hakuba47 の表で数えない行（早朝・ナイターの時間帯の行と、「*」で始まるコースの細かい区間）
 GORYU_SKIP_ROWS = re.compile(r"^\*|早朝営業|ナイター営業")
-# 琵琶湖バレイの表で数えない行（ゲレンデのコースではないもの）
-BIWAKO_SKIP_ROWS = re.compile(r"パーク|PARK|モーグル|MOGUL", re.IGNORECASE)
+# 琵琶湖バレイの表で数えない行（ゲレンデのコースではないものと、「12月28日(月)の予定」のような日付の行）
+BIWAKO_SKIP_ROWS = re.compile(r"パーク|PARK|モーグル|MOGUL|\d+月\d+日", re.IGNORECASE)
 
 
 class Unreadable(Exception):
@@ -378,79 +383,108 @@ def read_zao(page):
     return report(judge(*counts), snow, max(dates), course_pair(*counts))
 
 
-def madarao_course_count(page, conditions, date, today):
-    """斑尾の文章からコース数を探す。書き方が日によって違うので順番に試す。無ければ None"""
-    pattern = r"(\d+)\s*/\s*(\d+)\s*コース\s*滑走可能"
-    found = re.search(pattern, plain(page))  # 例：25/32コース滑走可能で営業予定です
-    if found:
+def madarao_course_count(message, cell):
+    """斑尾の (滑走できるコース数, 全コース数)。書き方が日によって違うので順番に試す。無ければ None。
+    message はお知らせの文章、cell は「滑走可能コース」の欄"""
+    found = re.search(r"(\d+)\s*/\s*(\d+)\s*コース\s*滑走可能", plain(message + " " + cell))
+    if found:  # 例：25/32コース滑走可能で営業予定です
         return int(found.group(1)), int(found.group(2))
 
-    # 詳細ページは同じ日に更新されたものだけ使う
-    if to_date(plain(first(r'<p class="is-center t-small">(.*?)</p>', conditions, "詳細ページの更新日")), today) != date:
-        return None
-    found = re.search(pattern, plain(conditions))
-    if found:
-        return int(found.group(1)), int(found.group(2))
-
-    cell = re.search(r'flex-table-head[^"]*">滑走可能コース</div>\s*<div class="flex-table-cell[^"]*">(.*?)</div>', conditions)
-    if not cell:
-        return None
-    found = re.search(r"(\d+)\s*コース\s*滑走可能", plain(cell.group(1)))  # 例：ツリーランコース含む31コース滑走可能
-    if found:
+    pattern = r"(\d+)\s*コース\s*滑走可能"
+    names = [name for name in re.split(r"[・、,/]", re.sub(r"\([^()]*\)", "", plain(cell))) if name.strip()]
+    found = re.search(pattern, plain(cell))
+    if found:  # 例：ツリーランコース含む31コース滑走可能
         can_ski = int(found.group(1))
-    else:
-        can_ski = len(re.findall(r"[①-⑳㉑-㉟]", cell.group(1)))  # 例：①パラダイス ②初心者A ...
+    elif re.search(r"[①-⑳㉑-㉟]", cell):  # 例：①パラダイス ②初心者A ...
+        can_ski = len(re.findall(r"[①-⑳㉑-㉟]", cell))
+    elif len(names) > 1:  # 例：パラダイス・初心者A・ジャイアント（上部除く）・…・Madarao Snow Base
+        can_ski = len([name for name in names if not MADARAO_NOT_COURSES.search(name)])
+    else:  # 欄にコースが並んでいないときは、文章から探す。例：16コース滑走可能予定
+        found = re.search(pattern, plain(message))
+        can_ski = int(found.group(1)) if found else 0
     if not 0 < can_ski <= MADARAO_TOTAL_COURSES:
         return None
     return can_ski, MADARAO_TOTAL_COURSES
 
 
-def read_madarao(page, conditions, today=None):
-    """斑尾高原：文章のコース数を優先し、書かれていないときはリフトの運行表で判断する"""
-    today = today or dt.datetime.now(JST).date()
-    page = squeeze(page)
-    conditions = squeeze(conditions)
-    # 上の帯の最初の欄が更新日。書き方が変わることがある
-    # （「本日のゲレンデ状況 2026-03-16 7:33 am」「積雪・気象状況 11/21 9:00観測」など）
-    date = to_date(plain(first(r'bar-condition-inner">\s*<dl>\s*<dt>[^<]*</dt>\s*<dd>(.*?)</dd>', page, "更新日")), today)
+def madarao_report(date, snow, lifts, message, cell):
+    """斑尾の読み取り結果をまとめる。コース数を優先し、書かれていないときはリフトの運行で判断する"""
     if date is None:
         raise Unreadable("更新日の書き方が分からない")
-    snow = [(to_cm(first(r"<dt>積雪</dt>\s*<dd>(.*?)</dd>", page, "積雪")), date)]
-
-    lift_table = first(r"リフト運行予定</th>(.*?)(?:table-head|</table>)", page, "リフトの表")
-    cells = re.findall(r"<tr>\s*<th[^>]*>.*?</th>\s*<td[^>]*>(.*?)</td>", lift_table)
-    words = ["運行" if re.search(r"\d{1,2}:\d{2}", plain(cell)) else cell for cell in cells]
+    snow = [(to_cm(snow), date)]
+    words = ["運行" if re.search(r"\d{1,2}:\d{2}", plain(lift)) else lift for lift in lifts]
     lifts = tally(words, MADARAO_LIFT_WORDS)
     if judge(*lifts) == CLOSED:
         # リフトが全部止まっていれば、文章に何と書いてあってもクローズ
         return report(CLOSED, snow, date, (0, MADARAO_TOTAL_COURSES))
+    pair = madarao_course_count(message, cell)
+    if pair is None:
+        note("斑尾のコース数: 書かれていない")
+        return report(judge(*lifts), snow, date)
+    can_ski, total = pair
+    return report(judge(can_ski, 0, total - can_ski), snow, date, pair)
 
+
+def read_madarao_details(page, today):
+    """斑尾高原の詳細ページ（本日のゲレンデコンディション）"""
+    page = squeeze(page)
+    date = first(r'<p class="is-center t-small">(.*?)</p>', page, "更新日")  # 例：発表 12/27 17:55 / 天候 17:09確認
+    message = re.search(r"ゲレンデインフォメーション</h2>.*?<p>(.*?)</p>", page)
+    cell = re.search(r'>滑走可能コース</div>\s*<div class="flex-table-cell[^"]*">(.*?)</div>', page)
+    table = first(r"リフト運行予定</th>(.*?)(?:table-head|</table>)", page, "リフトの表")
+    return madarao_report(
+        date=to_date(plain(date), today),
+        snow=first(r'>積雪</div>\s*<div class="flex-table-cell[^"]*">(.*?)</div>', page, "積雪"),
+        lifts=re.findall(r"<tr>\s*<th[^>]*>.*?</th>\s*<td[^>]*>(.*?)</td>", table),
+        message=message.group(1) if message else "",
+        cell=cell.group(1) if cell else "",
+    )
+
+
+def read_madarao_top(page, today):
+    """斑尾高原のトップページ（2026/12/27 に新しくなった）。コースの一覧は載っていない"""
+    page = squeeze(page)
+    date = first(r'class="tp-hero-time">\s*<time datetime="([^"]*)"', page, "更新日")
+    message = re.search(r'class="tp-mountain-msg">(.*?)</div>', page)
+    table = first(r">リフト（\d+本）</h3>\s*<ul[^>]*>(.*?)</ul>", page, "リフトの一覧")
+    return madarao_report(
+        date=to_date(date, today),
+        snow=first(r">積雪</dt>\s*<dd[^>]*>(.*?)</dd>", page, "積雪"),
+        lifts=re.findall(r'class="tp-status-state[^"]*">(.*?)</span>\s*</li>', table),
+        message=message.group(1) if message else "",
+        cell="",
+    )
+
+
+def read_madarao(pages, today):
+    """斑尾高原：詳細ページを読む。作りが変わったなどで読めないときは、トップページを読む"""
     try:
-        pair = madarao_course_count(page, conditions, date, today)
+        return read_madarao_details(need(pages, "madarao_cond"), today)
     except Unreadable as error:
-        note(f"斑尾のコース数: {error}")
-        pair = None
-    if pair:
-        can_ski, total = pair
-        return report(judge(can_ski, 0, total - can_ski), snow, date, pair)
-    return report(judge(*lifts), snow, date)
+        note(f"斑尾高原: 詳細ページを読めなかったので、トップページを読む（{error}）")
+        return read_madarao_top(need(pages, "madarao"), today)
 
 
-def read_shiga(page):
-    """志賀高原：18のスキー場ごとのコース一覧と積雪。更新日はページに書かれていない"""
-    sections = re.split(r'<section id="seg-\d+"', squeeze(page))[1:]
-    if len(sections) < 10:
-        raise Unreadable("スキー場の区切りが見つからない")
-    words = []
+def read_shiga(text):
+    """志賀高原：18のスキー場ごとのコース一覧と積雪。更新日はデータに書かれていない"""
+    try:
+        areas = json.loads(text)
+    except ValueError:
+        raise Unreadable("データの形が変わった")
+    if not isinstance(areas, list) or len(areas) < 10:
+        raise Unreadable("スキー場の一覧が見つからない")
+    counts = {FULL: 0, PARTIAL: 0, CLOSED: 0}
     snow = []
-    for section in sections:
-        cell = re.search(r"<dt>積雪</dt>\s*<dd>(.*?)</dd>", section)
-        if cell:
-            snow.append((to_cm(cell.group(1)), None))
-        courses = re.search(r'--course">(.*?)(?=p-sakudo-status-segment|$)', section)
-        if courses:
-            words += re.findall(r'class="status --status-\d+">(.*?)</span>', courses.group(1))
-    counts = tally(words, SHIGA_WORDS)
+    for area in areas:
+        condition = area["condition"]
+        if condition["temperature"] != "":  # 気温が空のスキー場は、公式ページでも積雪が「-」になる
+            snow.append((to_cm(str(condition["snow"])), None))
+        for course in area["course"]:
+            code = int(course["status"])
+            if code not in SHIGA_COURSE_CODES:
+                raise Unreadable(f"知らない状態の番号「{code}」")
+            counts[SHIGA_COURSE_CODES[code]] += 1
+    counts = counts[FULL], counts[PARTIAL], counts[CLOSED]
     return report(judge(*counts), snow, None, course_pair(*counts))
 
 
@@ -543,6 +577,17 @@ def read_okuibuki(page):
     return report(judge(*counts), snow, date, course_pair(*counts))
 
 
+def biwako_word(cell, remark):
+    """琵琶湖バレイの2番目の欄 → 言葉。営業が始まると、状態の代わりに
+    「8:30～16:20」（滑れる時間）か「---」（滑れない。備考に CLOSED）が書かれる"""
+    word = plain(cell)
+    if re.search(r"\d{1,2}:\d{2}", word):
+        return "一部オープン" if "一部" in plain(remark) else "オープン"
+    if re.fullmatch(r"[-–—―ー]+", word):
+        return "クローズ"
+    return word
+
+
 def read_biwako(page):
     """琵琶湖バレイ：コース営業情報の表と、「本日の情報」の文章に書かれた積雪。
     シーズン前は状態の欄が空になる（＝まだ営業していない）"""
@@ -554,12 +599,13 @@ def read_biwako(page):
         raise Unreadable("コースの表が見つからない")
     table = found.group(1)
     words = []
-    for name, word in re.findall(r'<td class="column-1">(.*?)</td>\s*<td class="column-2">(.*?)</td>', table):
-        name = plain(name)
+    for row in re.findall(r"<tr.*?</tr>", table):
+        cells = re.findall(r'<td class="column-\d+">(.*?)</td>', row) + ["", ""]  # コース名・状態か時間・備考
+        name = plain(cells[0])
         if "◇" in name:
             break  # ここから下はスノーパークなど（ゲレンデのコースではない）
         if name and not BIWAKO_SKIP_ROWS.search(name):
-            words.append(word)
+            words.append(biwako_word(cells[1], cells[2]))
     counts = tally(words, BIWAKO_WORDS)
     status = judge(*counts)
     date = to_date(first(r'up_date_time">(.*?)</div>', page, "更新日時"))
@@ -805,12 +851,12 @@ RESORTS = [
     },
     {
         "id": "madarao", "pref": "長野県", "name": "斑尾高原", "page": "madarao.html", "official": PAGES["madarao_cond"],
-        "readers": [lambda pages, today: read_madarao(need(pages, "madarao"), pages.get("madarao_cond") or "", today)],
+        "readers": [read_madarao],
         "weather": (36.848, 138.32, 1100),  # 積雪は公式ページに1か所だけ
     },
     {
         "id": "shiga", "pref": "長野県", "name": "志賀高原", "page": "shiga.html",
-        # 情報は PAGES["shiga"] のページから読むが、表の「公式」リンクはこちらのページを開く
+        # 情報は PAGES["shiga"] のデータから読むが、表の「公式」リンクはこちらのページを開く
         # （リフト運行・ゲレンデ状況｜志賀高原 SHIGA KOGEN MOUNTAIN RESORT）
         "official": "https://www.shigakogen-ski.or.jp/lift/index.php",
         "readers": [lambda pages, today: read_shiga(need(pages, "shiga"))],  # 積雪は18のスキー場
