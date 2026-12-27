@@ -31,6 +31,8 @@ data/snow.js を作り直すプログラム。
 import argparse
 import concurrent.futures
 import datetime as dt
+import email.utils
+import gzip
 import html
 import json
 import os
@@ -57,11 +59,15 @@ PAGES = {
     "okuibuki": "https://www.okuibuki.co.jp/gelande/",
     "biwako": "https://www.biwako-valley.com/winter",
     # ここから下は、白馬の各スキー場の公式ページ（コースの一覧。滑走可否とコース数をここから決める）
-    "happo": "https://www.happo-one.jp/gelande/condition/",
+    # 八方尾根のコース状況のページ（https://www.happo-one.jp/gelande/lift/）は、2026/12/24 から地図の埋め込みになった。
+    # なので、その地図（SUPERゲレンデMAP）が読み込んでいるデータのほうを直接読む
+    "happo": "https://gelandemap.com/api/public/maps/happo-one/library",
     "iwatake": "https://iwatake-mountain-resort.com/winter/course_lift/",
     "goryu": "https://www.hakubagoryu.jp/ski/gelande/slope-conditions/",  # 五竜と Hakuba47 の両方が載っている
     "cortina": "https://www.hgp.co.jp/cortina/ski/",
-    # 栂池は、公式サイトの地図が別のアプリの埋め込みで、ページを読むだけではコース数が取れない（「—」になる）
+    # 栂池のコース状況の地図（my.getslopes.com）は、自動のプログラムのアクセスを断っている（robots.txt）ので読まない。
+    # 代わりに、公式サイトのお知らせの配信（RSS）に書かれる「滑走可能コース」の一覧を読む
+    "tsugaike_news": "https://www.tsugaike.gr.jp/feed/",
     # ここから下は、白馬の各スキー場の積雪（ふもと〜山頂のいくつかの地点）が載っているページ
     "happo_top": "https://www.happo-one.jp/",               # 黒菱・兎平・ゴンドラ山麓駅
     "goryu_top": "https://www.hakubagoryu.jp/",             # アルプス平・とおみ・いいもり
@@ -171,12 +177,26 @@ OKUIBUKI_COURSE_WORDS = {
 }
 # 奥伊吹の「オープンコース予定」で数えないグループ（キッズパークなど、ゲレンデのコースではないもの）
 OKUIBUKI_SKIP_GROUPS = re.compile(r"雪遊び|レジャー")
+# 八方尾根の地図のデータで、コースの状態を表す言葉（意味は地図のプログラムと同じ）
 HAPPO_COURSE_WORDS = {
-    "○": FULL,
-    "△": PARTIAL,  # 一部滑走不可
-    "X": CLOSED,   # ページの「Ｘ」は全角なので、半角にそろえた形で書いている
-    "×": CLOSED,
+    "open": FULL,         # オープン
+    "partial": PARTIAL,   # 一部滑走
+    "groomed": FULL,      # 圧雪
+    "ungroomed": FULL,    # 非圧雪
+    "preparing": CLOSED,  # 準備中
+    "preopen": CLOSED,    # オープン前
+    "closed": CLOSED,     # クローズ
+    "ended": CLOSED,      # 営業終了
 }
+# 栂池高原の公式サイト（ゲレンデ情報のページ）に載っている10コース
+TSUGAIKE_COURSES = ["鐘の鳴る丘", "からまつ", "親の原", "御殿場", "栂の森", "白樺", "丸山", "ハンの木", "チャンピオン", "馬の背"]
+# 「ハンの木高速ペアリフト」「白樺駅」のような、リフトや駅の名前はコースとして数えない
+TSUGAIKE_COURSE = re.compile(
+    f"({'|'.join(TSUGAIKE_COURSES)})" + r"(?!第\d|高速|クワッド|ペア|トリプル|スカイライナー|ロマンス|駅)")
+# お知らせの「滑走可能コース」の一覧に並ぶけれど、その10コースには入らないもの
+# （連絡路の林道、「◯◯リフト乗り場から◯◯駅まで」のような区間、スノーパークなど）
+TSUGAIKE_NOT_COURSES = re.compile(r"林道|リフト|パーク|PARK|スノーランド", re.IGNORECASE)
+TSUGAIKE_NOTICE_DAYS = 14  # 栂池のお知らせは何日前のものまで使うか（状況が変わらない間は、新しいお知らせが出ないため）
 IWATAKE_COURSE_CLASSES = {
     "ok": FULL,
     "mid": PARTIAL,
@@ -263,6 +283,20 @@ def first(pattern, text, what):
     if not found:
         raise Unreadable(f"{what}が見つからない")
     return found.group(1)
+
+
+def read_json(text):
+    """JSON のデータを読む。ページの作りが変わって JSON でなくなったら「読めなかった」にする"""
+    try:
+        return json.loads(text)
+    except ValueError:
+        raise Unreadable("データの形が変わった")
+
+
+def text_lines(fragment):
+    """HTML の文章を1行ずつに分けて、文字だけにする（<p>・<br>・<li> などの切れ目で分ける）"""
+    lines = re.split(r"<br[^>]*>|</(?:p|div|li|h\d|td)>", re.sub(r"<li[^>]*>", "・", fragment))
+    return [line for line in map(plain, lines) if line]
 
 
 def word_state(word, table, units=True):
@@ -467,10 +501,7 @@ def read_madarao(pages, today):
 
 def read_shiga(text):
     """志賀高原：18のスキー場ごとのコース一覧と積雪。更新日はデータに書かれていない"""
-    try:
-        areas = json.loads(text)
-    except ValueError:
-        raise Unreadable("データの形が変わった")
+    areas = read_json(text)
     if not isinstance(areas, list) or len(areas) < 10:
         raise Unreadable("スキー場の一覧が見つからない")
     counts = {FULL: 0, PARTIAL: 0, CLOSED: 0}
@@ -624,14 +655,49 @@ def read_biwako(page):
 # 戻り値は ((滑れる数, 一部だけ滑れる数, 滑れない数), 更新日)
 # ---------------------------------------------------------
 
-def read_happo_courses(page):
-    """白馬八方尾根：コース表の印（○ △ Ｘ）を数える"""
-    page = squeeze(page)
-    table = first(r'(<table summary="ゲレンデ状況".*?</table>)', page, "コースの表")
-    cells = re.findall(r"<tr>\s*<td>[^<]*</td>\s*<td>[^<]*</td>\s*<td>(.*?)</td>", table)
-    words = [first(r'alt="([^"]*)"', cell, "コースの印") for cell in cells]
-    date = to_date(first(r'update-time">(.*?)</p>', page, "更新日"))
-    return tally(words, HAPPO_COURSE_WORDS), date
+def read_happo_courses(text):
+    """白馬八方尾根：公式ページの地図のデータから、コース1本ごとの状態（open・partial・closed など）を数える"""
+    courses = [area for area in read_json(text)["areas"] if area["type"] == "course" and area["openStatus"]]
+    counts = tally([course["openStatus"] for course in courses], HAPPO_COURSE_WORDS)
+    updated = max(course["updatedAt"] for course in courses)  # 世界標準時（例：2026-12-27T01:20:46.000000Z）
+    return counts, dt.datetime.fromisoformat(updated.replace("Z", "+00:00")).astimezone(JST).date()
+
+
+def tsugaike_open_courses(lines):
+    """栂池のお知らせの「★滑走可能コース」の下に並ぶ「・栂の森ゲレンデ」などを読む。
+    戻り値は {コースの名前: 状態}（「ハンの木コース上部」のように一部だけなら PARTIAL）。一覧が無ければ空"""
+    courses = {}
+    in_list = False
+    for line in lines:
+        if in_list and line.startswith("・"):
+            names = TSUGAIKE_COURSE.findall(line)
+            if not names and not TSUGAIKE_NOT_COURSES.search(line):
+                raise Unreadable(f"知らないコース「{line}」")
+            for name in names:
+                courses[name] = PARTIAL if re.search(r"[上中下]部|一部|まで", line) else FULL
+        elif courses:
+            break  # 一覧はここで終わり
+        else:
+            in_list = bool(re.search(r"滑走可能な?コース", line))
+    return courses
+
+
+def read_tsugaike_courses(feed, today):
+    """栂池高原：公式サイトのお知らせ（新しい順）から「滑走可能コース」の一覧を探して、公式の10コースのうち何コースかを数える"""
+    for item in re.findall(r"<item>(.*?)</item>", squeeze(feed)):
+        posted = first(r"<pubDate>(.*?)</pubDate>", item, "お知らせの日付")  # 例：Sun, 27 Dec 2026 13:15:00 +0000
+        date = email.utils.parsedate_to_datetime(posted).astimezone(JST).date()
+        if (today - date).days > TSUGAIKE_NOTICE_DAYS:
+            break
+        body = first(r"<content:encoded>(.*?)</content:encoded>", item, "お知らせの本文")
+        states = list(tsugaike_open_courses(text_lines(body)).values())
+        if states:
+            closed = len(TSUGAIKE_COURSES) - len(states)
+            return (states.count(FULL), states.count(PARTIAL), closed), date
+        title = plain(first(r"<title>(.*?)</title>", item, "お知らせの題名"))
+        if re.search(r"営業(案内|時間|について)", title):
+            break  # いちばん新しい営業案内に一覧が無ければ、もっと古いお知らせの一覧は使わない
+    raise Unreadable("「滑走可能コース」が書かれた新しいお知らせがない")
 
 
 def read_iwatake_courses(page):
@@ -719,15 +785,13 @@ def read_iwatake_snow(page):
 
 
 def read_tsugaike_snow(page, today):
-    """栂池高原：トップページの山頂駅・山麓駅。日付は「月 / 日」だけ（シーズン前は「- / -」）"""
+    """栂池高原：トップページの山頂駅・山麓駅。日付は「12/27」のように月と日だけ"""
     page = squeeze(page)
-    month, day = re.search(r'condition-date">\s*<div>\s*<p class="number">(.*?)</p>.*?<p class="number">(.*?)</p>',
-                           page).groups() if "condition-date" in page else ("", "")
-    date = to_date(f"{plain(month)}/{plain(day)}", today)
+    date = to_date(plain(first(r'class="mv__weather__date[^"]*">(.*?)</div>', page, "日付")), today)
     if date is None:
-        raise Unreadable("日付が書かれていない（シーズン前）")
-    block = first(r'<dl class="snow">(.*?)</dl>', page, "積雪")
-    return [(to_cm(value), date) for value in re.findall(r'<span class="number">(.*?)</span>', block)]
+        raise Unreadable("日付が書かれていない")
+    block = first(r'class="mv__weather__stats__item --snow">(.*?)</ul>', page, "積雪")
+    return [(to_cm(value), date) for value in re.findall(r'<span class="num">(.*?)</span>', block)]
 
 
 # ---------------------------------------------------------
@@ -838,6 +902,7 @@ def hakuba_snow(slug):
 # readers：積雪・滑走可否・コース数を読む（白馬の5行は白馬バレーのページ）
 # own：白馬の各スキー場の公式ページ（コースの一覧）。滑走可否とコース数はこちらを優先する。
 #      読めないとき（サイトのメンテナンス中など）は白馬バレーの滑走可否を使い、コース数は「—」にする
+# total：全コース数。白馬バレーの滑走可否が「全面可能」か「滑走不可」の日は、これだけでコース数が決まる（10/10 か 0/10）
 # snow：白馬の積雪。[(各スキー場のページの地点, 読めないときの予備), ...] を合わせて「少ない〜多い」で出す
 # weather：天気と気温の予報の場所（緯度, 経度, 標高m）。標高はゲレンデの中ほど
 # official：表の「公式」リンクの行き先
@@ -869,9 +934,10 @@ RESORTS = [
         "weather": (36.82, 137.88, 1100),
     },
     {
-        # 栂池の公式ページのコース状況は、別のアプリの埋め込みで読めないので、白馬バレーの滑走可否を使う
         "id": "tsugaike", "pref": "長野県", "name": "栂池高原", "page": "tsugaike.html", "official": "https://www.tsugaike.gr.jp/",
         "readers": [hakuba("tsugaike")],
+        "own": lambda pages, today: read_tsugaike_courses(need(pages, "tsugaike_news"), today),
+        "total": len(TSUGAIKE_COURSES),
         "snow": [(lambda pages, today: read_tsugaike_snow(need(pages, "tsugaike_top"), today), hakuba_snow("tsugaike"))],
         "weather": (36.768, 137.857, 1250),
     },
@@ -883,7 +949,8 @@ RESORTS = [
         "weather": (36.722, 137.858, 1000),
     },
     {
-        "id": "happo", "pref": "長野県", "name": "白馬八方尾根", "page": "happo.html", "official": PAGES["happo"],
+        "id": "happo", "pref": "長野県", "name": "白馬八方尾根", "page": "happo.html",
+        "official": "https://www.happo-one.jp/gelande/lift/",  # リフト運行／コース状況（地図が見られるページ）
         "readers": [hakuba("happo")],
         "own": lambda pages, today: read_happo_courses(need(pages, "happo")),
         "snow": [(lambda pages, today: read_happo_snow(need(pages, "happo_top")), hakuba_snow("happo"))],
@@ -920,8 +987,10 @@ PAGES["weather"] = weather_url()
 def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "ja"})
     with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-        charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset, errors="replace")
+        body = response.read()
+        if response.headers.get("Content-Encoding") == "gzip":  # 頼まなくても圧縮して送ってくるサイトがある（八方尾根の地図）
+            body = gzip.decompress(body)
+        return body.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
 
 
 def fetch_with_retry(key, url, waits):
@@ -976,6 +1045,8 @@ def read_own(resort, pages, today, hakuba_status, hakuba_date):
     公式ページのコース数を出す（八方尾根などは、状況が変わらない日はページを更新しないため）。
     そのときの更新日は、白馬バレーの更新日（hakuba_date）にする。
     読めないときや、古くて白馬バレーとも食い違うときは None（白馬バレーの滑走可否を使う）"""
+    if "total" in resort and hakuba_status in (FULL, CLOSED):
+        return hakuba_status, (resort["total"] if hakuba_status == FULL else 0, resort["total"]), hakuba_date
     try:
         counts, date = resort["own"](pages, today)
         status = judge(*counts)
