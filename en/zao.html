@@ -57,8 +57,9 @@
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
-             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる -->
-        <section class="gallery-section">
+             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる
+             data-nosnippet は、写真の説明を Google の検索結果の文に使わせない印（絶景ポイントの文を出してもらうため） -->
+        <section class="gallery-section" data-nosnippet>
             <h2 class="gallery-heading">Gallery<span class="photo-count" id="js-photo-count"></span></h2>
             <ul class="gallery" id="js-gallery">
                 <li><a class="gallery-link" href="../images/zao/IMG_3879.jpg"><img src="../images/zao/thumb/IMG_3879.jpg" alt="Snow monsters lined up under a blue sky" loading="lazy"></a></li>

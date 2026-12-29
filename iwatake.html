@@ -11,13 +11,13 @@
     <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
     <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
     <title data-en="Hakuba Iwatake Ski Resort: Scenic Spots &amp; Photos | Ski Resort Vistas">白馬岩岳絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="長野県白馬村の白馬岩岳で撮った絶景写真集。" data-en-content="Scenic spots and photos from Hakuba Iwatake ski resort in Hakuba, Nagano, Japan: the huge South slopes and a view across to the whole of Hakuba Happo-One.">
+    <meta name="description" content="長野県白馬村のスキー場、白馬岩岳の絶景ポイントと写真。サウスゲレンデはとにかくでかい！下から見上げると、その壮大な風景にビビらされる。滑るときの右手には、白馬八方尾根のゲレンデが一望できる。" data-en-content="Scenic spots and photos from Hakuba Iwatake ski resort in Hakuba, Nagano, Japan: the huge South slopes and a view across to the whole of Hakuba Happo-One.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/iwatake.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="スキー場絶景集">
     <meta property="og:title" content="白馬岩岳絶景集！｜スキー場絶景集">
-    <meta property="og:description" content="長野県白馬村の白馬岩岳で撮った絶景写真集。">
+    <meta property="og:description" content="長野県白馬村のスキー場、白馬岩岳の絶景ポイントと写真。サウスゲレンデはとにかくでかい！下から見上げると、その壮大な風景にビビらされる。滑るときの右手には、白馬八方尾根のゲレンデが一望できる。">
     <meta property="og:url" content="https://cho-zekkei-ski.com/iwatake.html">
     <meta property="og:image" content="https://cho-zekkei-ski.com/images/iwatake/IMG_6512.jpg">
     <meta property="og:locale" content="ja_JP">
@@ -59,8 +59,9 @@
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
-             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる -->
-        <section class="gallery-section">
+             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる
+             data-nosnippet は、写真の説明を Google の検索結果の文に使わせない印（絶景ポイントの文を出してもらうため） -->
+        <section class="gallery-section" data-nosnippet>
             <h2 class="gallery-heading" data-en="Gallery">絶景ギャラリー<span class="photo-count" id="js-photo-count"></span></h2>
             <ul class="gallery" id="js-gallery">
                 <li><a class="gallery-link" href="images/iwatake/IMG_6511.jpg"><img src="images/iwatake/thumb/IMG_6511.jpg" alt="リフトとゲレンデ" data-en-alt="A lift and the slopes" loading="lazy"></a></li>

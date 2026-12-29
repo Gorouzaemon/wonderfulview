@@ -45,8 +45,9 @@
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
-             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる -->
-        <section class="gallery-section">
+             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる
+             data-nosnippet は、写真の説明を Google の検索結果の文に使わせない印（絶景ポイントの文を出してもらうため） -->
+        <section class="gallery-section" data-nosnippet>
             <h2 class="gallery-heading" data-en="Gallery">絶景ギャラリー<span class="photo-count" id="js-photo-count"></span></h2>
             <ul class="gallery" id="js-gallery">
                 <li><a class="gallery-link" href="images/cortina/IMG_6538.jpg"><img src="images/cortina/thumb/IMG_6538.jpg" alt="青空と山あいのゲレンデ" data-en-alt="Blue sky and slopes nestled in the mountains" loading="lazy"></a></li>

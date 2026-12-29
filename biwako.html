@@ -11,13 +11,13 @@
     <!-- 前に JP / EN ボタンで選んだ言語とちがうページを開いたら、選んだ言語のページへすぐ移る（しくみは js/i18n.js） -->
     <script>try { var s = localStorage.getItem('zekkei-lang'), h = document.documentElement, l = document.querySelector('link[rel="alternate"][hreflang="' + s + '"]'); if (l && s !== h.lang && location.protocol !== 'file:') { h.className += ' lang-redirect'; window.goatcounter = { no_onload: true }; location.replace(new URL(l.href).pathname + location.search + location.hash); } } catch (e) {}</script>
     <title data-en="Biwako Valley Ski Resort: Scenic Spots &amp; Photos | Ski Resort Vistas">琵琶湖バレイ絶景集！｜スキー場絶景集</title>
-    <meta name="description" content="滋賀県の琵琶湖バレイスキー場で撮った絶景写真集。" data-en-content="Scenic spots and photos from Biwako Valley ski resort in Shiga, Japan: Lake Biwa seen from the Horai Panorama slope, the Uchimi slope, and the ropeway ride up into the snow.">
+    <meta name="description" content="滋賀県のスキー場、琵琶湖バレイの絶景ポイントと写真。ホーライパノラマゲレンデの右側から見える琵琶湖の景色は、ほかのどんなスキー場でも見られない。打見ゲレンデは、滑っていくと目の前にでかい山が見えて壮大な気分になる。" data-en-content="Scenic spots and photos from Biwako Valley ski resort in Shiga, Japan: Lake Biwa seen from the Horai Panorama slope, the Uchimi slope, and the ropeway ride up into the snow.">
     <!-- Google 検索や SNS で共有されたとき向けの情報 -->
     <link rel="canonical" href="https://cho-zekkei-ski.com/biwako.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="スキー場絶景集">
     <meta property="og:title" content="琵琶湖バレイ絶景集！｜スキー場絶景集">
-    <meta property="og:description" content="滋賀県の琵琶湖バレイスキー場で撮った絶景写真集。">
+    <meta property="og:description" content="滋賀県のスキー場、琵琶湖バレイの絶景ポイントと写真。ホーライパノラマゲレンデの右側から見える琵琶湖の景色は、ほかのどんなスキー場でも見られない。打見ゲレンデは、滑っていくと目の前にでかい山が見えて壮大な気分になる。">
     <meta property="og:url" content="https://cho-zekkei-ski.com/biwako.html">
     <meta property="og:image" content="https://cho-zekkei-ski.com/images/biwako/IMG_3900.jpg">
     <meta property="og:locale" content="ja_JP">
@@ -70,8 +70,9 @@
         </section>
 
         <!-- 写真一覧：小さい写真（thumb）を並べて、クリックすると大きい写真を表示する
-             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる -->
-        <section class="gallery-section">
+             写真を増やすときは li を1行コピーして、2か所のファイル名を書きかえる
+             data-nosnippet は、写真の説明を Google の検索結果の文に使わせない印（絶景ポイントの文を出してもらうため） -->
+        <section class="gallery-section" data-nosnippet>
             <h2 class="gallery-heading" data-en="Gallery">絶景ギャラリー<span class="photo-count" id="js-photo-count"></span></h2>
             <ul class="gallery" id="js-gallery">
                 <li><a class="gallery-link" href="images/biwako/IMG_3898.jpg"><img src="images/biwako/thumb/IMG_3898.jpg" alt="リフトの続く青空のゲレンデ" data-en-alt="Slopes under a blue sky with a lift running up" loading="lazy"></a></li>
