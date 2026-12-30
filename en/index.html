@@ -31,18 +31,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@600;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
     <!-- ?v= の数字は、CSS や JS を直したら1つ増やす（ブラウザが古いファイルを使い続けないように） -->
-    <link rel="stylesheet" href="../css/style.css?v=21">
+    <link rel="stylesheet" href="../css/style.css?v=22">
 </head>
 <body class="page-top">
     <!-- 英語のページ。tools/build_en.py が日本語のページ（../index.html）から作る。直すときは日本語のページ（英語は data-en など）を直して、python -I tools/build_en.py を実行する -->
 
-    <!-- 1画面目：タイトルだけを画面いっぱいに大きく -->
-    <header class="hero">
+    <!-- 1画面目：タイトルを大きく、その下にスキー場ニュース -->
+    <header class="hero has-news" id="js-hero">
         <div class="hero-inner">
             <h1 class="site-title"><span>Ski Resort</span><span>Vistas!</span></h1>
             <!-- スキー場を増やしたら数字を書きかえる（英語表示の data-en の数字も） -->
             <p class="site-subtitle">(Featuring 10 ski resorts)</p>
         </div>
+
+        <!-- スキー場ニュース：公式サイトのお知らせが自動で入って、回りながら切りかわる（しくみは js/script.js の「10.」）。
+             どのお知らせを載せるかは tools/news_rules.py で決めている。ニュースが1つもない日は、この欄ごと消える -->
+        <section class="news" id="js-news" aria-labelledby="news-title">
+            <div class="news-head">
+                <h2 class="news-title" id="news-title">Ski resort news</h2>
+                <div class="news-controls" id="js-news-controls">
+                    <button type="button" id="js-news-prev" aria-label="Previous news">‹</button>
+                    <span class="news-count" id="js-news-count"></span>
+                    <button type="button" id="js-news-next" aria-label="Next news">›</button>
+                    <button type="button" class="news-stop" id="js-news-stop">Pause</button>
+                </div>
+            </div>
+            <div class="news-slider" id="js-news-slider"></div>
+            <p class="news-note" id="js-news-note"></p>
+        </section>
+
         <a class="scroll-cue" id="js-scroll-cue" href="#map">To the map<span class="scroll-cue-line"></span></a>
     </header>
 
@@ -199,14 +216,18 @@
     <div class="toast" id="js-toast" role="status" aria-live="polite"></div>
 
     <!-- 日本語 / 英語の切りかえ（右上の JP / EN ボタン）。jQuery より先に読み込む -->
-    <script src="../js/i18n.js?v=21"></script>
+    <script src="../js/i18n.js?v=22"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <!-- ニュース欄を回すための道具（slick。jQuery を使うので jQuery の後に読み込む） -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js" integrity="sha512-XtmMtDEcNz2j7ekrtHvOVR4iwwaD6o/FUJe6+Zq+HgcCsk3kj4uSQQR8weQ2QVj1o0Pk6PwYLohm206ZzNfubg==" crossorigin="anonymous"></script>
+    <!-- スキー場ニュースのデータ（1日に何回か自動で書き換わるので ?v= はいらない） -->
+    <script src="../data/news.js"></script>
     <!-- スキー場の営業情報のデータと、積雪グラフ用の毎日の記録（どちらも毎日自動で書き換わるので ?v= はいらない） -->
     <script src="../data/snow.js"></script>
     <script src="../data/snow-history.js"></script>
     <!-- 例年の積雪（過去の冬の公式発表をまとめたもの。毎日は変わらない。作り直したら ?v= を1つ増やす） -->
     <script src="../data/snow-normal.js?v=1"></script>
-    <script src="../js/script.js?v=21"></script>
+    <script src="../js/script.js?v=22"></script>
 
     <!-- アクセス数を数える（GoatCounter）。ネットに公開したページで開いたときだけ数えられる（PC内のファイルとして開いたときは数えない） -->
     <script data-goatcounter="https://gorouzaemon.goatcounter.com/count"

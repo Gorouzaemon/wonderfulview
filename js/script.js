@@ -9,6 +9,7 @@
    7. 本日のスキー場営業情報（トップページの日本地図の下の表）
    8. 今シーズンの積雪グラフ（営業情報の表の下）
    9. お問い合わせ（トップページのいちばん下）
+   10. スキー場ニュース（トップページのタイトルの下）
    ※ 日本語と英語の切りかえ（右上の JP / EN）は js/i18n.js。
      ここで作る文字は L('日本語', 'English') のように両方書く（下の「0.」）
 ========================================================= */
@@ -25,6 +26,7 @@ if (window.jQuery) {
         setupSnowTable();
         setupSnowChart();
         setupContactForm();
+        setupNews();
         // JP / EN を切りかえたら、営業情報の表と積雪グラフを、選んだ言語で作り直す
         onLanguageChange(function () {
             setupSnowTable();
@@ -1347,4 +1349,99 @@ function setupContactForm() {
                 $submit.prop('disabled', false);  // 送り終わったら、また押せるようにする
             });
     });
+}
+
+
+/* ---------------------------------------------------------
+   10. スキー場ニュース（トップページのタイトルの下）
+   ・中身は data/news.js（tools/update_news.py が1日に何回か、公式サイトのお知らせから自動で作る）。
+     どのお知らせを載せるか、どれを先に出すかは tools/news_rules.py で決めている
+   ・パソコンは3枚、タブレットは2枚、スマホは1枚ならべて、少しずつ動かす（slick という道具を使う）。
+     カーソルを乗せているあいだと、「止める」を押したあとは動かない
+   ・期限（until）を過ぎたニュースは出さない。1つもなければ、欄ごと消してタイトルを真ん中に戻す
+   ・slick が読み込めなかったときは、指やマウスで横にずらして見られる
+--------------------------------------------------------- */
+var NEWS_SECONDS = 6;  // 何秒ごとに次のニュースへ動かすか
+
+function setupNews() {
+    var $news = $('#js-news');
+    if (!$news.length) return;
+    var data = window.SKI_NEWS || { items: [] };
+    var today = todayInJapan();
+    var items = $.grep(data.items, function (item) {
+        return item.until >= today;
+    });
+    if (!items.length) {
+        $news.remove();
+        $('#js-hero').removeClass('has-news');
+        return;
+    }
+
+    var $slider = $('#js-news-slider').append($.map(items, function (item) {
+        return newsSlide(item, data.kinds[item.kind], today).get();
+    }));
+    $('#js-news-note').text(L(
+        '各スキー場の公式サイトのお知らせを、自動で集めています（' + newsTime(data.updatedAt) + ' 更新）',
+        'Headlines from the resorts\' official sites, in Japanese. Updated ' + timeLabelEn(data.updatedAt) + ' (Japan time)'
+    ));
+    $news.addClass('is-ready');
+
+    if (!$.fn.slick) {
+        $('#js-news-controls').remove();
+        return;
+    }
+    // 画面の動きを減らす設定にしている人には、自動では動かさない（‹ › で動かせる）
+    var autoplay = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    $slider.on('init reInit breakpoint beforeChange', function (e, slick, current, next) {
+        var position = e.type === 'beforeChange' ? next : slick.currentSlide;
+        $('#js-news-count').text((position + 1) + ' / ' + items.length);
+        // 全部が1度に見えているときは、動かすボタンはいらない
+        $news.toggleClass('is-still', items.length <= slick.options.slidesToShow);
+    }).slick({
+        rows: 0,
+        slidesToShow: Math.min(3, items.length),
+        responsive: [
+            { breakpoint: 1101, settings: { slidesToShow: Math.min(2, items.length) } },
+            { breakpoint: 701, settings: { slidesToShow: 1 } }
+        ],
+        prevArrow: $('#js-news-prev'),
+        nextArrow: $('#js-news-next'),
+        speed: 800,
+        autoplay: autoplay,
+        autoplaySpeed: NEWS_SECONDS * 1000
+    });
+
+    var stopped = false;
+    $('#js-news-stop').toggle(autoplay).on('click', function () {
+        stopped = !stopped;
+        $slider.slick(stopped ? 'slickPause' : 'slickPlay');
+        $(this).text(stopped ? L('動かす', 'Play') : L('止める', 'Pause'));
+    });
+}
+
+// ニュース1枚（押すと、公式サイトのお知らせが別のタブで開く）
+function newsSlide(item, kind, today) {
+    var $meta = $('<span>', { 'class': 'news-meta' }).append(
+        $('<span>', { 'class': 'news-kind is-' + item.kind, text: L(kind.ja, kind.en) }),
+        $('<span>', { 'class': 'news-resort', text: L(item.name, item.nameEn) }),
+        $('<span>', { 'class': 'news-date', text: newsDate(item, today) })
+    );
+    return $('<div>', { 'class': 'news-slide' }).append(
+        $('<a>', { 'class': 'news-card', href: item.url, target: '_blank', rel: 'noopener' }).append(
+            $meta, $('<span>', { 'class': 'news-text', lang: 'ja', text: item.title })
+        )
+    );
+}
+
+// お知らせが出た日。前に出た予告（「1月8日はリフト無料」など）は、出た日のかわりに「もうすぐ」と出す
+function newsDate(item, today) {
+    if (item.start) {
+        return item.start > today ? L('もうすぐ', 'Soon') : L('実施中', 'On now');
+    }
+    return isEnglish() ? timeLabelEn(item.date).split(',')[0] : shortDate(item.date);
+}
+
+// 「2026-12-29T20:05:11+09:00」→「12/29 20:05」
+function newsTime(iso) {
+    return shortDate(iso) + ' ' + iso.slice(11, 16);
 }

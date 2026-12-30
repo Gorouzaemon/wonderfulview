@@ -9,6 +9,7 @@
       2-4. フッター（製作者のプロフィール）
       2-5. 本日のスキー場営業情報（日本地図の下の表）
       2-6. 今シーズンの積雪グラフ（営業情報の表の下）
+      2-7. スキー場ニュース（1画面目のタイトルの下。2-1. のすぐ後に書いてある）
    3. スキー場ページ（見出し・説明文・写真一覧）
    4. ライトボックス（写真の拡大表示）
    5. スマホ・タブレット対応
@@ -360,6 +361,269 @@ html.lang-en .snow-pref {
     60%,
     100% {
         transform: translateY(100%);
+    }
+}
+
+
+/* 2-7. スキー場ニュース（1画面目のタイトルの下。中身は js/script.js が作る）。
+   タイトルとニュースをたてにならべて、下の「日本地図へ」とかさならないように空ける */
+.hero.has-news {
+    flex-direction: column;
+    gap: 36px;
+    padding-top: 72px;
+    padding-bottom: 180px;
+}
+
+/* 英語のタイトルは長くて、パソコンでは2行になる。ニュースが最初の画面に入るように、1行に収まる大きさにする */
+@media (min-width: 701px) {
+    html.lang-en .has-news .site-title {
+        font-size: min(8.4vw, 8rem);
+    }
+}
+
+/* 高さの低い画面とスマホ：「日本地図へ」の線を短くして、ニュースとのあいだを空ける */
+@media (max-height: 800px), (max-width: 700px) {
+    .has-news .scroll-cue {
+        bottom: 60px;
+    }
+
+    .has-news .scroll-cue-line {
+        height: 40px;
+    }
+}
+
+.news {
+    width: min(1040px, 100vw - 150px);  /* 右端のタブとかさならない幅 */
+    padding: 12px 10px 10px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .88);
+    text-align: left;
+    box-shadow: var(--shadow);
+    opacity: 0;  /* ニュースが入ってから、ふわっと出す */
+    transition: opacity .6s;
+}
+
+.news.is-ready {
+    opacity: 1;
+}
+
+.no-jquery .news {
+    display: none;
+}
+
+.news-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+    padding: 0 6px;
+}
+
+.news-title {
+    font-family: var(--mincho);
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: .08em;
+    white-space: nowrap;
+}
+
+.news-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.news.is-still .news-controls {
+    display: none;
+}
+
+.news-controls button {
+    min-width: 32px;
+    height: 32px;
+    padding: 0 6px 5px;  /* 「‹」「›」は少し下に寄って見えるので、上に戻す */
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--navy);
+    font: inherit;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.news-controls button:hover {
+    background: rgba(23, 50, 77, .1);
+}
+
+.news-controls button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}
+
+.news-controls .news-stop {
+    padding: 0 12px;
+    font-size: .8rem;
+}
+
+.news-count {
+    min-width: 3.6em;
+    font-size: .8rem;
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ニュースのカードがならぶところ。slick が動きだすまでと、読み込めなかったときは、横にずらして見る */
+.news-slider {
+    display: flex;
+    min-height: 130px;
+    overflow-x: auto;
+}
+
+.news-slider.slick-initialized {
+    display: block;
+    overflow: visible;
+}
+
+.news-slide {
+    flex: 0 0 min(320px, 88%);
+    padding: 6px;
+}
+
+.news-card {
+    display: flex;
+    flex-direction: column;
+    height: 118px;
+    padding: 10px 12px;
+    border: 1px solid rgba(23, 50, 77, .16);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--navy);
+    text-decoration: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.news-card:hover,
+.news-card:focus-visible {
+    border-color: var(--blue);
+    box-shadow: 0 2px 10px rgba(23, 50, 77, .18);
+}
+
+.news-card:focus-visible {
+    outline: 2px solid var(--blue);
+}
+
+.news-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .8rem;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* 種類の札。色は種類ごと（白い文字が読みやすい濃さにしている） */
+.news-kind {
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+.news-kind.is-danger { background: #8e1616; }
+.news-kind.is-stop { background: #d32f2f; }
+.news-kind.is-alert { background: #b84a00; }
+.news-kind.is-deal { background: #ffd54f; color: var(--navy); }
+.news-kind.is-open { background: var(--blue); }
+.news-kind.is-new { background: #7b1fa2; }
+.news-kind.is-event { background: #2e7d32; }
+
+.news-resort {
+    overflow: hidden;
+    font-weight: 700;
+    text-overflow: ellipsis;
+}
+
+.news-date {
+    margin-left: auto;
+    color: #55697d;
+}
+
+/* 見出しは3行まで（長いものは「…」） */
+.news-text {
+    display: -webkit-box;
+    overflow: hidden;
+    margin-top: 7px;
+    font-size: .9rem;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+}
+
+.news-note {
+    padding: 2px 6px 0;
+    color: #55697d;
+    font-size: .74rem;
+    line-height: 1.5;
+}
+
+/* slick が動くのに必要な決まり（slick.css から、使うところだけ） */
+.news .slick-list {
+    overflow: hidden;
+}
+
+.news .slick-track {
+    display: flex;
+}
+
+.news .slick-slide {
+    flex: none;
+    min-width: 0;
+}
+
+/* スマホ：右端のタブがないので画面の幅いっぱいに。タイトルとのあいだもつめて、最初の画面に入るようにする */
+@media (max-width: 700px) {
+    .hero.has-news {
+        gap: 24px;
+        padding: 72px 12px 152px;
+    }
+
+    .news {
+        width: 100%;
+    }
+
+    .news-head {
+        gap: 4px;
+    }
+
+    .news-title {
+        font-size: .95rem;
+        letter-spacing: .04em;
+    }
+
+    .news-controls {
+        gap: 0;
+    }
+
+    .news-controls .news-stop {
+        padding: 0 6px;
+    }
+
+    .news-count {
+        min-width: 2.9em;
+    }
+}
+
+/* とても細いスマホ：「1 / 12」をはぶいて、1行に収める */
+@media (max-width: 350px) {
+    .news-count {
+        display: none;
     }
 }
 

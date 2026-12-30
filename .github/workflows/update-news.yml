@@ -1,0 +1,82 @@
+# トップページの「スキー場ニュース」を、1日に6回、自動で更新するしくみ（GitHub Actions）
+#
+# ・tools/update_news.py を動かして data/news.js を書き換える。
+#   公式サイトの「お知らせ」の見出しを読んで、tools/news_rules.py のルールで選ぶだけ。
+#   AI は使っていない（公開リポジトリなので、毎日動いても料金はかからない）。
+# ・動くとき（ふだんは 1 と 2 を合わせて1日6回。GitHub の決まりでは5分おきまでよいので、ずっと少ない）
+#     1. 「スキー場情報の更新」（積雪の更新。1日3回）が終わったあと
+#     2. GitHub 自身の定期実行（下の schedule。1日3回）。いつも3〜4時間くらい遅れて動く
+#     3. Actions タブの「Run workflow」を押したとき
+#     4. ルールやプログラムを直してアップしたとき
+# ・載せるもの・順番・日数を変えたいときは tools/news_rules.py を直す。
+#   どのお知らせがなぜ載ったか（載らなかったか）は、Actions タブでその回の実行を開くと表で見られる。
+# ・読めなかったスキー場は、前回読めた分を出しておく。同じスキー場が6回（約1日）続けて読めなかったときだけ、
+#   この処理が「失敗」になって GitHub からメールが届く。
+name: スキー場ニュースの更新
+
+on:
+  workflow_run:
+    workflows: ["スキー場情報の更新"]
+    types: [completed]
+  schedule:
+    - cron: '17 3,6,9 * * *'  # 日本時間の 12時・15時・18時 の17分（世界標準時で書く決まり）。遅れて、だいたい 16時・19時・22時ごろに動く
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/update_news.py
+      - tools/news_rules.py
+      - .github/workflows/update-news.yml
+
+permissions:
+  contents: write  # data/news.js をコミットするため
+  pages: write     # サイトの公開し直しを頼むため
+
+# ニュースの更新どうしが同時に動かないように、順番待ちにする。
+# 積雪の更新とは別の列にする（同じ列だと、待っている積雪の更新が取り消されることがあるため）
+concurrency:
+  group: update-news
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main  # いちばん新しい状態から始める
+
+      - name: 公式サイトのお知らせを読んで data/news.js を作り直す
+        id: update
+        continue-on-error: true  # 読めないスキー場があっても、読めた分は公開する
+        run: python3 tools/update_news.py
+
+      - name: コミットして、サイトを公開し直す
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/news.js
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "スキー場ニュースを自動更新"
+          # ちょうど同じときに別のコミットが送られていたら、その上に積み直してもう一度送る（3回まで）
+          for try in 1 2 3; do
+            git pull --rebase
+            if git push; then
+              sent=yes
+              break
+            fi
+            sleep 5
+          done
+          test "$sent" = yes
+          # この方法のコミットでは GitHub Pages が自動で更新されないので、公開し直しを頼む
+          gh api --method POST "repos/${{ github.repository }}/pages/builds"
+
+      - name: 6回続けて読めなかったスキー場があれば、失敗として知らせる
+        if: steps.update.outcome == 'failure'
+        run: exit 1
