@@ -54,5 +54,6 @@ window.SNOW_HISTORY = {"days": [
 {"date": "2026-12-27", "snow": {"zao": [5, 25], "cortina": [110, 110], "tsugaike": [100, 146], "iwatake": [15, 35], "happo": [15, 110], "goryu": [0, 100], "okuibuki": [70, 70], "madarao": [49, 49], "shiga": [0, 50]}},
 {"date": "2026-12-28", "snow": {"zao": [5, 25], "madarao": [45, 45], "shiga": [0, 50], "cortina": [110, 110], "tsugaike": [110, 150], "iwatake": [15, 35], "happo": [15, 105], "goryu": [0, 100], "okuibuki": [70, 70]}},
 {"date": "2026-12-29", "snow": {"zao": [15, 40], "madarao": [53, 53], "shiga": [0, 50], "cortina": [120, 120], "tsugaike": [120, 120], "iwatake": [15, 35], "happo": [65, 144], "goryu": [35, 115], "okuibuki": [70, 70]}},
-{"date": "2026-12-30", "snow": {"zao": [25, 40], "madarao": [74, 74], "shiga": [0, 60], "cortina": [160, 160], "tsugaike": [120, 120], "iwatake": [40, 80], "happo": [80, 200], "goryu": [55, 170], "okuibuki": [70, 70], "biwako": [30, 30]}}
+{"date": "2026-12-30", "snow": {"zao": [25, 40], "madarao": [74, 74], "shiga": [0, 60], "cortina": [160, 160], "tsugaike": [120, 120], "iwatake": [40, 80], "happo": [80, 200], "goryu": [55, 170], "okuibuki": [70, 70], "biwako": [30, 30]}},
+{"date": "2026-12-31", "snow": {"zao": [25, 40], "madarao": [67, 67], "shiga": [0, 60], "cortina": [150, 150], "tsugaike": [100, 190], "iwatake": [40, 80], "happo": [80, 157], "goryu": [55, 170], "okuibuki": [90, 90], "biwako": [30, 30]}}
 ]};
