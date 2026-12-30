@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2026-12-30T12:20:45+09:00",
+  "updatedAt": "2026-12-30T19:55:29+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -33,19 +33,19 @@ window.SKI_NEWS = {
   },
   "items": [
     {
-      "id": "happo",
-      "name": "白馬八方尾根",
-      "nameEn": "Hakuba Happo-One",
+      "id": "tsugaike",
+      "name": "栂池高原",
+      "nameEn": "Tsugaike Kogen",
       "kind": "stop",
-      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
-      "url": "https://www.happo-one.jp/news/40420/",
-      "date": "2026-12-29",
+      "title": "「ハンの木第１クワッドリフト」点検による運休のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/2017798/",
+      "date": "2026-12-30",
       "start": null,
       "until": "2027-01-06",
       "order": [
         0,
         0,
-        "2026-12-29T00:00:00+09:00"
+        "2026-12-30T16:35:20+09:00"
       ]
     },
     {
@@ -65,19 +65,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "okuibuki",
-      "name": "奥伊吹",
-      "nameEn": "Okuibuki",
+      "id": "iwatake",
+      "name": "白馬岩岳",
+      "nameEn": "Hakuba Iwatake",
       "kind": "deal",
-      "title": "【2026-27シーズン】1月8日(金)他のスキー場のシーズン券持参で「リフト無料」！！総額「5000万円」還元キャンペーン！！",
-      "url": "https://www.okuibuki.co.jp/news/1002/",
-      "date": "2026-12-08",
-      "start": "2027-01-08",
-      "until": "2027-01-08",
+      "title": "お得な前売リフト券 販売中！",
+      "url": "https://iwatake-mountain-resort.com/2026/12/29/2026-2027%e6%97%a9%e5%89%b2%e3%83%aa%e3%83%95%e3%83%88%e5%88%b8%e3%80%80%e8%b2%a9%e5%a3%b2%e4%b8%ad%ef%bc%81",
+      "date": "2026-12-29",
+      "start": null,
+      "until": "2027-01-12",
       "order": [
         0,
         0,
-        "2026-12-29"
+        "2026-12-29T18:00:46+09:00"
       ]
     },
     {
@@ -113,35 +113,35 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "shiga",
-      "name": "志賀高原",
-      "nameEn": "Shiga Kogen",
-      "kind": "event",
-      "title": "26-27 年末年始イベント情報",
-      "url": "https://www.shigakogen.gr.jp/event/13603.html",
-      "date": "2026-12-26",
-      "start": null,
-      "until": "2027-01-05",
-      "order": [
-        1,
-        0,
-        "2026-12-26T00:00:00+09:00"
-      ]
-    },
-    {
       "id": "tsugaike",
       "name": "栂池高原",
       "nameEn": "Tsugaike Kogen",
+      "kind": "event",
+      "title": "【年末年始イベントのお知らせ】",
+      "url": "https://www.tsugaike.gr.jp/blog/0217746/",
+      "date": "2026-12-30",
+      "start": null,
+      "until": "2027-01-09",
+      "order": [
+        1,
+        0,
+        "2026-12-30T18:01:02+09:00"
+      ]
+    },
+    {
+      "id": "happo",
+      "name": "白馬八方尾根",
+      "nameEn": "Hakuba Happo-One",
       "kind": "stop",
-      "title": "12/30「ハンの木高速ペアリフト」点検による運休のお知らせ",
-      "url": "https://www.tsugaike.gr.jp/blog/4117798/",
+      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
+      "url": "https://www.happo-one.jp/news/40420/",
       "date": "2026-12-29",
       "start": null,
-      "until": "2026-12-30",
+      "until": "2027-01-06",
       "order": [
         0,
-        1,
-        "2026-12-29T16:30:41+09:00"
+        0,
+        "2026-12-29T00:00:00+09:00"
       ]
     },
     {
@@ -161,19 +161,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "happo",
-      "name": "白馬八方尾根",
-      "nameEn": "Hakuba Happo-One",
+      "id": "okuibuki",
+      "name": "奥伊吹",
+      "nameEn": "Okuibuki",
       "kind": "deal",
-      "title": "【12/28 20:00 ~販売再開】マイナU39・マイナO40近県1日パック券（大人）オンライン販売再開のお知らせ",
-      "url": "https://www.happo-one.jp/news/40250/",
-      "date": "2026-12-28",
-      "start": null,
-      "until": "2027-01-11",
+      "title": "【2026-27シーズン】1月8日(金)他のスキー場のシーズン券持参で「リフト無料」！！総額「5000万円」還元キャンペーン！！",
+      "url": "https://www.okuibuki.co.jp/news/1002/",
+      "date": "2026-12-08",
+      "start": "2027-01-08",
+      "until": "2027-01-08",
       "order": [
         0,
         0,
-        "2026-12-28T00:00:00+09:00"
+        "2026-12-29"
       ]
     },
     {
@@ -193,19 +193,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "goryu_event",
-      "name": "白馬五竜",
-      "nameEn": "Hakuba Goryu",
+      "id": "happo",
+      "name": "白馬八方尾根",
+      "nameEn": "Hakuba Happo-One",
       "kind": "event",
-      "title": "2027 SAN Snow Festa",
-      "url": "https://www.hakubagoryu.jp/information/event/list/12868/",
-      "date": "2026-12-20",
+      "title": "HAPPO-ONE カウントダウン 2026-2027 開催のお知らせ",
+      "url": "https://www.happo-one.jp/news/40189/",
+      "date": "2026-12-30",
       "start": null,
-      "until": "2026-12-30",
+      "until": "2027-01-09",
       "order": [
         1,
         0,
-        "2026-12-20T12:15:46+09:00"
+        "2026-12-30T00:00:00+09:00"
       ]
     },
     {
@@ -225,7 +225,5 @@ window.SKI_NEWS = {
       ]
     }
   ],
-  "failures": {
-    "zao": 1
-  }
+  "failures": {}
 };
