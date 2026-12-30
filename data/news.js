@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2026-12-30T10:37:07+09:00",
+  "updatedAt": "2026-12-30T11:52:27+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -226,9 +226,9 @@ window.SKI_NEWS = {
     }
   ],
   "failures": {
-    "happo": 1,
-    "goryu": 1,
-    "goryu_event": 1,
-    "okuibuki": 1
+    "happo": 2,
+    "goryu": 2,
+    "goryu_event": 2,
+    "okuibuki": 2
   }
 };
