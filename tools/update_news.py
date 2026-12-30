@@ -29,6 +29,7 @@ import re
 import sys
 import time
 import unicodedata
+import urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -50,13 +51,17 @@ TITLE_LENGTH = 120          # 見出しがこれより長いときは「…」�
 class Source:
     """お知らせを読みに行くところ1つ"""
 
-    def __init__(self, key, name, name_en, url, home, default=None):
+    def __init__(self, key, name, name_en, url, home, default=None, pages=1):
         self.key, self.name, self.name_en = key, name, name_en
         self.url, self.home, self.default = url, home, default
+        self.pages = pages                          # 一覧の何ページ目まで読むか
 
 
 # 読みに行くお知らせの一覧。多くのスキー場のサイトは WordPress という道具で作られていて、
 # お知らせの一覧をプログラムで読むための入口（/wp-json/wp/v2/…）が公開されている。
+# 八方・五竜・奥伊吹は、その入口が海外からは使えない（サーバーの会社の初めからの設定。GitHub のコンピューターは海外にある）。
+# だから、だれでも見られるふつうの一覧のページか、お知らせの配信（RSS）を読む。
+# 日本のパソコンからは入口も読めてしまうので、手元で動いたからといって入口に戻さないこと。
 # 白馬コルチナは、公式サイトがメンテナンス中でお知らせの一覧がない（2026/12/29 時点）。戻ったらここに足す
 SOURCES = [
     Source("zao", "蔵王温泉", "Zao Onsen",
@@ -69,25 +74,25 @@ SOURCES = [
            "https://www.tsugaike.gr.jp/feed/", "https://www.tsugaike.gr.jp/"),
     Source("iwatake", "白馬岩岳", "Hakuba Iwatake",
            "https://iwatake-mountain-resort.com/wp-json/wp/v2/posts", "https://iwatake-mountain-resort.com/"),
-    Source("happo", "白馬八方尾根", "Hakuba Happo-One",
-           "https://www.happo-one.jp/wp-json/wp/v2/posts", "https://www.happo-one.jp/"),
-    Source("goryu", "白馬五竜", "Hakuba Goryu",
-           "https://www.hakubagoryu.jp/wp-json/wp/v2/news", "https://www.hakubagoryu.jp/"),
-    Source("goryu_event", "白馬五竜", "Hakuba Goryu",     # イベントだけの一覧
-           "https://www.hakubagoryu.jp/wp-json/wp/v2/event", "https://www.hakubagoryu.jp/", default="event"),
+    Source("happo", "白馬八方尾根", "Hakuba Happo-One",   # 一覧のページ（1ページに15件）
+           "https://www.happo-one.jp/news/", "https://www.happo-one.jp/", pages=2),
+    Source("goryu", "白馬五竜", "Hakuba Goryu",           # 配信（1ページに10件）
+           "https://www.hakubagoryu.jp/feed/?post_type=news", "https://www.hakubagoryu.jp/", pages=2),
+    Source("goryu_event", "白馬五竜", "Hakuba Goryu",     # イベントだけの配信（終わったイベントは出てこない）
+           "https://www.hakubagoryu.jp/feed/?post_type=event", "https://www.hakubagoryu.jp/", default="event"),
     Source("hakuba47", "Hakuba47", "Hakuba47",
            "https://hakuba47.co.jp/ja/wp-json/wp/v2/news", "https://hakuba47.co.jp/"),
     Source("hakuba47_event", "Hakuba47", "Hakuba47",      # イベントだけの一覧
            "https://hakuba47.co.jp/ja/wp-json/wp/v2/event", "https://hakuba47.co.jp/", default="event"),
-    Source("okuibuki", "奥伊吹", "Okuibuki",
-           "https://www.okuibuki.co.jp/wp-json/wp/v2/news", "https://www.okuibuki.co.jp/"),
+    Source("okuibuki", "奥伊吹", "Okuibuki",              # お得な日とイベントの一覧（1ページに12件。出た日は書いていない）
+           "https://www.okuibuki.co.jp/news/category/event/", "https://www.okuibuki.co.jp/", pages=4),
     Source("biwako", "琵琶湖バレイ", "Biwako Valley",
            "https://www.biwako-valley.com/wp-json/wp/v2/n_topics", "https://www.biwako-valley.com/"),
 ]
 
 
 # ---------------------------------------------------------
-# お知らせの一覧を読む（どれも [(日付, 見出し, リンク), …] を返す）
+# お知らせの一覧を読む（どれも [(出た日, 見出し, リンク), …] を返す）
 # ---------------------------------------------------------
 def plain(text):
     """HTML の印を外して、空白を1つにまとめる"""
@@ -116,7 +121,52 @@ def read_shiga(text):
             for link, date, title in cards]
 
 
-READERS = {"shiga": read_shiga, "tsugaike": read_rss}  # ここに無いものは read_wordpress で読む
+def read_happo(text):
+    rows = re.findall(r'<a href="([^"]+)">\s*<span class="entry-date">\s*([\d.]+)\s*</span>\s*'
+                      r'<span class="entry-title">(.*?)</span>', text, re.S)
+    return [(dt.datetime.strptime(date, "%Y.%m.%d").replace(tzinfo=JST), plain(title), html.unescape(link))
+            for link, date, title in rows]
+
+
+def read_okuibuki(text):
+    rows = re.findall(r'<a href="([^"]+)" class="cms-item01">.*?cms-item01__txt">(.*?)</p>', text, re.S)
+    return [(None, plain(title), html.unescape(link)) for link, title in rows]    # 出た日は書いていない
+
+
+READERS = {"shiga": read_shiga, "tsugaike": read_rss, "goryu": read_rss, "goryu_event": read_rss,
+           "happo": read_happo, "okuibuki": read_okuibuki}  # ここに無いものは read_wordpress で読む
+
+
+def read_pages(source, url):
+    """一覧を1ページ目から順に読んで、つなげる。2ページ目より先は、なければそこで終わり"""
+    notices = []
+    for page in range(1, source.pages + 1):
+        more = "" if page == 1 else f"&paged={page}" if "?" in url else f"page/{page}/"
+        try:
+            notices += READERS.get(source.key, read_wordpress)(fetch(url + more))
+        except urllib.error.HTTPError as error:
+            if page == 1 or error.code != 404:
+                raise
+            break
+    return notices
+
+
+def guess_date(source, notice, today):
+    """出た日が書いていないお知らせ（奥伊吹）に、仮の日付を付ける。
+
+    見出しに日にちが書いてあるお得とイベントだけを、その日のずっと前に出た予告として扱う（その日が近づいたら出る）。
+    曜日が合わないものは、前の年の古いお知らせなので使わない。
+    """
+    published, title, link = notice
+    if published:
+        return notice
+    start = dates_in(title, None, today)[0]
+    if not start or rules.judge(title, source.default)[0] not in rules.SOON_KINDS:
+        return None
+    weekday = re.search(rf"(?<!\d){start.month}[月/]{start.day}日?\s*\(([月火水木金土日])", unicodedata.normalize("NFKC", title))
+    if weekday and "月火水木金土日".index(weekday.group(1)) != start.weekday():
+        return None
+    return dt.datetime.combine(start - dt.timedelta(days=rules.FAR_DAYS + 1), dt.time(), JST), title, link
 
 
 def download(source, now):
@@ -127,11 +177,11 @@ def download(source, now):
         url += f"?per_page=100&after={since}&_fields=date,title,link"
     for wait in RETRY_WAITS + [None]:
         try:
-            notices = READERS.get(source.key, read_wordpress)(fetch(url))
+            notices = read_pages(source, url)
             if not notices and "/wp-json/" not in url:
                 raise ValueError("お知らせが1つも見つからない（ページの作りが変わったかもしれない）")
             print(f"取得OK {source.name} {len(notices)}件 {source.url}")
-            return notices
+            return [notice for notice in (guess_date(source, notice, now.date()) for notice in notices) if notice]
         except Exception as error:
             print(f"取得失敗 {source.name} {url} : {error}")
             if wait is None:
