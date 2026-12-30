@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2026-12-31T08:01:14+09:00",
+  "updatedAt": "2026-12-31T08:30:23+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
