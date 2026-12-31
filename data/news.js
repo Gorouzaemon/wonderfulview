@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2027-01-01T08:01:05+09:00",
+  "updatedAt": "2027-01-01T08:26:08+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -49,19 +49,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "madarao",
-      "name": "斑尾高原",
-      "nameEn": "Madarao Kogen",
+      "id": "tsugaike",
+      "name": "栂池高原",
+      "nameEn": "Tsugaike Kogen",
       "kind": "alert",
-      "title": "【続報】シーズンパス（Mt.3 Pass）のゲート通過不具合に関するご案内",
-      "url": "https://www.madarao.jp/14553",
-      "date": "2026-12-29",
+      "title": "【重要】本日1月1日（金・祝）天候不順・強風等によるゴンドラ・リフト運行状況について",
+      "url": "https://www.tsugaike.gr.jp/blog/3817920/",
+      "date": "2027-01-01",
       "start": null,
-      "until": "2027-01-03",
+      "until": "2027-01-01",
       "order": [
         0,
         0,
-        "2026-12-29T17:17:12+09:00"
+        "2027-01-01T08:18:38+09:00"
       ]
     },
     {
@@ -129,35 +129,35 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "tsugaike",
-      "name": "栂池高原",
-      "nameEn": "Tsugaike Kogen",
+      "id": "happo",
+      "name": "白馬八方尾根",
+      "nameEn": "Hakuba Happo-One",
       "kind": "stop",
-      "title": "「ハンの木第１クワッドリフト」点検による運休のお知らせ",
-      "url": "https://www.tsugaike.gr.jp/blog/2017798/",
-      "date": "2026-12-30",
+      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
+      "url": "https://www.happo-one.jp/news/40420/",
+      "date": "2026-12-29",
       "start": null,
       "until": "2027-01-06",
       "order": [
         0,
         0,
-        "2026-12-30T16:35:20+09:00"
+        "2026-12-29T00:00:00+09:00"
       ]
     },
     {
-      "id": "happo",
-      "name": "白馬八方尾根",
-      "nameEn": "Hakuba Happo-One",
+      "id": "madarao",
+      "name": "斑尾高原",
+      "nameEn": "Madarao Kogen",
       "kind": "alert",
-      "title": "【重要】ゴンドラ前駐車場をご利用のお客様へ（4WD車限定のご案内）",
-      "url": "https://www.happo-one.jp/news/40470/",
+      "title": "【続報】シーズンパス（Mt.3 Pass）のゲート通過不具合に関するご案内",
+      "url": "https://www.madarao.jp/14553",
       "date": "2026-12-29",
       "start": null,
       "until": "2027-01-03",
       "order": [
         0,
         0,
-        "2026-12-29T00:00:00+09:00"
+        "2026-12-29T17:17:12+09:00"
       ]
     },
     {
@@ -213,13 +213,13 @@ window.SKI_NEWS = {
       "name": "白馬八方尾根",
       "nameEn": "Hakuba Happo-One",
       "kind": "stop",
-      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
-      "url": "https://www.happo-one.jp/news/40420/",
+      "title": "ファーストトラック開催見合わせのお知らせ",
+      "url": "https://www.happo-one.jp/news/40467/",
       "date": "2026-12-29",
       "start": null,
-      "until": "2027-01-06",
+      "until": "2027-01-01",
       "order": [
-        0,
+        1,
         0,
         "2026-12-29T00:00:00+09:00"
       ]
