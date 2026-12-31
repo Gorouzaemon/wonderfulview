@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2026-12-31T11:52:29+09:00",
+  "updatedAt": "2026-12-31T20:14:48+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -37,15 +37,15 @@ window.SKI_NEWS = {
       "name": "栂池高原",
       "nameEn": "Tsugaike Kogen",
       "kind": "stop",
-      "title": "「ハンの木第１クワッドリフト」点検による運休のお知らせ",
-      "url": "https://www.tsugaike.gr.jp/blog/2017798/",
-      "date": "2026-12-30",
+      "title": "鐘の鳴る丘ゲレンデ「スカイライナーⅡリフト」運行休止のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/3217892/",
+      "date": "2026-12-31",
       "start": null,
-      "until": "2027-01-06",
+      "until": "2027-01-07",
       "order": [
         0,
         0,
-        "2026-12-30T16:35:20+09:00"
+        "2026-12-31T13:34:32+09:00"
       ]
     },
     {
@@ -117,31 +117,31 @@ window.SKI_NEWS = {
       "name": "栂池高原",
       "nameEn": "Tsugaike Kogen",
       "kind": "event",
-      "title": "【年末年始イベントのお知らせ】",
-      "url": "https://www.tsugaike.gr.jp/blog/0217746/",
-      "date": "2026-12-30",
+      "title": "【2027新春スペシャルイベントのお知らせ】",
+      "url": "https://www.tsugaike.gr.jp/blog/1917746/",
+      "date": "2026-12-31",
       "start": null,
-      "until": "2027-01-09",
+      "until": "2027-01-10",
       "order": [
         1,
         0,
-        "2026-12-30T18:01:02+09:00"
+        "2026-12-31T16:58:19+09:00"
       ]
     },
     {
-      "id": "happo",
-      "name": "白馬八方尾根",
-      "nameEn": "Hakuba Happo-One",
+      "id": "tsugaike",
+      "name": "栂池高原",
+      "nameEn": "Tsugaike Kogen",
       "kind": "stop",
-      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
-      "url": "https://www.happo-one.jp/news/40420/",
-      "date": "2026-12-29",
+      "title": "「ハンの木第１クワッドリフト」点検による運休のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/2017798/",
+      "date": "2026-12-30",
       "start": null,
       "until": "2027-01-06",
       "order": [
         0,
         0,
-        "2026-12-29T00:00:00+09:00"
+        "2026-12-30T16:35:20+09:00"
       ]
     },
     {
@@ -209,19 +209,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "okuibuki",
-      "name": "奥伊吹",
-      "nameEn": "Okuibuki",
-      "kind": "deal",
-      "title": "【1月】5日,13日,22日,27日は「バス無料DAY」～eco割～！！バスに乗り合わせて、排気ガスを削減してecoに！！「シャトルバスを無料運行」します！！",
-      "url": "https://www.okuibuki.co.jp/news/5258/",
-      "date": "2026-12-05",
-      "start": "2027-01-05",
-      "until": "2027-01-27",
+      "id": "happo",
+      "name": "白馬八方尾根",
+      "nameEn": "Hakuba Happo-One",
+      "kind": "stop",
+      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
+      "url": "https://www.happo-one.jp/news/40420/",
+      "date": "2026-12-29",
+      "start": null,
+      "until": "2027-01-06",
       "order": [
         0,
         0,
-        "2026-12-26"
+        "2026-12-29T00:00:00+09:00"
       ]
     }
   ],
