@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2027-01-01T08:26:08+09:00",
+  "updatedAt": "2027-01-01T11:58:55+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -33,19 +33,19 @@ window.SKI_NEWS = {
   },
   "items": [
     {
-      "id": "tsugaike",
-      "name": "栂池高原",
-      "nameEn": "Tsugaike Kogen",
+      "id": "happo",
+      "name": "白馬八方尾根",
+      "nameEn": "Hakuba Happo-One",
       "kind": "stop",
-      "title": "鐘の鳴る丘ゲレンデ「スカイライナーⅡリフト」運行休止のお知らせ",
-      "url": "https://www.tsugaike.gr.jp/blog/3217892/",
-      "date": "2026-12-31",
+      "title": "リフト一時運休のお知らせ｜10:50 AM",
+      "url": "https://www.happo-one.jp/lift-info/40366/",
+      "date": "2027-01-01",
       "start": null,
-      "until": "2027-01-07",
+      "until": "2027-01-08",
       "order": [
         0,
         0,
-        "2026-12-31T13:34:32+09:00"
+        "2027-01-01T00:00:00+09:00"
       ]
     },
     {
@@ -129,19 +129,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "happo",
-      "name": "白馬八方尾根",
-      "nameEn": "Hakuba Happo-One",
+      "id": "tsugaike",
+      "name": "栂池高原",
+      "nameEn": "Tsugaike Kogen",
       "kind": "stop",
-      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
-      "url": "https://www.happo-one.jp/news/40420/",
-      "date": "2026-12-29",
+      "title": "鐘の鳴る丘ゲレンデ「スカイライナーⅡリフト」運行休止のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/3217892/",
+      "date": "2026-12-31",
       "start": null,
-      "until": "2027-01-06",
+      "until": "2027-01-07",
       "order": [
         0,
         0,
-        "2026-12-29T00:00:00+09:00"
+        "2026-12-31T13:34:32+09:00"
       ]
     },
     {
@@ -213,13 +213,13 @@ window.SKI_NEWS = {
       "name": "白馬八方尾根",
       "nameEn": "Hakuba Happo-One",
       "kind": "stop",
-      "title": "ファーストトラック開催見合わせのお知らせ",
-      "url": "https://www.happo-one.jp/news/40467/",
+      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
+      "url": "https://www.happo-one.jp/news/40420/",
       "date": "2026-12-29",
       "start": null,
-      "until": "2027-01-01",
+      "until": "2027-01-06",
       "order": [
-        1,
+        0,
         0,
         "2026-12-29T00:00:00+09:00"
       ]
