@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2027-01-01T20:22:22+09:00",
+  "updatedAt": "2027-01-02T08:01:16+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -177,19 +177,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "zao",
-      "name": "蔵王温泉",
-      "nameEn": "Zao Onsen",
+      "id": "goryu",
+      "name": "白馬五竜",
+      "nameEn": "Hakuba Goryu",
       "kind": "open",
-      "title": "本日 12月29日より、上の台ゲレンデのナイター営業開始！",
-      "url": "https://zaomountainresort.com/post-7662/",
-      "date": "2026-12-29",
+      "title": "12月31日（木）より「五竜サンライズスキー」営業開始のご案内",
+      "url": "https://www.hakubagoryu.jp/information/news/13085/",
+      "date": "2026-12-30",
       "start": null,
-      "until": "2027-01-01",
+      "until": "2027-01-03",
       "order": [
+        1,
         0,
-        0,
-        "2026-12-29T13:16:18+09:00"
+        "2026-12-30T14:42:47+09:00"
       ]
     },
     {
