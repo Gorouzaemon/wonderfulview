@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2027-01-01T11:58:55+09:00",
+  "updatedAt": "2027-01-01T20:22:22+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -33,35 +33,35 @@ window.SKI_NEWS = {
   },
   "items": [
     {
-      "id": "happo",
-      "name": "白馬八方尾根",
-      "nameEn": "Hakuba Happo-One",
-      "kind": "stop",
-      "title": "リフト一時運休のお知らせ｜10:50 AM",
-      "url": "https://www.happo-one.jp/lift-info/40366/",
-      "date": "2027-01-01",
-      "start": null,
-      "until": "2027-01-08",
-      "order": [
-        0,
-        0,
-        "2027-01-01T00:00:00+09:00"
-      ]
-    },
-    {
       "id": "tsugaike",
       "name": "栂池高原",
       "nameEn": "Tsugaike Kogen",
-      "kind": "alert",
-      "title": "【重要】本日1月1日（金・祝）天候不順・強風等によるゴンドラ・リフト運行状況について",
-      "url": "https://www.tsugaike.gr.jp/blog/3817920/",
-      "date": "2027-01-01",
+      "kind": "stop",
+      "title": "鐘の鳴る丘ゲレンデ「スカイライナーⅡリフト」運行休止のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/3217892/",
+      "date": "2026-12-31",
       "start": null,
-      "until": "2027-01-01",
+      "until": "2027-01-07",
       "order": [
         0,
         0,
-        "2027-01-01T08:18:38+09:00"
+        "2026-12-31T13:34:32+09:00"
+      ]
+    },
+    {
+      "id": "madarao",
+      "name": "斑尾高原",
+      "nameEn": "Madarao Kogen",
+      "kind": "alert",
+      "title": "【続報】シーズンパス（Mt.3 Pass）のゲート通過不具合に関するご案内",
+      "url": "https://www.madarao.jp/14553",
+      "date": "2026-12-29",
+      "start": null,
+      "until": "2027-01-03",
+      "order": [
+        0,
+        0,
+        "2026-12-29T17:17:12+09:00"
       ]
     },
     {
@@ -117,15 +117,15 @@ window.SKI_NEWS = {
       "name": "栂池高原",
       "nameEn": "Tsugaike Kogen",
       "kind": "event",
-      "title": "【2027新春スペシャルイベントのお知らせ】",
-      "url": "https://www.tsugaike.gr.jp/blog/1917746/",
-      "date": "2026-12-31",
+      "title": "【1/3開催】栂池 お正月もちつき のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/4217746/",
+      "date": "2027-01-01",
       "start": null,
-      "until": "2027-01-10",
+      "until": "2027-01-03",
       "order": [
         1,
         0,
-        "2026-12-31T16:58:19+09:00"
+        "2027-01-01T12:27:42+09:00"
       ]
     },
     {
@@ -133,31 +133,31 @@ window.SKI_NEWS = {
       "name": "栂池高原",
       "nameEn": "Tsugaike Kogen",
       "kind": "stop",
-      "title": "鐘の鳴る丘ゲレンデ「スカイライナーⅡリフト」運行休止のお知らせ",
-      "url": "https://www.tsugaike.gr.jp/blog/3217892/",
-      "date": "2026-12-31",
+      "title": "「ハンの木第１クワッドリフト」点検による運休のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/2017798/",
+      "date": "2026-12-30",
       "start": null,
-      "until": "2027-01-07",
+      "until": "2027-01-06",
       "order": [
         0,
         0,
-        "2026-12-31T13:34:32+09:00"
+        "2026-12-30T16:35:20+09:00"
       ]
     },
     {
-      "id": "madarao",
-      "name": "斑尾高原",
-      "nameEn": "Madarao Kogen",
+      "id": "happo",
+      "name": "白馬八方尾根",
+      "nameEn": "Hakuba Happo-One",
       "kind": "alert",
-      "title": "【続報】シーズンパス（Mt.3 Pass）のゲート通過不具合に関するご案内",
-      "url": "https://www.madarao.jp/14553",
+      "title": "【重要】ゴンドラ前駐車場をご利用のお客様へ（4WD車限定のご案内）",
+      "url": "https://www.happo-one.jp/news/40470/",
       "date": "2026-12-29",
       "start": null,
       "until": "2027-01-03",
       "order": [
         0,
         0,
-        "2026-12-29T17:17:12+09:00"
+        "2026-12-29T00:00:00+09:00"
       ]
     },
     {
