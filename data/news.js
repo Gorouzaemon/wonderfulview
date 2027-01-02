@@ -1,6 +1,6 @@
 // このファイルは tools/update_news.py が毎日自動で書き換えます（手で直さなくてOK）
 window.SKI_NEWS = {
-  "updatedAt": "2027-01-02T08:28:30+09:00",
+  "updatedAt": "2027-01-02T11:47:22+09:00",
   "kinds": {
     "danger": {
       "ja": "事故・災害",
@@ -49,19 +49,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "tsugaike",
-      "name": "栂池高原",
-      "nameEn": "Tsugaike Kogen",
+      "id": "iwatake",
+      "name": "白馬岩岳",
+      "nameEn": "Hakuba Iwatake",
       "kind": "alert",
-      "title": "【重要】本日は天候不順・強風等によるゴンドラ・リフト運行状況について",
-      "url": "https://www.tsugaike.gr.jp/blog/5917920/",
+      "title": "1/２ 強風によるゴンドラの営業について",
+      "url": "https://iwatake-mountain-resort.com/2027/01/02/1-%ef%bc%92%e3%80%80%e5%bc%b7%e9%a2%a8%e3%81%ab%e3%82%88%e3%82%8b%e3%82%b4%e3%83%b3%e3%83%89%e3%83%a9%e3%81%ae%e5%96%b6%e6%a5%ad%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6",
       "date": "2027-01-02",
       "start": null,
-      "until": "2027-01-07",
+      "until": "2027-01-02",
       "order": [
         0,
         0,
-        "2027-01-02T08:10:59+09:00"
+        "2027-01-02T11:23:53+09:00"
       ]
     },
     {
@@ -129,19 +129,19 @@ window.SKI_NEWS = {
       ]
     },
     {
-      "id": "happo",
-      "name": "白馬八方尾根",
-      "nameEn": "Hakuba Happo-One",
+      "id": "tsugaike",
+      "name": "栂池高原",
+      "nameEn": "Tsugaike Kogen",
       "kind": "stop",
-      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
-      "url": "https://www.happo-one.jp/news/40420/",
-      "date": "2026-12-29",
+      "title": "「ハンの木第１クワッドリフト」点検による運休のお知らせ",
+      "url": "https://www.tsugaike.gr.jp/blog/2017798/",
+      "date": "2026-12-30",
       "start": null,
       "until": "2027-01-06",
       "order": [
         0,
         0,
-        "2026-12-29T00:00:00+09:00"
+        "2026-12-30T16:35:20+09:00"
       ]
     },
     {
@@ -213,15 +213,15 @@ window.SKI_NEWS = {
       "name": "白馬八方尾根",
       "nameEn": "Hakuba Happo-One",
       "kind": "stop",
-      "title": "【リフト運行】グラートクワッドリフト 運休のお知らせ（1月2日・3日）",
-      "url": "https://www.happo-one.jp/news/40539/",
-      "date": "2027-01-02",
+      "title": "【12/30〜】リーゼンクワッド運休のお知らせ／営業開始を朝8:00→7:15に早める「サンライズ営業」と上部エリアへの行き方",
+      "url": "https://www.happo-one.jp/news/40420/",
+      "date": "2026-12-29",
       "start": null,
-      "until": "2027-01-02",
+      "until": "2027-01-06",
       "order": [
         0,
-        1,
-        "2027-01-02T00:00:00+09:00"
+        0,
+        "2026-12-29T00:00:00+09:00"
       ]
     }
   ],
